@@ -1,0 +1,150 @@
+\contest{2026/27}
+
+% ---------------------------------------------------------------
+\begin{problem}{1}{Snakes of Primes}
+Anna forms snakes out of two-digit prime numbers. Each next prime begins with the digit with which
+the previous prime ends. Every prime may be used at most once per snake. Determine the maximum length
+of such a snake.
+\end{problem}
+
+\begin{solution}
+Every two-digit prime ends in $1$, $3$, $7$ or $9$. So every prime in a snake, except for the
+first one, has to start with one of these digits. We therefore split the two-digit primes into
+two groups:
+\begin{itemize}
+  \item \textbf{Usable anywhere} (first digit $1$, $3$, $7$ or $9$):
+    $11$, $13$, $17$, $19$, $31$, $37$, $71$, $73$, $79$, $97$. These are $10$ primes.
+  \item \textbf{Only usable as the first prime} (first digit $2$, $4$, $5$, $6$ or $8$):
+    $23$, $29$, $41$, $43$, $47$, $53$, $59$, $61$, $67$, $83$, $89$.
+\end{itemize}
+A snake can contain all $10$ primes of the first group, but at most one prime of the second
+group. So its length is at most $11$. This length can actually be reached:
+
+\begin{center}
+\figur{2026-27-p1-1}
+\end{center}
+
+Therefore the maximum length is $\boxed{11}$.
+\end{solution}
+
+% ---------------------------------------------------------------
+\begin{problem}{2}{As Long as the Radius}
+\begin{minipage}[t]{.5\linewidth}
+Show that the highlighted segment is exactly as long as the radius of the semicircle.
+\end{minipage}\hfill
+\figur{2026-27-p2-1}
+\end{problem}
+
+\begin{solution}
+We name the points as in the figure. Here, $M$ is the centre and $r$ is the
+radius of the semicircle.
+
+\begin{center}
+\figur{2026-27-p2-2}
+\end{center}
+
+By the inscribed angle theorem, for the arc over $[BC]$ we have
+\[
+  \sphericalangle BMC=2\cdot\sphericalangle BAC=2\alpha .
+\]
+Moreover, $\sphericalangle CDM=2\alpha$. So triangle $MDC$ has angles of the same size at $M$ and at
+$D$ and is therefore, by the converse of the base angle theorem, isosceles with
+$\overline{CD}=\overline{MC}=r$.
+\end{solution}
+
+% ---------------------------------------------------------------
+\begin{problem}{3}{Midpoints in a Trapezium}
+In a trapezium with $\alpha+\beta=90^\circ$, the points $M$ and $N$ are the midpoints of the parallel
+sides $a$ and $c$. Determine the length of the segment $\overline{MN}$ in terms of $a$ and $c$.
+\end{problem}
+
+\begin{solution}
+Let $ABED$ be the trapezium with $\overline{AB}=a$ and $\overline{DE}=c$, where the angles $\alpha$
+and $\beta$ are adjacent to the side $a$. We extend the legs $[AD]$ and $[BE]$ until they intersect
+in $C$. Because of $\alpha+\beta=90^\circ$, triangle $ABC$ has a right angle at $C$. Since $[DE]$ is
+parallel to $[AB]$, we have $\overline{DE}<\overline{AB}$, i.e.\ $c<a$.
+
+\begin{center}
+\figur{2026-27-p3-1}
+\end{center}
+
+\textbf{$C$, $N$ and $M$ lie on a line.} Let $P$ be the intersection of $[CM]$ with
+$[DE]$. Since $[DE]$ is parallel to $[AB]$, the triangles $CDP$ and $CAM$ have the same angles and
+are similar, and so are the triangles $CPE$ and $CMB$. Therefore
+\[
+  \frac{\overline{DP}}{\overline{AM}}=\frac{\overline{CP}}{\overline{CM}}
+  =\frac{\overline{PE}}{\overline{MB}} .
+\]
+Because of $\overline{AM}=\overline{MB}$ it follows that $\overline{DP}=\overline{PE}$, so $P=N$.
+
+\textbf{Length of $\overline{MN}$.} By Thales' theorem, $C$ lies on the circle with diameter $[AB]$
+and centre $M$. So $\overline{CM}=\overline{AM}=\frac a2$. From the similarity above, with $P=N$ it
+follows that
+\[
+  \frac{\overline{CN}}{\overline{CM}}=\frac{\overline{DN}}{\overline{AM}}
+  \quad\Rightarrow\quad \overline{CN}=\overline{DN}=\frac c2 .
+\]
+Since $N$ lies on the segment $[CM]$, we get
+\[
+  \overline{MN}=\overline{CM}-\overline{CN}=\frac a2-\frac c2=\boxed{\frac{a-c}2}\,. \qedhere
+\]
+\end{solution}
+
+% ---------------------------------------------------------------
+\begin{problem}{6}{Folded Crêpe}
+\begin{minipage}[t]{.62\linewidth}\setlength{\parskip}{4pt}
+When a circular crêpe is folded up, the extensions of the folded edges intersect in a point $P$ and
+the folded-over rims intersect in two points $Q$ and $R$.
+
+Do the points $P$, $Q$ and $R$ lie on a straight line? Give reasons.
+\end{minipage}\hfill
+\figur{2026-27-p6-1}
+\end{problem}
+
+\begin{solution}
+Let $K_3$ be the rim of the crêpe. The folded edges are the chords $[P_1P_2]$ and $[Q_1Q_2]$; their
+extensions intersect in the point $X$ (called $P$ in the problem). The folded-over rims lie on the
+circles $K_1$ and $K_2$, which are obtained by reflecting $K_3$ in the folded edges. $K_1$ passes
+through $P_1$ and $P_2$, $K_2$ passes through $Q_1$ and $Q_2$. The two
+circles $K_1$ and $K_2$ intersect in $S_1$ and $S_2$ (called $R$ and $Q$ in the problem).
+
+\begin{center}
+\figur{2026-27-p6-2}
+\end{center}
+
+\textbf{Step 1.} The quadrilateral $P_1Q_1Q_2P_2$ is a cyclic quadrilateral of $K_3$. So opposite
+angles add up to $180^\circ$:
+\begin{align*}
+  \sphericalangle Q_2Q_1P_1&=180^\circ-\sphericalangle P_1P_2Q_2=\sphericalangle Q_2P_2X=:\alpha,\\
+  \sphericalangle Q_1P_1P_2&=180^\circ-\sphericalangle P_2Q_2Q_1=\sphericalangle XQ_2P_2=:\beta .
+\end{align*}
+Hence the triangles $XP_1Q_1$ and $XQ_2P_2$ have the same interior angles and are similar. It follows
+that
+\[
+  \frac{\overline{XP_2}}{\overline{XQ_1}}=\frac{\overline{XQ_2}}{\overline{XP_1}}
+  \iff \overline{XP_2}\cdot\overline{XP_1}=\overline{XQ_2}\cdot\overline{XQ_1}. \tag{I}
+\]
+
+\textbf{Step 2.} Besides $S_2$, the line $XS_2$ intersects the circle $K_1$ in another point $F_1$
+and, besides $S_2$, the circle $K_2$ in another point $F_2$. We show that
+$F_1=F_2$. The quadrilateral $P_1F_1S_2P_2$ is a cyclic quadrilateral of $K_1$, the quadrilateral
+$Q_1F_2S_2Q_2$ is a cyclic quadrilateral of $K_2$. As in step 1, the triangles $XP_2S_2$
+and $XF_1P_1$ are therefore similar to each other, and so are the triangles $XQ_2S_2$ and $XF_2Q_1$.
+It follows that
+\begin{align}
+  \overline{XP_2}\cdot\overline{XP_1}&=\overline{XS_2}\cdot\overline{XF_1}, \tag{II}\\
+  \overline{XQ_2}\cdot\overline{XQ_1}&=\overline{XS_2}\cdot\overline{XF_2}. \tag{III}
+\end{align}
+
+\textbf{Step 3.} With (I) we get
+\[
+  \overline{XS_2}\cdot\overline{XF_1}=\overline{XP_2}\cdot\overline{XP_1}
+  =\overline{XQ_2}\cdot\overline{XQ_1}=\overline{XS_2}\cdot\overline{XF_2}
+  \quad\Rightarrow\quad \overline{XF_1}=\overline{XF_2}.
+\]
+Since $F_1$ and $F_2$ both lie on the line $XS_2$ in the same direction from $X$, we have
+$F_1=F_2$. This point lies on $K_1$ as well as on $K_2$ and is different from $S_2$. So it is the
+second intersection point $S_1$ of the two circles.
+
+Hence $S_1$ lies on the line $XS_2$. \textbf{Yes}, the three points lie on a straight line.
+\end{solution}

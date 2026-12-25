@@ -1,0 +1,154 @@
+\contest{2015/16}
+
+% ---------------------------------------------------------------
+\begin{problem}{1}{Paul's PIN}
+Paul wants to think up a ten-digit PIN for his mobile phone. As the first digit from the left he
+chooses 3. He wants to choose the other digits in such a way that any two consecutive digits of the
+PIN form a two-digit number that is divisible either by 17 or by 23.
+
+Determine all possibilities for Paul's PIN.
+\end{problem}
+
+\begin{solution}
+The two-digit multiples of $17$ and $23$ are
+\[
+  D_{17}=\{17,34,51,68,85\}\qquad\text{and}\qquad D_{23}=\{23,46,69,92\}.
+\]
+Let the PIN be $d_0d_1\dots d_9$, such that $d_id_{i+1}\in D_{17}\cup D_{23}$ for every
+$i$. Starting with $d_0=3$, each digit determines the possible next digits. Only after
+a $6$ there are two options, $68$ and $69$:
+
+\begin{center}
+\figur{2015-16-p1-1}
+\end{center}
+
+The first path ends after seven digits, because no number in $D_{17}\cup D_{23}$ starts
+with a $7$. The other two paths reach ten digits, so the only possible PINs are
+\[
+  \boxed{3469234685}\qquad\text{and}\qquad\boxed{3469234692}\,. \qedhere
+\]
+\end{solution}
+
+% ---------------------------------------------------------------
+\begin{problem}{2}{An Angle at the Semicircle}
+Determine the size of the angle $\alpha$.
+\begin{center}
+\figur{2015-16-p2-1}
+\end{center}
+\end{problem}
+
+\begin{solution}
+We name the points as in the figure. Here, $A$ and $M$ are the centres of the two circular arcs, and
+$[AB]$ is the diameter of the circle around $M$.
+
+\begin{center}
+\figur{2015-16-p2-2}
+\end{center}
+
+Let $\sphericalangle BAC=\beta$ and $\sphericalangle CAD=\gamma$.
+\begin{itemize}
+  \item By the inscribed angle theorem for the chord $[AD]$, we have
+    $\sphericalangle DBA=\sphericalangle DCA=\alpha$. By Thales' theorem, triangle $ABD$ has a
+    right angle at $D$, so $\alpha+\beta+\gamma=90^\circ$.
+  \item Triangle $AMD$ is equilateral, since all of its sides are radii of the two circles, which
+    have the same size. Hence $\beta+\gamma=\sphericalangle MAD=60^\circ$.
+\end{itemize}
+It follows that $\alpha=90^\circ-60^\circ=\boxed{30^\circ}$.
+\end{solution}
+
+% ---------------------------------------------------------------
+\begin{problem}{4}{Intersection of Two Circles in a Square}
+\begin{minipage}[t]{.64\linewidth}\setlength{\parskip}{4pt}
+In the square $ABCD$, the circle around $D$ with radius $[DA]$ intersects the circle with diameter
+$[AB]$ in the point $S$. The line $AS$ intersects the side $[BC]$ in the point $P$.
+
+Show: $P$ is the midpoint of the side $[BC]$.
+\end{minipage}\hfill
+\figur{2015-16-p4-1}
+\end{problem}
+
+\begin{solution}
+Let $A$ be the origin of a coordinate system with $B$ on the $x$-axis and $D$ on the $y$-axis, and
+let $a$ be the side length of the square. For the circle $k_1$ around $D$ we have
+\[
+  k_1:\quad x^2+(y-a)^2=a^2
+  \iff x^2+y^2-2ay=0
+  \ \Rightarrow\ y=\frac{2a\pm\sqrt{4a^2-4x^2}}{2}=a\pm\sqrt{a^2-x^2}
+\]
+and for the circle $k_2$ with diameter $[AB]$
+\[
+  k_2:\quad \left(x-\frac a2\right)^2+y^2=\frac{a^2}{4}
+  \iff x^2-ax+y^2=0
+  \ \Rightarrow\ y=\pm\sqrt{ax-x^2} .
+\]
+Since $S$ lies inside the square, we have $0<y<a$. Therefore we have to choose the negative sign for
+$k_1$ and the positive sign for $k_2$. Equating the two gives
+\begin{align*}
+  a-\sqrt{a^2-x^2} &= \sqrt{ax-x^2} \qquad\bigm|\ (\;)^2\\
+  a^2-2a\sqrt{a^2-x^2}+a^2-x^2 &= ax-x^2\\
+  2a\left(a-\sqrt{a^2-x^2}\right) &= ax\\
+  \sqrt{a^2-x^2} &= a-\frac x2 \qquad\bigm|\ (\;)^2\\
+  a^2-x^2 &= a^2-ax+\frac{x^2}{4}\\
+  x\left(\frac54\,x-a\right) &= 0 .
+\end{align*}
+The solution $x=0$ belongs to the point $A$. So for $S$ we have $x=\tfrac45a$, and substituting into
+$k_2$ yields
+\[
+  y=\sqrt{\frac45\,a^2-\frac{16}{25}\,a^2}=\sqrt{\frac{4}{25}\,a^2}=\frac25\,a .
+\]
+The line from the origin $A$ through the intersection point $S\bigl(\tfrac45a,\tfrac25a\bigr)$ is
+therefore $y=\tfrac12x$. So for $x=a$ we have $y=\tfrac a2$. Hence
+$P\bigl(a,\tfrac a2\bigr)$ is the midpoint of the side $[BC]$.
+\end{solution}
+
+% ---------------------------------------------------------------
+\begin{problem}{5}{Three Bowls of Marbles}
+Andreas, Barbara and Charlotte each have a bowl of marbles. Andreas takes half of the marbles out of
+his bowl and puts them in equal parts into the bowls of the other two. After that, first Barbara
+does the same with the marbles in her bowl, and finally Charlotte does so as well. The three are
+amazed to find that everyone now has exactly as many marbles as at the beginning.
+
+Determine all numbers of marbles that the three can have in total.
+\end{problem}
+
+\begin{solution}
+Let $a$, $b$ and $c$ be the numbers of marbles that Andreas, Barbara and Charlotte have at the
+beginning. The three steps change these numbers as follows:
+\begin{align*}
+  (a,b,c)
+  &\mapsto \left(\tfrac a2,\ b+\tfrac a4,\ c+\tfrac a4\right)\\[2pt]
+  &\mapsto \left(\tfrac a2+\tfrac14\bigl(b+\tfrac a4\bigr),\
+      \tfrac12\bigl(b+\tfrac a4\bigr),\
+      c+\tfrac a4+\tfrac14\bigl(b+\tfrac a4\bigr)\right)\\
+  &\phantom{{}\mapsto{}}=\left(\tfrac{9}{16}a+\tfrac14b,\
+      \tfrac18a+\tfrac12b,\
+      \tfrac{5}{16}a+\tfrac14b+c\right)\\[2pt]
+  &\mapsto \left(\tfrac{9}{16}a+\tfrac14b+\tfrac14\bigl(\tfrac{5}{16}a+\tfrac14b+c\bigr),\
+      \tfrac18a+\tfrac12b+\tfrac14\bigl(\tfrac{5}{16}a+\tfrac14b+c\bigr),\
+      \tfrac12\bigl(\tfrac{5}{16}a+\tfrac14b+c\bigr)\right)\\
+  &\phantom{{}\mapsto{}}=\left(\tfrac{41}{64}a+\tfrac{5}{16}b+\tfrac14c,\
+      \tfrac{13}{64}a+\tfrac{9}{16}b+\tfrac14c,\
+      \tfrac{5}{32}a+\tfrac18b+\tfrac12c\right).
+\end{align*}
+At the end, everyone has as many marbles as at the beginning again. Equating and multiplying by $64$
+gives
+\begin{alignat*}{3}
+  \text{(I)}\quad   & 64a=41a+20b+16c &&\iff{}& -23a+20b+16c&=0,\\
+  \text{(II)}\quad  & 64b=13a+36b+16c &&\iff{}& 13a-28b+16c&=0,\\
+  \text{(III)}\quad & 64c=10a+8b+32c  &&\iff{}& 10a+8b-32c&=0 .
+\end{alignat*}
+From (I) and (II) it follows that $-23a+20b=13a-28b$, so $48b=36a$ and therefore $b=\tfrac34a$.
+Substituting into (III) yields $16a=32c$, so $a=2c$ and $b=\tfrac32c$.
+
+Since $b$ is an integer, $c$ has to be even. So let $c=2k$ with $k\in\N$. Then
+\[
+  (a,b,c)=(4k,3k,2k)=k\cdot(4,3,2).
+\]
+All intermediate states are integers as well:
+\[
+  (4k,3k,2k)\mapsto(2k,4k,3k)\mapsto(3k,2k,4k)\mapsto(4k,3k,2k).
+\]
+
+So the total number of marbles is $\boxed{9k\text{ with }k\in\N}$, i.e.\ every positive multiple of
+$9$ is possible.
+\end{solution}

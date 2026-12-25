@@ -1,0 +1,134 @@
+\contest{2016/17}
+
+% ---------------------------------------------------------------
+\begin{problem}{1}{Rechteck aus zwölf Quadraten}
+\begin{minipage}[t]{.6\linewidth}\setlength{\parskip}{4pt}
+Das abgebildete Rechteck ist in zwölf Quadrate zerlegt. Das gefärbte Quadrat hat einen
+Flächeninhalt von einem Quadratmeter.
+
+Wie groß ist der Flächeninhalt des ganzen Rechtecks?
+\end{minipage}\hfill
+\figur{2016-17-p1-1}
+\end{problem}
+
+\begin{solution}
+Alle Längen werden in Metern angegeben. Das gefärbte Quadrat hat die Seitenlänge $1$. Wir
+bezeichnen mit $x$ die Seitenlänge der beiden Quadrate links oben und mit $y$ die
+Seitenlänge der beiden mittelgroßen Quadrate rechts daneben.
+
+\begin{center}
+\figur{2016-17-p1-2}
+\end{center}
+
+Die vier kleinen Quadrate links unten haben alle die Seitenlänge $1$, das große Quadrat
+daneben hat also die Seitenlänge $2$. Die drei kleinsten Quadrate sind zusammen so breit
+wie zwei Quadrate der Seitenlänge $y$, sie haben also die Seitenlänge $\tfrac23y$.
+
+Vergleicht man die Breite des Rechtecks oben und unten, ergibt sich
+\[
+  2x+2y=4\quad\Rightarrow\quad x=2-y. \tag{I}
+\]
+Vergleicht man die Höhe des Rechtecks links und rechts, ergibt sich
+\[
+  2+x=2+y+\tfrac23y=2+\tfrac53y\quad\Rightarrow\quad x=\tfrac53y. \tag{II}
+\]
+Gleichsetzen liefert $2-y=\tfrac53y$, also $y=\tfrac34$. Der Flächeninhalt des ganzen
+Rechtecks ist somit
+\[
+  A=4\cdot\left(2+\tfrac53y\right)=4\cdot\left(2+\tfrac54\right)=\boxed{13\,\text{m}^2}\,. \qedhere
+\]
+\end{solution}
+
+% ---------------------------------------------------------------
+\begin{problem}{4}{Perlenkette}
+Maximilian bastelt für seine Schwester Theresa aus roten und schwarzen Perlen eine
+geschlossene Kette. Zwischen zwei gleichfarbige Perlen fügt er ein goldenes Zwischenstück
+ein, zwischen zwei verschiedenfarbige Perlen ein silbernes Zwischenstück. Theresa stellt
+fest, dass ihre Kette gleich viele goldene wie silberne Zwischenstücke hat.
+
+Zeige, dass die Anzahl der Perlen ein Vielfaches von 4 ist.
+\end{problem}
+
+\begin{solution}
+Seien $P_S$ und $P_R$ die Anzahlen der schwarzen bzw.\ roten Perlen und $B_S$ und $B_G$
+die Anzahlen der silbernen bzw.\ goldenen Zwischenstücke.
+
+\textbf{Beobachtung 1:} Da die Kette geschlossen ist, gibt es genauso viele Perlen wie
+Zwischenstücke, also $P_S+P_R=B_S+B_G$. Da $B_S=B_G$ gilt, ist diese Anzahl gerade.
+
+\textbf{Beobachtung 2:} Wir betrachten nun einen Teil einer beliebigen geschlossenen
+Kette aus schwarzen (\pearlblack) und roten (\pearlred) Perlen mit goldenen (\linkgold) und silbernen (\linksilver)
+Zwischenstücken und färben eine einzelne Perle um. Bis auf Vertauschen der Farben und
+Spiegelung gibt es drei Fälle:
+
+\begin{center}
+\begin{tabular}{@{}l@{\qquad}r@{\ \ $\to$\ \ }l@{\qquad}r@{\ \ $\to$\ \ }l@{}}
+  \textbf{Fall 1:} & \pearlblack\linkgold\pearlblack\linkgold\pearlblack & \pearlblack\linksilver\pearlred\linksilver\pearlblack & $(B_S,B_G)$ & $(B_S+2,\,B_G-2)$\\[3pt]
+  \textbf{Fall 2:} & \pearlblack\linkgold\pearlblack\linksilver\pearlred & \pearlblack\linksilver\pearlred\linkgold\pearlred & $(B_S,B_G)$ & $(B_S,\,B_G)$\\[3pt]
+  \textbf{Fall 3:} & \pearlblack\linksilver\pearlred\linksilver\pearlblack & \pearlblack\linkgold\pearlblack\linkgold\pearlblack & $(B_S,B_G)$ & $(B_S-2,\,B_G+2)$
+\end{tabular}
+\end{center}
+
+Beim Umfärben einer Perle ändert sich $B_S$ also entweder gar nicht oder um genau $\pm2$,
+während die Summe $B_S+B_G$ gleich bleibt.
+
+\medskip
+\textbf{Widerspruchsbeweis:} Angenommen, es gilt $B_S+B_G=4n+2$ mit $n\in\N_0$. Da
+$B_S=B_G$ ist, gilt $B_S=B_G=2n+1$. Durch kombinierte Anwendung der Fälle 1--3 ist es
+möglich, jede solche Kette in einen Zustand zu bringen, in dem $B_S=1$ und $B_G=4n+1$
+gilt: Solange $B_S\ge3$ ist, färbt man alle Perlen eines zusammenhängenden gleichfarbigen
+Abschnitts zwischen zwei silbernen Zwischenstücken nacheinander um. Dadurch werden diese
+beiden Zwischenstücke golden, und $B_S$ verringert sich um $2$.
+
+Nun betrachte man diese Kette mit nur einem silbernen Zwischenstück:
+
+\begin{center}
+\figur{2016-17-p4-1}
+\end{center}
+
+Geht man vom silbernen Zwischenstück aus einmal um die Kette herum, wechselt die Farbe nur
+an dieser einen Stelle. Da die Kette geschlossen ist, muss die Farbe aber zwingend an einer
+zweiten Stelle zurückwechseln, wodurch ein zweites silbernes Zwischenstück entsteht. Das
+ist ein Widerspruch zu $B_S=1$.
+
+Es gilt also $B_S+B_G\neq4n+2$. Da $B_S+B_G$ nach Beobachtung~1 gerade ist, muss die Anzahl
+der Zwischenstücke und damit auch die Anzahl der Perlen ein Vielfaches von $4$ sein.
+\end{solution}
+
+% ---------------------------------------------------------------
+\begin{problem}{5}{Jahreszahlen und Zweierpotenzen}
+Bestimme alle Jahreszahlen $N$, für die gilt: $N-2000$ ist eine Zweierpotenz und $N$ ist
+die Differenz zweier Zweierpotenzen.
+\end{problem}
+
+\begin{solution}
+Gesucht sind alle $N\in\N$, für die gilt:
+\begin{align}
+  N-2000 &= 2^k, & k&\in\N_0 \quad(\Rightarrow N>2000), \tag{1}\\
+  N &= 2^n-2^m, & n&>m,\ \ n,m\in\N_0 . \tag{2}
+\end{align}
+Betrachtet man $N$ als Binärzahl, bedeutet (2):
+\[
+  N=(1\underbrace{0\dots0}_{n\text{ Nullen}})_2-(1\underbrace{0\dots0}_{m\text{ Nullen}})_2
+   =(\underbrace{1\dots1}_{n-m\text{ Einsen}}\,\underbrace{0\dots0}_{m\text{ Nullen}})_2 .
+  \tag{$*$}
+\]
+Links von einer Null darf in der Binärdarstellung von $N$ also zwar eine Eins stehen,
+rechts von ihr aber nicht mehr. Mit $2000=11111010000_2$ wird (1) zu
+\[
+  N=(1\underbrace{0\dots0}_{k\text{ Nullen}})_2+11111\mathbf{01}0000_2 .
+\]
+Die hervorgehobenen Ziffern stehen an den Stellen $2^5$ und $2^4$. Für $k\le3$ und für
+$k\ge6$ bleiben sie bei der Addition unverändert, sodass in $N$ rechts von einer Null noch
+eine Eins steht. Da $N>2^6$ ist, steht links davon ebenfalls eine Eins, und $N$ hat nicht
+die Form~$(*)$. Es gibt für $k$ also nur folgende Möglichkeiten:
+
+\casehead{Fall 1:} $k=4$. Dann ist
+$N=10000_2+11111010000_2=11111100000_2=2^{11}-2^5=2016$.
+
+\casehead{Fall 2:} $k=5$. Dann ist
+$N=100000_2+11111010000_2=11111110000_2=2^{11}-2^4=2032$.
+
+\medskip
+Die gesuchten Jahreszahlen sind $\boxed{N=2016}$ und $\boxed{N=2032}$.
+\end{solution}

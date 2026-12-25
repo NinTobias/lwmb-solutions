@@ -1,0 +1,36 @@
+\contest{2025/26}
+
+% ---------------------------------------------------------------
+\begin{problem}{4}{A Length in the Semicircle}
+What is the length $x$? Justify your result!
+\begin{center}
+\figur{2025-26-p4-1}
+\end{center}
+\end{problem}
+
+\begin{solution}
+We name the points as in the figure. Here, $B$ is the centre of the
+semicircle.
+
+\begin{center}
+\figur{2025-26-p4-2}
+\end{center}
+
+By the inscribed angle theorem, every central angle is twice as large as the inscribed angle over the
+same arc. Therefore we have:
+\begin{align*}
+  \sphericalangle CBD &= 2\cdot\sphericalangle CAD = 2\cdot19^\circ = 38^\circ,\\
+  \sphericalangle DBE &= 2\cdot\sphericalangle DFE = 2\cdot21^\circ = 42^\circ,\\
+  \sphericalangle FBA &= 2\cdot\sphericalangle FDA = 2\cdot20^\circ = 40^\circ .
+\end{align*}
+Triangle $FBE$ is isosceles, since $[BF]$ and $[BE]$ are radii. If each of its base angles has the
+size $\alpha$, then $\sphericalangle EBF=180^\circ-2\alpha$. Since the four angles at $B$ together
+form a straight angle, it follows that
+\[
+  180^\circ=40^\circ+42^\circ+38^\circ+(180^\circ-2\alpha)
+  \quad\Rightarrow\quad 2\alpha=120^\circ
+  \quad\Rightarrow\quad \alpha=60^\circ .
+\]
+So triangle $FBE$ is equilateral, and we have
+$x=\overline{FE}=\overline{BF}=r=\boxed{5\,\text{cm}}$.
+\end{solution}

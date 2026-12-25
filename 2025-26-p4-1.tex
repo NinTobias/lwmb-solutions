@@ -1,0 +1,8 @@
+\begin{tikzpicture}[scale=2.5,font=\small]
+  \halbkreislinien
+  \pic[draw,angle radius=14mm,pic text={$19^\circ$},angle eccentricity=1.2] {angle=C--A--D};
+  \pic[draw,angle radius=12mm,pic text={$20^\circ$},angle eccentricity=1.25] {angle=F--D--A};
+  \pic[draw,angle radius=12mm,pic text={$21^\circ$},angle eccentricity=1.25] {angle=D--F--E};
+  \foreach \p in {A,B,C,D,E,F} \node[punkt] at (\p) {};
+  \node[below] at (.5,0) {$r=5$\,cm};
+\end{tikzpicture}%

@@ -1,0 +1,92 @@
+% ---------------------------------------------------------------
+%  Shared preamble of both language versions
+%  (the main files define \doclang as "de" or "en" beforehand)
+% ---------------------------------------------------------------
+\usepackage{etoolbox}
+% \lang{German}{English} picks the text for the current version.
+\ifdefstring{\doclang}{de}{\newcommand{\lang}[2]{#1}}{\newcommand{\lang}[2]{#2}}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\ifdefstring{\doclang}{de}%
+  {\usepackage[english,main=ngerman]{babel}}%
+  {\usepackage[ngerman,main=english]{babel}}
+
+\usepackage[sc]{mathpazo}
+\usepackage{mathtools,amssymb,amsthm}
+\usepackage{microtype}
+
+\usepackage[a4paper,margin=2.7cm,top=2.6cm,bottom=2.8cm]{geometry}
+\usepackage{booktabs,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{babel,calc,angles,arrows.meta,positioning,patterns,decorations.pathreplacing}
+\usepackage[most]{tcolorbox}
+\usepackage[hidelinks]{hyperref}
+\usepackage{bookmark}
+
+% --- Colours ----------------------------------------------------
+\definecolor{lwmbblau}{HTML}{1F5A96}
+\definecolor{lwmbrot}{HTML}{B8322A}
+\definecolor{lwmbgruen}{HTML}{2F7D4F}
+\definecolor{lwmblila}{HTML}{6B4A9C}
+\colorlet{hell}{lwmbblau!18}
+
+\tikzset{
+  >={Stealth[length=2mm]},
+  punkt/.style={circle,fill,inner sep=1.2pt},
+  feld/.style={draw,minimum size=6.5mm,inner sep=0pt,font=\small},
+}
+
+% --- Headings ---------------------------------------------------
+\addtokomafont{disposition}{\rmfamily}
+\addtokomafont{section}{\color{lwmbblau}}
+\setcounter{secnumdepth}{0}
+\setcounter{tocdepth}{2}
+\setlist{itemsep=2pt,topsep=4pt}
+
+% \contest{1998/99}
+\newcommand{\contest}[1]{\clearpage\section{LWMB #1}}
+
+% --- Problems ---------------------------------------------------
+% \begin{problem}{number}{short title} ... \end{problem}
+\newenvironment{problem}[2]{%
+  \subsection{\lang{Aufgabe}{Problem} #1 -- #2}%
+  \begin{tcolorbox}[enhanced,colback=lwmbblau!4,colframe=lwmbblau,
+    boxrule=0pt,leftrule=2.5pt,arc=0pt,left=9pt,right=9pt,top=6pt,bottom=6pt]%
+  \setlength{\parskip}{4pt}%
+}{\end{tcolorbox}}
+
+% --- Solutions --------------------------------------------------
+% \keeptogether avoids page breaks right before a solution, a list
+% or a centred figure.
+\makeatletter
+\newcommand{\keeptogether}{\@beginparpenalty=\@M}
+\makeatother
+\newenvironment{solution}{%
+  \keeptogether\begin{proof}[\normalfont\bfseries\lang{Lösung}{Solution}]%
+}{\end{proof}}
+
+% Case distinctions: \casehead{Case 1:}
+\newcommand{\casehead}[1]{\par\medskip\noindent\textbf{#1}\enspace}
+
+% --- Mathematics ------------------------------------------------
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\ggT}{ggT}
+\DeclareMathOperator{\kgV}{kgV}
+\newcommand{\divides}{\mid}
+\newcommand{\ndivides}{\nmid}
+\newcommand{\squareshape}{\square}
+\newcommand{\good}{\textcolor{lwmbgruen}{\checkmark}}
+\newcommand{\bad}{\textcolor{lwmbrot}{$\times$}}
+\DeclarePairedDelimiter{\ceil}{\lceil}{\rceil}
+\DeclarePairedDelimiter{\floor}{\lfloor}{\rfloor}
+
+% --- Shared figures ---------------------------------------------
+% \figur{1998-99-p2-1} inserts figures/1998-99-p2-1.tex. Each figure
+% exists only once and is used by both language versions.
+\input{figures/common}
+\newcommand{\figur}[1]{\input{figures/#1}}

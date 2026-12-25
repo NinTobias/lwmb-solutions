@@ -1,0 +1,17 @@
+\begin{tikzpicture}[scale=.62,line join=round]
+  \colorlet{ce}{lwmbrot!45}\colorlet{ck}{lwmbblau!30}\colorlet{cs}{lwmbblau!6}
+  \foreach \i in {0,...,3} \foreach \j in {0,...,3}{
+    \pgfmathtruncatemacro{\t}{(\i==0||\i==3?1:0)+(\j==0||\j==3?1:0)}
+    \ifcase\t \colorlet{cc}{cs}\or\colorlet{cc}{ck}\or\colorlet{cc}{ce}\fi
+    \draw[fill=cc] (\i,\j) rectangle ++(1,1);
+    \draw[fill=cc] ($(\i,4)+\j*(.45,.38)$)--++(1,0)--++(.45,.38)--++(-1,0)--cycle;
+    \draw[fill=cc] ($(4,\i)+\j*(.45,.38)$)--++(0,1)--++(.45,.38)--++(0,-1)--cycle;
+  }
+  \draw[thick] (0,0) rectangle (4,4) (0,4)--++(1.8,1.52)--++(4,0)--(4,4)
+     (5.8,5.52)--(5.8,1.52)--(4,0);
+  \begin{scope}[xshift=7.6cm,yshift=3.6cm,font=\small]
+    \draw[fill=ce] (0,0) rectangle (.6,.6); \node[right] at (.8,.3) {\lang{Eckwürfel}{Corner cube}: $1+2+3=6$};
+    \draw[fill=ck] (0,-1.1) rectangle (.6,-.5); \node[right] at (.8,-.8) {\lang{Kantenwürfel}{Edge cube}: $1+2=3$};
+    \draw[fill=cs] (0,-2.2) rectangle (.6,-1.6); \node[right] at (.8,-1.9) {\lang{Seitenwürfel}{Face cube}: $1$};
+  \end{scope}
+\end{tikzpicture}%

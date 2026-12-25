@@ -1,0 +1,210 @@
+\contest{2002/03}
+
+% ---------------------------------------------------------------
+\begin{problem}{1}{Quadratzahlen in der Kartenreihe}
+Schreibe jede der Zahlen $1,2,3,\dots,15$ auf je eine Karteikarte. Lege diese 15 Karten
+so in eine Reihe, dass die Summe der Zahlen auf zwei benachbarten Karten immer eine
+Quadratzahl ist.
+
+Wie viele solcher Anordnungen sind möglich?
+\end{problem}
+
+\begin{solution}
+Die Summe zweier verschiedener Karten ist mindestens $1+2=3$ und höchstens $14+15=29$. Als
+Quadratzahlen kommen also nur $4$, $9$, $16$ und $25$ in Frage. Damit ergeben sich für jede Karte die
+folgenden möglichen Nachbarn:
+
+\begin{center}
+\small\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{l|ccccccccccccccc}
+  Karte & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12 & 13 & 14 & 15\\
+  \midrule
+  Nachbarn & 3 & 7 & 1 & 5 & 4 & 3 & 2 & \textbf1 & \textbf7 & 6 & 5 & 4 & 3 & 2 & 1\\
+   & 8 & 14 & 6 & 12 & 11 & 10 & 9 & & & 15 & 14 & 13 & 12 & 11 & 10\\
+   & 15 & & 13 & & & & & & & & & & & &
+\end{tabular}
+\end{center}
+
+Die Karten $8$ und $9$ haben jeweils nur einen möglichen Nachbarn, sie müssen also die beiden Enden der
+Reihe sein. Wir beginnen am Ende mit der $9$. Solange eine Karte nur zwei mögliche Nachbarn hat, ist die
+nächste Karte erzwungen:
+\[
+  9-7-2-14-11-5-4-12-13-3 .
+\]
+Bei der $3$ bleiben die Nachbarn $1$ und $6$ übrig. Die Karten $1$, $6$, $8$, $10$ und $15$ wurden noch
+nicht verwendet, und die $8$ muss die letzte sein.
+
+\casehead{Möglichkeit 1:} Weiter mit der $6$. Dann ist $6-10-15-1-8$ erzwungen. Alle Karten sind
+verwendet, und die Reihe endet mit der $8$. \good
+
+\casehead{Möglichkeit 2:} Weiter mit der $1$ und dann mit der $15$. Dann ist $1-15-10-6$ erzwungen, und
+die einzigen Nachbarn der $6$ sind $10$ und $3$, die beide schon verwendet sind. Damit schließt sich der
+Kreis $3-1-15-10-6-3$, und die $8$ kann nicht mehr gelegt werden. \bad
+
+\casehead{Möglichkeit 3:} Weiter mit der $1$ und dann mit der $8$. Die $8$ hat keinen anderen Nachbarn,
+also endet die Reihe dort, obwohl $6$, $10$ und $15$ noch fehlen. \bad
+
+\medskip
+Es gibt also genau eine Reihe, die mit der $9$ beginnt, und durch Umkehren erhalten wir die Reihe, die
+mit der $8$ beginnt:
+\begin{gather*}
+  9,\,7,\,2,\,14,\,11,\,5,\,4,\,12,\,13,\,3,\,6,\,10,\,15,\,1,\,8\\
+  8,\,1,\,15,\,10,\,6,\,3,\,13,\,12,\,4,\,5,\,11,\,14,\,2,\,7,\,9
+\end{gather*}
+Es gibt genau $\boxed{2}$ mögliche Anordnungen.
+\end{solution}
+
+% ---------------------------------------------------------------
+\begin{problem}{2}{Zwei Kreise, ein Winkel}
+\begin{minipage}[t]{.56\linewidth}
+In der nebenstehenden Figur sind $M$ und $M'$ die Kreismittelpunkte. Die beiden Winkel
+$CAD$ und $MM'B$ haben das gleiche Winkelmaß $\varphi$. Bestimme $\varphi$.
+\end{minipage}\hfill
+\figur{2002-03-p2-1}
+\end{problem}
+
+\begin{solution}
+Sei $\alpha=\sphericalangle BAC$.
+
+\begin{center}
+\figur{2002-03-p2-2}
+\end{center}
+
+\begin{itemize}
+  \item Nach dem Umfangswinkelsatz über der Sehne $[DC]$ gilt
+    $\sphericalangle CBD=\sphericalangle CAD=\varphi$.
+  \item Da $[AB]$ ein Durchmesser ist, gilt nach dem Satz des Thales
+    $\sphericalangle ADB=90^\circ$. Mit der Innenwinkelsumme im Dreieck $ABD$ folgt
+    $\sphericalangle DBA=90^\circ-(\alpha+\varphi)$.
+  \item Das Dreieck $MBM'$ ist gleichschenklig mit $\overline{M'M}=\overline{M'B}$. Nach dem
+    Basiswinkelsatz gilt also
+    \[
+      \sphericalangle BMM'=\sphericalangle M'BM=90^\circ-\frac\varphi2 .
+    \]
+  \item Da $C$ auf $[M'B]$ liegt, ist
+    $\sphericalangle M'BM=\sphericalangle CBD+\sphericalangle DBA$. Einsetzen ergibt
+    \[
+      90^\circ-\frac\varphi2=\varphi+90^\circ-\alpha-\varphi
+      \quad\Rightarrow\quad \alpha=\frac\varphi2 .
+    \]
+  \item Da $D$ auf $[MM']$ liegt, ist $\sphericalangle BMD=\sphericalangle BMM'$. Mit der
+    Innenwinkelsumme im Dreieck $MBD$ folgt
+    \[
+      \sphericalangle MDB
+      =180^\circ-\Bigl(90^\circ-\frac\varphi2\Bigr)-\bigl(90^\circ-(\alpha+\varphi)\bigr)
+      =\frac32\varphi+\alpha .
+    \]
+  \item Es gilt $\overline{MD}=\overline{MB}$, da beide Strecken Radien des Kreises um $M$
+    sind. Das Dreieck $MBD$ ist also gleichschenklig, und es gilt
+    $\sphericalangle DBA=\sphericalangle MDB$. Somit
+    \[
+      90^\circ-(\alpha+\varphi)=\frac32\varphi+\alpha
+      \iff 180^\circ=5\varphi+4\alpha .
+    \]
+\end{itemize}
+Mit $\alpha=\frac\varphi2$ ergibt sich $180^\circ=7\varphi$ und damit
+\[
+  \boxed{\varphi=\frac{180^\circ}{7}\approx25{,}71^\circ}\,. \qedhere
+\]
+\end{solution}
+
+% ---------------------------------------------------------------
+\begin{problem}{3}{Diagonalen im Prisma}
+Die Grundfläche eines Prismas ist ein regelmäßiges $n$-Eck. Addiert man die Anzahl der
+Flächen- und Raumdiagonalen, so erhält man das Hundertfache der Anzahl der Kanten.
+Bestimme $n$.
+\end{problem}
+
+\begin{solution}
+Für ein Prisma mit einem $n$-Eck als Grundfläche gilt:
+\begin{itemize}
+  \item \textbf{Kanten:} Grundfläche, Deckfläche und Mantel tragen jeweils $n$ Kanten bei,
+    zusammen also $n+n+n=3n$.
+  \item \textbf{Flächendiagonalen:} Ein $n$-Eck hat $\frac{n(n-3)}2$ Diagonalen. Dazu kommen
+    zwei Diagonalen in jedem der $n$ Rechtecke des Mantels. Das sind insgesamt
+    \[
+      \frac{n(n-3)}2+\frac{n(n-3)}2+2n=n^2-3n+2n=n(n-1).
+    \]
+  \item \textbf{Raumdiagonalen:} Jede der $n$ Ecken der Grundfläche ist mit allen Ecken der
+    Deckfläche durch eine Raumdiagonale verbunden, außer mit der Ecke direkt darüber und
+    deren beiden Nachbarn. Das sind insgesamt $n(n-3)$.
+\end{itemize}
+
+\begin{center}
+\figur{2002-03-p3-1}
+\end{center}
+
+Damit muss gelten:
+\begin{align*}
+  100\cdot3n &= n(n-1)+n(n-3)\\
+  300n &= 2n^2-4n\\
+  0 &= n\,(2n-304).
+\end{align*}
+Da $n>0$ ist, folgt $2n-304=0$ und damit $\boxed{n=152}$.
+\end{solution}
+
+% ---------------------------------------------------------------
+\begin{problem}{5}{Stern im Quadrat}
+\begin{minipage}[t]{.62\linewidth}\setlength{\parskip}{4pt}
+In einem Quadrat mit der Seitenlänge $a$ sind die Seitenmitten mit den gegenüberliegenden
+Eckpunkten verbunden. Dadurch entsteht der gekennzeichnete Stern.
+
+Wie groß ist sein Flächeninhalt in Abhängigkeit von $a$?
+\end{minipage}\hfill
+\figur{2002-03-p5-1}
+\end{problem}
+
+\begin{solution}
+Wir legen das Quadrat in ein Koordinatensystem mit dem Ursprung in der linken unteren Ecke.
+Der Stern entsteht, indem man vom Quadrat acht kongruente Dreiecke abschneidet, je zwei an
+jeder Seite.
+
+\begin{center}
+\figur{2002-03-p5-2}
+\end{center}
+
+Die beiden eingezeichneten Verbindungslinien haben die Gleichungen
+\[
+  f(x)=-2x+a \qquad\text{und}\qquad g(x)=\tfrac12x .
+\]
+Aus $f(x)=g(x)$ folgt $x=\tfrac25a$, also
+$P\bigl(\tfrac25a,\,g(\tfrac25a)\bigr)=P\bigl(\tfrac25a,\,\tfrac15a\bigr)$. Das Dreieck
+$A_\triangle$ hat somit die Grundseite $\tfrac a2$ und die Höhe $h_\triangle=\tfrac15a$. Für
+den Flächeninhalt des Sterns ergibt sich
+\[
+  A_\star=A_\squareshape-8A_\triangle
+  =a^2-8\cdot\frac12\cdot\frac a2\cdot\frac a5
+  =a^2-\frac25a^2=\boxed{\frac35\,a^2}\,. \qedhere
+\]
+\end{solution}
+
+% ---------------------------------------------------------------
+\begin{problem}{6}{101 Kugeln in zwei Schalen}
+101 Kugeln sind fortlaufend von 1 bis 101 nummeriert. Sie werden auf zwei Schalen $A$ und
+$B$ verteilt. Die Kugel mit der Nummer 40 liegt in $A$. Sie wird nun in Schale $B$ gelegt.
+Dadurch erhöht sich in beiden Schalen der Mittelwert der Kugelnummern um $0{,}25$. Wie
+viele Kugeln sind anfangs in Schale $A$ gewesen?
+\end{problem}
+
+\begin{solution}
+Sei $n=101$. Die Summe aller Kugelnummern ist $\frac{101\cdot102}2=5151$. Zu Beginn sei
+$\lvert A\rvert=k$, dann ist $\lvert B\rvert=n-k$. Zudem seien $S_A$ und $S_B$ die Summen der
+Kugelnummern in den beiden Schalen, also $S_B=5151-S_A$.
+
+Da sich beide Mittelwerte um $\frac14$ erhöhen, gilt:
+\begin{align}
+  \frac{S_A-40}{k-1}-\frac{S_A}{k}=\frac14
+    &\iff 4S_A=k^2+159k, \tag{I}\\
+  \frac{S_B+40}{n-k+1}-\frac{S_B}{n-k}=\frac14
+    &\iff 4S_B=159(n-k)-(n-k)^2 . \tag{II}
+\end{align}
+Wegen $4S_A+4S_B=4\cdot5151=20604$ ergibt die Addition von (I) und (II)
+\[
+  20604=k^2+159k+159n-159k-n^2+2nk-k^2=159n-n^2+2nk .
+\]
+Mit $n=101$ folgt
+\[
+  20604=5858+202k \quad\Rightarrow\quad k=\frac{14746}{202}=73 .
+\]
+Zu Beginn waren also genau $\boxed{73\text{ Kugeln}}$ in Schale $A$.
+\end{solution}

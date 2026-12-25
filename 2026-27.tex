@@ -1,0 +1,151 @@
+\contest{2026/27}
+
+% ---------------------------------------------------------------
+\begin{problem}{1}{Schlangen aus Primzahlen}
+Anna bildet Schlangen aus zweistelligen Primzahlen. Dabei beginnt die jeweils nächste
+Primzahl mit der Ziffer, mit der die vorherige Primzahl endet. Jede Primzahl darf pro
+Schlange höchstens einmal verwendet werden. Bestimme die maximale Länge einer solchen
+Schlange.
+\end{problem}
+
+\begin{solution}
+Jede zweistellige Primzahl endet auf $1$, $3$, $7$ oder $9$. Jede Primzahl in einer Schlange, außer der
+ersten, muss also mit einer dieser Ziffern beginnen. Wir teilen die zweistelligen Primzahlen daher in zwei
+Gruppen ein:
+\begin{itemize}
+  \item \textbf{Überall verwendbar} (erste Ziffer $1$, $3$, $7$ oder $9$):
+    $11$, $13$, $17$, $19$, $31$, $37$, $71$, $73$, $79$, $97$. Das sind $10$ Primzahlen.
+  \item \textbf{Nur als erste Primzahl verwendbar} (erste Ziffer $2$, $4$, $5$, $6$ oder $8$):
+    $23$, $29$, $41$, $43$, $47$, $53$, $59$, $61$, $67$, $83$, $89$.
+\end{itemize}
+Eine Schlange kann alle $10$ Primzahlen der ersten Gruppe enthalten, aber höchstens eine Primzahl der
+zweiten Gruppe. Ihre Länge ist also höchstens $11$. Diese Länge lässt sich tatsächlich erreichen:
+
+\begin{center}
+\figur{2026-27-p1-1}
+\end{center}
+
+Die maximale Länge ist daher $\boxed{11}$.
+\end{solution}
+
+% ---------------------------------------------------------------
+\begin{problem}{2}{So lang wie der Radius}
+\begin{minipage}[t]{.5\linewidth}
+Zeige, dass die hervorgehobene Strecke genau so lang ist wie der Radius des Halbkreises.
+\end{minipage}\hfill
+\figur{2026-27-p2-1}
+\end{problem}
+
+\begin{solution}
+Wir bezeichnen die Punkte wie in der Abbildung. Dabei ist $M$ der Mittelpunkt und $r$ der
+Radius des Halbkreises.
+
+\begin{center}
+\figur{2026-27-p2-2}
+\end{center}
+
+Nach dem Satz über Umfangs- und Mittelpunktswinkel gilt für den Bogen über $[BC]$
+\[
+  \sphericalangle BMC=2\cdot\sphericalangle BAC=2\alpha .
+\]
+Außerdem ist $\sphericalangle CDM=2\alpha$. Das Dreieck $MDC$ hat also bei $M$ und bei $D$
+gleich große Winkel und ist nach der Umkehrung des Basiswinkelsatzes gleichschenklig mit
+$\overline{CD}=\overline{MC}=r$.
+\end{solution}
+
+% ---------------------------------------------------------------
+\begin{problem}{3}{Mittelpunkte im Trapez}
+In einem Trapez mit $\alpha+\beta=90^\circ$ sind die Punkte $M$ und $N$ die Mittelpunkte der
+parallelen Seiten $a$ und $c$. Bestimme die Länge der Strecke $\overline{MN}$ in Abhängigkeit
+von $a$ und $c$.
+\end{problem}
+
+\begin{solution}
+Sei $ABED$ das Trapez mit $\overline{AB}=a$ und $\overline{DE}=c$, wobei die Winkel $\alpha$ und
+$\beta$ an der Seite $a$ anliegen. Wir verlängern die Schenkel $[AD]$ und $[BE]$ bis zu ihrem
+Schnittpunkt $C$. Wegen $\alpha+\beta=90^\circ$ hat das Dreieck $ABC$ bei $C$ einen rechten
+Winkel. Da $[DE]$ parallel zu $[AB]$ ist, gilt $\overline{DE}<\overline{AB}$, also $c<a$.
+
+\begin{center}
+\figur{2026-27-p3-1}
+\end{center}
+
+\textbf{$C$, $N$ und $M$ liegen auf einer Geraden.} Sei $P$ der Schnittpunkt von $[CM]$ mit
+$[DE]$. Da $[DE]$ parallel zu $[AB]$ ist, stimmen die Dreiecke $CDP$ und $CAM$ in ihren Winkeln
+überein und sind ähnlich, ebenso die Dreiecke $CPE$ und $CMB$. Daher gilt
+\[
+  \frac{\overline{DP}}{\overline{AM}}=\frac{\overline{CP}}{\overline{CM}}
+  =\frac{\overline{PE}}{\overline{MB}} .
+\]
+Wegen $\overline{AM}=\overline{MB}$ folgt $\overline{DP}=\overline{PE}$, also ist $P=N$.
+
+\textbf{Länge von $\overline{MN}$.} Nach dem Satz des Thales liegt $C$ auf dem Kreis mit
+Durchmesser $[AB]$ und Mittelpunkt $M$. Also gilt $\overline{CM}=\overline{AM}=\frac a2$. Aus der
+Ähnlichkeit oben folgt mit $P=N$
+\[
+  \frac{\overline{CN}}{\overline{CM}}=\frac{\overline{DN}}{\overline{AM}}
+  \quad\Rightarrow\quad \overline{CN}=\overline{DN}=\frac c2 .
+\]
+Da $N$ auf der Strecke $[CM]$ liegt, ergibt sich
+\[
+  \overline{MN}=\overline{CM}-\overline{CN}=\frac a2-\frac c2=\boxed{\frac{a-c}2}\,. \qedhere
+\]
+\end{solution}
+
+% ---------------------------------------------------------------
+\begin{problem}{6}{Gefalteter Crêpe}
+\begin{minipage}[t]{.62\linewidth}\setlength{\parskip}{4pt}
+Beim Zusammenfalten eines kreisförmigen Crêpe schneiden sich die Verlängerungen der Faltkanten
+in einem Punkt $P$ und die umgeklappten Ränder in zwei Punkten $Q$ und $R$.
+
+Liegen die Punkte $P$, $Q$ und $R$ auf einer Geraden? Begründe.
+\end{minipage}\hfill
+\figur{2026-27-p6-1}
+\end{problem}
+
+\begin{solution}
+Sei $K_3$ der Rand des Crêpe. Die Faltkanten sind die Sehnen $[P_1P_2]$ und $[Q_1Q_2]$, ihre
+Verlängerungen schneiden sich im Punkt $X$ (in der Aufgabe $P$). Die umgeklappten Ränder liegen
+auf den Kreisen $K_1$ und $K_2$, die durch Spiegelung von $K_3$ an den Faltkanten entstehen.
+$K_1$ geht durch $P_1$ und $P_2$, $K_2$ geht durch $Q_1$ und $Q_2$. Die Schnittpunkte von $K_1$
+und $K_2$ nennen wir $S_1$ und $S_2$ (in der Aufgabe $R$ und $Q$).
+
+\begin{center}
+\figur{2026-27-p6-2}
+\end{center}
+
+\textbf{Schritt 1.} Das Viereck $P_1Q_1Q_2P_2$ ist ein Sehnenviereck von $K_3$. Gegenüberliegende
+Winkel ergänzen sich also zu $180^\circ$:
+\begin{align*}
+  \sphericalangle Q_2Q_1P_1&=180^\circ-\sphericalangle P_1P_2Q_2=\sphericalangle Q_2P_2X=:\alpha,\\
+  \sphericalangle Q_1P_1P_2&=180^\circ-\sphericalangle P_2Q_2Q_1=\sphericalangle XQ_2P_2=:\beta .
+\end{align*}
+Die Dreiecke $XP_1Q_1$ und $XQ_2P_2$ haben somit gleiche Innenwinkel und sind ähnlich. Daraus
+folgt
+\[
+  \frac{\overline{XP_2}}{\overline{XQ_1}}=\frac{\overline{XQ_2}}{\overline{XP_1}}
+  \iff \overline{XP_2}\cdot\overline{XP_1}=\overline{XQ_2}\cdot\overline{XQ_1}. \tag{I}
+\]
+
+\textbf{Schritt 2.} Die Gerade $XS_2$ schneidet den Kreis $K_1$ außer in $S_2$ noch in einem
+Punkt $F_1$ und den Kreis $K_2$ außer in $S_2$ noch in einem Punkt $F_2$. Wir zeigen, dass
+$F_1=F_2$ gilt. Das Viereck $P_1F_1S_2P_2$ ist ein Sehnenviereck von $K_1$, das Viereck
+$Q_1F_2S_2Q_2$ ein Sehnenviereck von $K_2$. Wie in Schritt 1 sind daher die Dreiecke $XP_2S_2$
+und $XF_1P_1$ sowie die Dreiecke $XQ_2S_2$ und $XF_2Q_1$ zueinander ähnlich. Es folgt
+\begin{align}
+  \overline{XP_2}\cdot\overline{XP_1}&=\overline{XS_2}\cdot\overline{XF_1}, \tag{II}\\
+  \overline{XQ_2}\cdot\overline{XQ_1}&=\overline{XS_2}\cdot\overline{XF_2}. \tag{III}
+\end{align}
+
+\textbf{Schritt 3.} Mit (I) ergibt sich
+\[
+  \overline{XS_2}\cdot\overline{XF_1}=\overline{XP_2}\cdot\overline{XP_1}
+  =\overline{XQ_2}\cdot\overline{XQ_1}=\overline{XS_2}\cdot\overline{XF_2}
+  \quad\Rightarrow\quad \overline{XF_1}=\overline{XF_2}.
+\]
+Da $F_1$ und $F_2$ von $X$ aus beide in der gleichen Richtung auf der Geraden $XS_2$ liegen, gilt
+$F_1=F_2$. Dieser Punkt liegt sowohl auf $K_1$ als auch auf $K_2$ und ist von $S_2$ verschieden.
+Er ist also der zweite Schnittpunkt $S_1$ der beiden Kreise.
+
+Damit liegt $S_1$ auf der Geraden $XS_2$. \textbf{Ja}, die drei Punkte liegen auf einer Geraden.
+\end{solution}

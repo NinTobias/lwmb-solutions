@@ -1,0 +1,13 @@
+\begin{tikzpicture}[scale=4.2,font=\small]
+  \draw[->] (-.08,0)--(1.15,0); \draw[->] (0,-.08)--(0,1.12);
+  \draw[gray] (0,0) rectangle (1,1);
+  \fill[lwmblila!25] (0,0)--(.4,.2)--(.5,0)--cycle;
+  \draw[line join=round] \sternpfad;
+  \draw[lwmbblau,thick] (0,1)--(.5,0) node[pos=.35,right] {$f$};
+  \draw[lwmblila,thick] (0,0)--(1,.5) node[pos=.75,above] {$g$};
+  \draw[dashed] (.4,0)--(.4,.2);
+  \node[punkt,label={80:$P$}] at (.4,.2) {};
+  \node at (.29,.065) {$A_\triangle$};
+  \node[below] at (.5,0) {$\tfrac12a$}; \node[below] at (1,0) {$a$};
+  \node[left] at (0,1) {$a$}; \node[below left] at (0,0) {$0$};
+\end{tikzpicture}%

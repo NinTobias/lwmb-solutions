@@ -1,0 +1,13 @@
+\begin{tikzpicture}[x=13mm,y=15mm]
+  \foreach \t [count=\i from 0] in {3,4,6,8,5,1,7}
+    \node[feld,label={[font=\scriptsize,lwmbblau]below:$d_{\i}$}] (a\i) at (\i,0) {\t};
+  \foreach \t [count=\i from 3] in {9,2,3,4,6,8,5}
+    \node[feld,label={[font=\scriptsize,lwmbblau]below:$d_{\i}$}] (b\i) at (\i,-1) {\t};
+  \foreach \t [count=\i from 8] in {9,2}
+    \node[feld,label={[font=\scriptsize,lwmbblau]below:$d_{\i}$}] (c\i) at (\i,-2) {\t};
+  \foreach \i in {0,...,5}{\pgfmathtruncatemacro{\j}{\i+1}\draw[->] (a\i)--(a\j);}
+  \foreach \i in {3,...,8}{\pgfmathtruncatemacro{\j}{\i+1}\draw[->] (b\i)--(b\j);}
+  \draw[->] (c8)--(c9);
+  \draw[->] (a2)--(b3); \draw[->] (b7)--(c8);
+  \node[right=2mm of a6] {\bad}; \node[right=2mm of b9] {\good}; \node[right=2mm of c9] {\good};
+\end{tikzpicture}%

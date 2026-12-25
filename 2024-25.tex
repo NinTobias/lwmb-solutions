@@ -1,0 +1,111 @@
+\contest{2024/25}
+
+% ---------------------------------------------------------------
+\begin{problem}{3 (2. Runde)}{Periodische Partner}
+Zwei positive ganze Zahlen $a$ und $b$ nennen wir \emph{periodische Partner}, wenn die
+beiden Brüche $\frac1a$ und $\frac1b$ eine reinperiodische Dezimalbruchdarstellung haben und
+die Ziffernfolge der Periode bei dem einen Bruch der Ziffernfolge der anderen Zahl entspricht
+(evtl.\ mit führenden Nullen), und umgekehrt. So sind zum Beispiel die beiden zweistelligen
+Zahlen $27$ und $37$ periodische Partner, weil $\frac1{27}=0{,}\overline{037}$ und
+$\frac1{37}=0{,}\overline{027}$. Bestimme alle Paare von dreistelligen Zahlen, die periodische
+Partner sind.
+\end{problem}
+
+\begin{solution}
+Seien $a$ und $b$ periodische Partner, und seien $k$ und $n$ die Periodenlängen von
+$\frac1a$ und $\frac1b$. Ein reinperiodischer Dezimalbruch mit der Periodenlänge $k$ ist gleich seiner
+Periode geteilt durch $10^k-1$. Daher gilt
+\[
+  \frac1a=\frac{b}{10^k-1},\qquad \frac1b=\frac{a}{10^n-1}
+  \quad\Rightarrow\quad 10^k-1=ab=10^n-1 ,
+\]
+und somit $k=n$ und $10^k=ab+1$.
+
+Nun seien $a$ und $b$ jeweils dreistellig, also $100\le a,b\le999$. Dann gilt
+\[
+  ab+1\ge100^2+1>10^4
+  \qquad\text{und}\qquad
+  ab+1\le999^2+1=10^6-2\cdot10^3+2<10^6 .
+\]
+Also ist $4<k<6$, und $10^k-1=ab$ kann nur für $k=5$ gelten. Damit ist
+\[
+  ab=99999=3^2\cdot41\cdot271 .
+\]
+Die Teiler von $99999$ sind
+\[
+  1,\ 3,\ 9,\ 41,\ 123,\ 271,\ 369,\ 813,\ 2439,\ 11111,\ 33333,\ 99999 ,
+\]
+also $a,b\in\{123,271,369,813\}$. Wegen $ab=99999$ bleiben die Paare $(123,813)$ und
+$(271,369)$. Beide sind tatsächlich periodische Partner:
+\[
+  \tfrac1{123}=0{,}\overline{00813},\quad
+  \tfrac1{813}=0{,}\overline{00123},\qquad
+  \tfrac1{271}=0{,}\overline{00369},\quad
+  \tfrac1{369}=0{,}\overline{00271}.
+\]
+Die Lösungen sind $\boxed{(123,\,813)}$ und $\boxed{(271,\,369)}$, bis auf die Reihenfolge.
+\end{solution}
+
+% ---------------------------------------------------------------
+\begin{problem}{4 (2. Runde)}{Tangenten an einen Umkreis}
+\begin{minipage}[t]{.55\linewidth}
+Im gleichschenklig-rechtwinkligen Dreieck $ABC$ ist $D$ der Mittelpunkt der Basis
+$\overline{AB}$. Der Punkt $E$ bildet zusammen mit den Punkten $C$ und $D$ wie in
+nebenstehender Abbildung ein gleichseitiges Dreieck. $F$ ist der Schnittpunkt der Geraden
+$AE$ mit der Seite $\overline{BC}$. Zeige, dass die Geraden $DC$ und $DE$ Tangenten an den
+Umkreis des Dreiecks $CFE$ sind.
+\end{minipage}\hfill
+\figur{2024-25-p4-1}
+\end{problem}
+
+\begin{solution}
+Ohne Beschränkung der Allgemeinheit wählen wir ein Koordinatensystem mit
+\[
+  D(0,0),\qquad A(-1,0),\qquad B(1,0),\qquad C(0,1).
+\]
+Das ist möglich, da die Basiswinkel $45^\circ$ groß sind und $D$ der Mittelpunkt von $[AB]$ ist, sodass
+$\overline{DA}=\overline{DB}=\overline{DC}$ gilt. Das gleichseitige Dreieck $CDE$ hat die Seitenlänge
+$1$ und die Höhe $\frac{\sqrt3}2$, also $E\bigl(\frac{\sqrt3}2,\frac12\bigr)$.
+
+\begin{center}
+\figur{2024-25-p4-2}
+\end{center}
+
+\textbf{Der Punkt $F$.} Die Gerade $AE$ hat die Steigung
+$\frac12:\bigl(1+\frac{\sqrt3}2\bigr)=\frac1{2+\sqrt3}$, ihre Gleichung ist also
+$y=\frac{x+1}{2+\sqrt3}$. Die Gerade $BC$ ist durch $y=1-x$ gegeben. Für den Schnittpunkt gilt
+\[
+  1-x=\frac{x+1}{2+\sqrt3}
+  \quad\Rightarrow\quad x=\frac{1+\sqrt3}{3+\sqrt3}=\frac1{\sqrt3}
+  \quad\Rightarrow\quad F\left(\frac1{\sqrt3},\,1-\frac1{\sqrt3}\right).
+\]
+
+\textbf{Der Umkreis von $CFE$.} Die Formel für den Umkreismittelpunkt eines Dreiecks in kartesischen
+Koordinaten ergibt, angewendet auf $C$, $F$ und $E$, den Punkt $M\bigl(\frac1{\sqrt3},1\bigr)$.
+Tatsächlich hat $M$ zu allen drei Punkten denselben Abstand:
+\begin{align*}
+  \overline{MC}^2&=\tfrac13, &
+  \overline{MF}^2&=\tfrac13, &
+  \overline{ME}^2&=\Bigl(\tfrac{\sqrt3}2-\tfrac1{\sqrt3}\Bigr)^2+\bigl(\tfrac12\bigr)^2
+    =\tfrac1{12}+\tfrac14=\tfrac13 .
+\end{align*}
+Der Umkreis ist also
+\[
+  k:\quad \left(x-\frac1{\sqrt3}\right)^2+(y-1)^2=\frac13 .
+\]
+
+\textbf{Die Tangenten.} Die Gerade $DC$ ist durch $x=0$ gegeben und die Gerade $DE$ durch
+$y=\frac1{\sqrt3}x$.
+\begin{itemize}
+  \item Einsetzen von $DC$ in $k$ ergibt $\frac13+(y-1)^2=\frac13$, also ist $y=1$ die einzige Lösung.
+  \item Einsetzen von $DE$ in $k$ ergibt
+    \begin{align*}
+      \Bigl(x-\tfrac1{\sqrt3}\Bigr)^2+\Bigl(\tfrac1{\sqrt3}x-1\Bigr)^2&=\tfrac13\\
+      x^2-\tfrac2{\sqrt3}x+\tfrac13+\tfrac13x^2-\tfrac2{\sqrt3}x+1&=\tfrac13\\
+      \tfrac43x^2-\tfrac4{\sqrt3}x+1&=0 .
+    \end{align*}
+    Die Diskriminante ist $\frac{16}3-4\cdot\frac43\cdot1=0$, also ist
+    $x=\frac4{\sqrt3}\cdot\frac38=\frac{\sqrt3}2$ die einzige Lösung.
+\end{itemize}
+Jede Gerade hat also genau einen Punkt mit $k$ gemeinsam, und das ist die Definition einer Tangente.
+\end{solution}

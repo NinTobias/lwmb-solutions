@@ -1,0 +1,208 @@
+\contest{2014/15}
+
+% ---------------------------------------------------------------
+\begin{problem}{2}{Framed Polygons}
+\begin{minipage}[t]{.62\linewidth}\setlength{\parskip}{4pt}
+Every regular $n$-gon can be framed without gaps by $n$ congruent tiles, as the drawing shows for
+the example $n=7$ with pentagonal tiles.
+
+For which values of $n$ can these tiles be regular polygons? How many vertices do these tiles have
+in that case?
+
+{\small Remark: A polygon is called regular if all of its sides have the same length and all of its
+interior angles have the same size.}
+\end{minipage}\hfill
+\figur{2014-15-p2-1}
+\end{problem}
+
+\begin{solution}
+The interior angle sum of an $n$-gon is $(n-2)\cdot180^\circ$. So if the $n$-gon is regular, every
+interior angle has the value
+\[
+  \alpha=\frac{(n-2)\cdot180^\circ}{n}=180^\circ-\frac{360^\circ}{n}.
+\]
+At every vertex of the $n$-gon, two of the framing tiles meet, as shown here for a square with four
+regular octagons:
+
+\begin{center}
+\figur{2014-15-p2-2}
+\end{center}
+
+So if the tiles are regular $m$-gons, we have:
+\begin{align*}
+  360^\circ &= 180^\circ-\frac{360^\circ}{n}
+               +2\left(180^\circ-\frac{360^\circ}{m}\right)\\
+  360^\circ &= 180^\circ-\frac{360^\circ}{n}+360^\circ-\frac{720^\circ}{m}\\
+  180^\circ &= 360^\circ\left(\frac1n+\frac2m\right)
+  \qquad\bigm|\ :180^\circ\\
+  1 &= \frac2n+\frac4m .
+\end{align*}
+It follows that $nm=2m+4n$ and therefore
+\[
+  n=\frac{2m}{m-4}=2+\frac{8}{m-4}\,.
+\]
+So $(m-4)\divides8$. Since $n>2$, we also need $m-4>0$. This only leaves
+$m\in\{5,6,8,12\}$, and all pairs $(n,m)$ are therefore
+\[
+  \boxed{L=\{(10,5),\,(6,6),\,(4,8),\,(3,12)\}}\,. \qedhere
+\]
+\end{solution}
+
+% ---------------------------------------------------------------
+\begin{problem}{3}{Four Primes}
+The product of four not necessarily different prime numbers is ten times their sum. Determine all
+possibilities for these four primes.
+\end{problem}
+
+\begin{solution}
+We have $p_1p_2p_3p_4=10\,(p_1+p_2+p_3+p_4)$, where every $p_i$ is prime. The right
+side is divisible by $2$ and $5$, so both primes have to appear on the left side.
+W.l.o.g.\ $p_1=2$, which gives $p_2p_3p_4=5\,(2+p_2+p_3+p_4)$, and w.l.o.g.\ $p_2=5$,
+which gives
+\[
+  p_3p_4=p_3+p_4+7 .
+\]
+
+\textbf{Observation 1:} $p_3\neq p_4$. Otherwise, with $m=p_3=p_4$ we would get
+$m^2-2m-7=0$, so $m_{1,2}=\frac{2\pm\sqrt{4+28}}{2}\notin\N$, a contradiction.
+
+\textbf{Observation 2:} $p_3$ and $p_4$ are odd. Otherwise, w.l.o.g.\ $p_3=2$, and
+$2p_4=p_4+9$ would give $p_4=9=3\cdot3$, a contradiction.
+
+\medskip
+So let $p_4=2n-1$ with $n\in\N$, $n\ge2$. Then
+\begin{align*}
+  p_3(2n-1) &= p_3+2n-1+7\\
+  2n\,p_3-p_3 &= p_3+2n+6\\
+  p_3 &= \frac{n+3}{n-1}=1+\frac{4}{n-1}.
+\end{align*}
+This is an integer only for $n\in\{-3,-1,0,2,3,5\}$, and since $n\ge2$, three cases
+remain:
+
+\casehead{Case 1:} $n=2$ gives $p_3=5$ and $p_4=3$, so $(p_1,p_2,p_3,p_4)=(2,5,5,3)$.
+Check: $2\cdot5\cdot5\cdot3=150=10\,(2+5+5+3)$.~\good
+
+\casehead{Case 2:} $n=3$ gives $p_3=3$ and $p_4=5$, a permutation of case 1.~\good
+
+\casehead{Case 3:} $n=5$ gives $p_3=2$ and $p_4=9=3\cdot3$, which is not prime.~\bad
+
+\medskip
+The only solution is $\boxed{\{2,\,3,\,5,\,5\}}$, up to the order of the four primes.
+\end{solution}
+
+% ---------------------------------------------------------------
+\begin{problem}{4}{Triangle in the Coordinate System}
+\begin{minipage}[t]{.62\linewidth}\setlength{\parskip}{4pt}
+Two vertices of a triangle lie on the axes of a coordinate system, its third vertex lies in the 4th
+quadrant. The areas of the parts of the triangle in the 1st, 2nd and 3rd quadrant are in the ratio
+$1:2:3$.
+
+What fraction of the area of the triangle lies in the 4th quadrant?
+\end{minipage}\hfill
+\figur{2014-15-p4-1}
+\end{problem}
+
+\begin{solution}
+Let the two vertices on the axes be $(-a,0)$ and $(0,b)$ with $a,b>0$. Let $x$ and $-y$
+be the remaining axis intercepts of the triangle, and let $A$ be the area in the
+1st~quadrant. Then the areas in the 2nd and 3rd~quadrant are $2A$ and $3A$.
+
+\begin{center}
+\figur{2014-15-p4-2}
+\end{center}
+
+\begin{itemize}
+  \item From the 2nd quadrant, $\tfrac12ab=2A$, so $A=\tfrac14ab$. From the 1st
+    quadrant, $\tfrac12bx=A=\tfrac14ab$, so $x=\tfrac12a$.
+  \item From the 3rd quadrant, $\tfrac12ay=3A$, so $\tfrac16ay=A=\tfrac14ab$ and
+    therefore $y=\tfrac32b$.
+\end{itemize}
+
+So the two sides of the triangle that meet in the 4th quadrant lie on the lines
+\[
+  f(x)=-2\,\frac ba\,x+b
+  \qquad\text{and}\qquad
+  h(x)=-\frac32\,\frac ba\,x-\frac32\,b .
+\]
+They intersect where
+\[
+  -2\,\frac ba\,x+b=-\frac32\,\frac ba\,x-\frac32\,b
+  \iff 5b=\frac ba\,x
+  \iff x=5a,
+\]
+which gives $y=-9b$. Let $B$ be the area in the 4th quadrant. The part of the triangle
+to the right of the $y$-axis has the area
+\begin{align*}
+  A+B &= \int_0^{5a}\bigl(f(x)-h(x)\bigr)\,dx
+       = \int_0^{5a}\left(-\frac12\,\frac ba\,x+\frac52\,b\right)dx
+       = -\frac12\int_0^{5a}\left(\frac ba\,x-5b\right)dx\\
+      &= -\frac12\left[\frac{b}{2a}\,x^2-5bx\right]_0^{5a}
+       = -\frac12\left(\frac{25}{2}\,ab-25\,ab\right)
+       = \frac{25}{4}\,ab .
+\end{align*}
+Since $A=\tfrac14ab$, we get $B=6ab=24A$. So the proportion in the 4th quadrant is
+\[
+  \frac{B}{A+2A+3A+B}=\frac{24A}{30A}=\boxed{80\%}\,. \qedhere
+\]
+\end{solution}
+
+% ---------------------------------------------------------------
+\begin{problem}{5}{Plus or Minus}
+Plus or minus signs are written between the numbers $4,5,6,\dots,n$. This creates an expression.
+
+For which values of $n$ can this expression take the value 0?
+\end{problem}
+
+\begin{solution}
+We want $S:=4\pm5\pm6\pm\dots\pm n=0$. For $n\le6$ there is no solution, because
+$4$, $4+5$, $4-5$, $4+5+6$, $4+5-6$, $4-5+6$ and $4-5-6$ are all different from $0$.
+So we can assume $n\ge7$.
+
+Notice that $S$ is the sum of its even terms plus the sum of its odd terms. Also:
+\begin{itemize}
+  \item The sum/difference of any amount of even numbers is even. \hfill(I)
+  \item The sum/difference of an odd amount of odd numbers is odd. \hfill(II)
+\end{itemize}
+
+We can now differentiate four cases for $n=4k-r$ with $k\ge2$ and $r\in\{0,1,2,3\}$.
+
+\casehead{Case $n=4k-3$:} The expression contains the $2k-3$ even numbers $4,6,\dots,4k-4$ and
+the $2k-3$ odd numbers $5,7,\dots,4k-3$. Since $2k-3$ is odd, the even terms add up to
+$2\alpha$ with $\alpha\in\Z$ by~(I), and the odd terms add up to $2\beta+1$ with
+$\beta\in\Z$ by~(II). Hence $S=2(\alpha+\beta)+1\neq0$.~\bad
+
+\casehead{Case $n=4k-2$:} Identical to the case $n=4k-3$, just with one more even number,
+which is irrelevant to the parity argument. Again $S\neq0$.~\bad
+
+\casehead{Case $n=4k-1$:} Consider four consecutive numbers $m,\,m+1,\,m+2,\,m+3$. If we
+choose the signs as follows, we get
+\[
+  m-(m+1)-(m+2)+(m+3)=0 .
+\]
+The numbers $4,5,\dots,4k-1$ can be split into $k-1$ blocks
+$\{4j,\,4j+1,\,4j+2,\,4j+3\}$ of four consecutive numbers with $1\le j\le k-1$. Choosing
+the signs like this in every block yields $S=0$.~\good
+
+\casehead{Case $n=4k$:} We can copy the case $n=4k-1$, except that for the numbers from $4$
+to $8$ we choose
+\[
+  4+5+6-7-8=0 .
+\]
+The remaining numbers $9,10,\dots,4k$ (if there are any) can again be split into blocks
+of four consecutive numbers, each of which contributes $0$. So $S=0$.~\good
+
+\begin{center}
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{c|ccc|cccc|cccc|cccc|c}
+  $n$ & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12 & 13 & 14 & 15 & 16 & 17 & 18 & \dots\\
+  \midrule
+  $S=0$ possible? & \bad & \bad & \bad & \good & \good & \bad & \bad & \good & \good & \bad
+    & \bad & \good & \good & \bad & \bad & \dots
+\end{tabular}
+\end{center}
+
+So the expression can take the value $0$ exactly for all numbers of the form
+\[
+  \boxed{n=4k-1\quad\text{and}\quad n=4k\quad\text{with }k\ge2}\,. \qedhere
+\]
+\end{solution}

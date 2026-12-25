@@ -1,0 +1,8 @@
+\begin{tikzpicture}[scale=.95,baseline={(0,1.6)}]
+  \foreach \i in {0,...,6}{
+    \pgfmathsetmacro{\w}{-90+\i*360/7}\pgfmathsetmacro{\v}{\w+360/7}
+    \pgfmathsetmacro{\u}{\w+180/7}
+    \draw[fill=lwmbblau!18] (\w:.85)--(\w:1.55)--(\u:1.95)--(\v:1.55)--(\v:.85)--cycle;
+  }
+  \draw[fill=lwmbblau!80] (-90:.85) \foreach \i in {1,...,6} {--({-90+\i*360/7}:.85)} --cycle;
+\end{tikzpicture}%

@@ -1,0 +1,10 @@
+\begin{tikzpicture}[scale=.8]
+  \foreach \i in {0,...,7}{
+    \pgfmathtruncatemacro{\q}{mod(\i,2)}
+    \ifnum\q=0 \colorlet{cc}{lwmbgruen!55}\else\colorlet{cc}{lwmbrot!55}\fi
+    \node[feld,fill=cc,minimum size=5.5mm] (o\i) at ({112.5-45*\i}:1.6) {};
+  }
+  \foreach \i in {0,...,7}{\pgfmathtruncatemacro{\j}{mod(\i+1,8)}\draw (o\i)--(o\j);}
+  \node[feld,fill=lwmbgruen!55,minimum size=4mm,label=right:{\small \lang{ungerade}{odd}}] at (3.4,.4) {};
+  \node[feld,fill=lwmbrot!55,minimum size=4mm,label=right:{\small \lang{gerade}{even}}] at (3.4,-.4) {};
+\end{tikzpicture}%

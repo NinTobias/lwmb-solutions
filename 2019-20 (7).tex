@@ -1,0 +1,214 @@
+\contest{2019/20}
+
+% ---------------------------------------------------------------
+\begin{problem}{2}{Three Rods of Equal Length}
+\begin{minipage}[t]{.6\linewidth}\setlength{\parskip}{4pt}
+Three rods of equal length are placed as in the figure so that the marked angles have the same size.
+
+Determine this size.
+\end{minipage}\hfill
+\figur{2019-20-p2-1}
+\end{problem}
+
+\begin{solution}
+We name the points as in the figure. So the three rods are $[AD]$, $[DB]$ and
+$[BC]$, and the marked angles have the size $\alpha$.
+
+\begin{center}
+\figur{2019-20-p2-2}
+\end{center}
+
+Because of $\overline{AD}=\overline{BD}$, triangle $ABD$ is isosceles. We denote its base angles by
+$\beta$, so we have
+\[
+  180^\circ=\alpha+2\beta. \tag{I}
+\]
+The marked angle at $B$ is $\sphericalangle CBA=\alpha$. Hence
+$\sphericalangle CBD=\alpha-\beta$, and from the angle sum in triangle $BCD$ it follows that
+$\sphericalangle BDC=180^\circ-\alpha-(\alpha-\beta)=180^\circ-2\alpha+\beta$. Because of
+$\overline{BD}=\overline{BC}$, this triangle is isosceles as well, so we have
+$\sphericalangle BDC=\sphericalangle DCB=\alpha$ and therefore
+\[
+  180^\circ-2\alpha+\beta=\alpha \iff 180^\circ=3\alpha-\beta. \tag{II}
+\]
+Equating (I) and (II) gives $\alpha+2\beta=3\alpha-\beta$, so $3\beta=2\alpha$.
+Substituting into (I) yields
+\[
+  180^\circ=\alpha+\frac43\alpha=\frac73\alpha
+  \quad\Rightarrow\quad
+  \boxed{\alpha=\frac{540^\circ}{7}\approx77.14^\circ}\,. \qedhere
+\]
+\end{solution}
+
+% ---------------------------------------------------------------
+\begin{problem}{3}{Paul's Curious Number}
+Paul discovers a positive integer with a curious property: its digits can be rearranged in a new
+order such that the new number formed in this way is three times the original number.
+
+Prove: The new number is divisible by 27.
+\end{problem}
+
+\begin{solution}
+Let the original number be
+\[
+  n=10^0d_0+10^1d_1+10^2d_2+\dots+10^kd_k
+\]
+with the digits $d_0,\dots,d_k$. The new number $n'=3n$ consists of the same digits in a
+different order. Let $i_0,i_1,\dots,i_k$ be the corresponding permutation of the exponents
+$0,1,\dots,k$, so that
+\[
+  n'=10^{i_0}d_0+10^{i_1}d_1+10^{i_2}d_2+\dots+10^{i_k}d_k .
+\]
+Now we look at $n'-n$. Rearranging, we get
+\[
+  n'-n=d_0\bigl(10^{i_0}-10^0\bigr)+d_1\bigl(10^{i_1}-10^1\bigr)+\dots
+       +d_k\bigl(10^{i_k}-10^k\bigr).
+\]
+Observe that $10^s-10^t=10^t\,(10^{s-t}-1)$ for $s>t$. Since $10^{s-t}\equiv1\pmod9$, we have
+$9\divides(10^{s-t}-1)$ and therefore $9\divides(10^s-10^t)$. The same holds for $s<t$ with the
+opposite sign, and for $s=t$ the difference is $0$. So $n'-n$ is a sum of multiples of $9$,
+which means $9\divides(n'-n)$.
+
+On the other hand, $n'-n=3n-n=2n$. Since $9\divides2n$ and $\gcd(2,9)=1$, we get $9\divides n$.
+Multiplying by $3$ yields $27\divides3n=n'$.
+\end{solution}
+
+% ---------------------------------------------------------------
+\begin{problem}{4}{Twice as Long}
+Given is the square $ABCD$ whose diagonals intersect in $S$. A line through $C$ that does not pass
+through $D$ intersects the diagonal $[BD]$ in the point $P$ and the side $[AD]$ in the point $Q$ in
+such a way that the segments $[DP]$ and $[DQ]$ have the same length.
+
+Show: The segment $[AQ]$ is twice as long as the segment $[SP]$.
+\end{problem}
+
+\begin{solution}
+In the figure, the segments $[DQ]$ and $[DP]$ of equal length are drawn in bold.
+\begin{center}
+\figur{2019-20-p4-1}
+\end{center}
+
+\textbf{Angles.} All angles marked in blue have the same size:
+\begin{itemize}
+  \item Since $\overline{DQ}=\overline{DP}$ and the diagonal bisects the right angle at $D$, the
+    base angle theorem gives
+    $\sphericalangle PQD=\sphericalangle DPQ=\frac{180^\circ-45^\circ}2=67.5^\circ$.
+  \item As vertical angles, $\sphericalangle BPC=\sphericalangle DPQ=67.5^\circ$.
+  \item The diagonals intersect at a right angle. From the angle sum in triangle
+    $PCS$ it follows that $\sphericalangle PCS=180^\circ-90^\circ-67.5^\circ=22.5^\circ$. Moreover,
+    $\sphericalangle SCB=45^\circ$, so $\sphericalangle PCB=22.5^\circ+45^\circ=67.5^\circ$.
+\end{itemize}
+Because of $\sphericalangle BPC=\sphericalangle PCB$, triangle $PBC$ is isosceles with
+$\overline{BP}=\overline{BC}$.
+
+\textbf{Lengths.} Let $s$ be the side length of the square. Then the diagonal has the length
+$s\sqrt2$, and with $\overline{BP}=\overline{BC}=s$ it follows that:
+\begin{align*}
+  \overline{SP} &= \overline{BP}-\overline{BS}
+    = s-\frac{\sqrt2}2\,s = s\left(1-\frac{\sqrt2}2\right),\\
+  \overline{DQ} &= \overline{DP} = \overline{BD}-\overline{BP}
+    = s\sqrt2-s = s\bigl(\sqrt2-1\bigr),\\
+  \overline{AQ} &= \overline{AD}-\overline{DQ}
+    = s-s\bigl(\sqrt2-1\bigr) = s\bigl(2-\sqrt2\bigr).
+\end{align*}
+Therefore
+\[
+  2\cdot\overline{SP}=2s\left(1-\frac{\sqrt2}2\right)=s\bigl(2-\sqrt2\bigr)=\overline{AQ}. \qedhere
+\]
+\end{solution}
+
+% ---------------------------------------------------------------
+\begin{problem}{5}{Arcs Between a 19-gon and a 20-gon}
+The vertices of a regular 20-gon and the vertices of a regular 19-gon lie on a circle in such a way
+that they divide the circle into 39 arcs.
+
+Show: At least one of these arcs has a central angle that is smaller than $0.5^\circ$.
+\end{problem}
+
+\begin{solution}
+We give the size of an arc by its central angle. Since a total of
+$39=19+20$ arcs are formed, no vertex of the 19-gon coincides with a vertex of the 20-gon.
+
+The vertices of the 19-gon divide the circle into $19$ arcs. The $20$ vertices of the 20-gon are
+distributed among them. By the pigeonhole principle, there is at least one arc between two
+neighbouring vertices $P_1$ and $P_2$ of the 19-gon that contains at least two vertices of the
+20-gon.
+
+More than two are not possible: If there were three consecutive vertices
+$S_1$, $S_2$, $S_3$ of the 20-gon there, then we would have
+\[
+  \overset{\frown}{S_1S_3}=2\cdot\frac{360^\circ}{20}=36^\circ
+  >\frac{360^\circ}{19}=\overset{\frown}{P_1P_2},
+\]
+a contradiction. So the arc contains exactly two neighbouring vertices $S_1$ and $S_2$.
+
+\begin{center}
+\figur{2019-20-p5-1}
+\end{center}
+
+For this arc we have
+$\overset{\frown}{P_1P_2}=\overset{\frown}{P_1S_1}+\overset{\frown}{S_1S_2}+\overset{\frown}{S_2P_2}$,
+so
+\[
+  \overset{\frown}{P_1S_1}+\overset{\frown}{S_2P_2}
+  =\frac{360^\circ}{19}-\frac{360^\circ}{20}=\frac{360^\circ}{380}=\frac{18}{19}^\circ .
+\]
+One of these two arcs is at most half as large as their sum:
+\[
+  \min\Bigl(\overset{\frown}{P_1S_1},\,\overset{\frown}{S_2P_2}\Bigr)
+  \le\frac12\cdot\frac{18}{19}^\circ=\frac{9}{19}^\circ<\frac12^\circ .
+\]
+Since there are no further vertices between $P_1$ and $S_1$ or between $S_2$ and $P_2$, these are
+two of the $39$ arcs. This proves the claim.
+\end{solution}
+
+% ---------------------------------------------------------------
+\begin{problem}{6}{Writing Numbers One After the Other}
+The equation $a\cdot b+a\cdot b=\overline{ab}$ is written on a board.
+
+Here, $a$ and $b$ are positive integers with the same number of digits. $\overline{ab}$ denotes the
+number that is formed by writing the numbers $a$ and $b$ one after the other; e.g.\
+$\overline{ab}=2019$ if $a=20$ and $b=19$.
+
+Determine all numbers $a$ and $b$ that satisfy the equation on the board.
+\end{problem}
+
+\begin{solution}
+Let $a,b\in\Z^+$ with $k$ digits each. Then $\overline{ab}=10^ka+b$, and the
+equation reads
+\[
+  2ab=10^ka+b \iff b\,(2a-1)=10^k\,a=2^k5^k\,a .
+\]
+So $2a-1$ is a divisor of $10^ka$. Since $\gcd(a,2a-1)=1$, Euclid's lemma gives
+$2a-1\divides10^k$. Since $2a-1$ is odd, we even have $2a-1\divides5^k$. The divisors
+of $5^k$ are $5^0,5^1,\dots,5^k$, so there is a $j$ with $2a-1=5^j$ and $0\le j\le k$. Hence
+\[
+  a=\frac{5^j+1}2 \qquad\text{and}\qquad b=\frac{10^ka}{5^j}=2^ja\cdot10^{k-j}.
+\]
+Since $a$ has exactly $k$ digits, the number of digits of $a$ has to be at least $j$:
+
+\begin{center}
+\begin{tabular}{c|cccccc}
+  $j$ & 0 & 1 & 2 & 3 & 4 & 5\\
+  \midrule
+  $a=\frac{5^j+1}2$ & 1 & 3 & 13 & 63 & 313 & 1563\\[3pt]
+  digits $k$ of $a$ & 1 & 1 & 2 & 2 & 3 & 4\\
+  $j\le k$? & \good & \good & \good & \bad & \bad & \bad
+\end{tabular}
+\end{center}
+
+From $j=3$ on, the number of digits permanently falls behind $j$: For $j\ge3$ we have
+\[
+  5^j+1=125\cdot5^{j-3}+1<200\cdot10^{j-3}=2\cdot10^{j-1},
+\]
+so $a<10^{j-1}$, and $a$ has at most $j-1$ digits. This only leaves the cases
+$0\le j\le2$:
+
+\begin{itemize}
+  \item $j=0$: $a=1$, $k=1$, $b=10$. Here $b$ has two digits, i.e.\ more than $a$. \bad
+  \item $j=1$: $a=3$, $k=1$, $b=6$. Check: $2\cdot3\cdot6=36$. \good
+  \item $j=2$: $a=13$, $k=2$, $b=52$. Check: $2\cdot13\cdot52=1352$. \good
+\end{itemize}
+
+The solutions are $\boxed{(a,b)=(3,6)}$ and $\boxed{(a,b)=(13,52)}$.
+\end{solution}

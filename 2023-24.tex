@@ -1,0 +1,41 @@
+\contest{2023/24}
+
+% ---------------------------------------------------------------
+\begin{problem}{1}{Vertauschte Ziffern}
+Florian schreibt eine dreistellige Zahl an die Tafel und erkennt: \glqq Meine Zahl ist durch
+3 teilbar.\grqq{} David vertauscht die ersten beiden Ziffern von Florians Zahl und bemerkt:
+\glqq Meine Zahl ist durch 4 teilbar.\grqq{} Nun vertauscht Mirjam die letzten beiden Ziffern
+von Davids Zahl und stellt fest: \glqq Meine Zahl ist durch 5 teilbar.\grqq
+
+Welche Zahl kann Florian an die Tafel geschrieben haben? Bestimme alle Möglichkeiten.
+\end{problem}
+
+\begin{solution}
+Sei $100d_1+10d_2+d_3$ mit $d_1,d_2,d_3\in\{0,1,\dots,9\}$ und $d_1\neq0$ Florians Zahl. Die drei
+Aussagen lauten
+\begin{align}
+  100d_1+10d_2+d_3&\equiv0\pmod3, \tag{I}\\
+  100d_2+10d_1+d_3&\equiv0\pmod4, \tag{II}\\
+  100d_2+10d_3+d_1&\equiv0\pmod5. \tag{III}
+\end{align}
+
+Aus (III) folgt $d_1\equiv0\pmod5$, und wegen $d_1\neq0$ bleibt nur $d_1=5$.
+
+Einsetzen in (II) ergibt $100d_2+50+d_3\equiv0\pmod4$. Wegen $100\equiv0$ und
+$50\equiv-2\pmod4$ bedeutet das $d_3\equiv2\pmod4$, also $d_3\in\{2,6\}$.
+
+Schließlich wird (I) wegen $100\equiv10\equiv1\pmod3$ zu $d_1+d_2+d_3\equiv0\pmod3$ mit
+$d_1=5$:
+
+\casehead{Fall 1:} $d_3=2$. Dann ist $d_2+7\equiv0\pmod3$, d.\,h.\ $d_2\equiv2\pmod3$, also
+$d_2\in\{2,5,8\}$.
+
+\casehead{Fall 2:} $d_3=6$. Dann ist $d_2+11\equiv0\pmod3$, d.\,h.\ $d_2\equiv1\pmod3$, also
+$d_2\in\{1,4,7\}$.
+
+\medskip
+Alle diese Ziffern erfüllen (I), (II) und (III), Florians Zahl kann also jede der folgenden sein:
+\[
+  \boxed{516,\ 522,\ 546,\ 552,\ 576,\ 582}\,. \qedhere
+\]
+\end{solution}

@@ -1,0 +1,19 @@
+\begin{tikzpicture}[scale=2.15,font=\small]
+  \crepepunkte
+  \draw[gray] (-1.2824,.0897) circle[radius=1]; \draw[gray] (.5115,.2935) circle[radius=1];
+  \draw[dashed] (0,0) circle[radius=1];
+  \draw[thick] (P1) arc[start angle=226,end angle=317,radius=1]
+    (Q2) arc[start angle=102.7,end angle=126,radius=1]
+    (P1) arc[start angle=-54,end angle=46,radius=1]
+    (Q2) arc[start angle=137,end angle=282.7,radius=1];
+  \draw[lwmbblau,thick] (P1)--(X)--(Q1);
+  \draw[lwmbblau!60] (P1)--(Q1) (P2)--(Q2);
+  \draw[lwmbgruen,thick] (X)--(S1);
+  \pic[draw=lwmbrot,angle radius=4.5mm] {angle=Q2--P2--X};
+  \pic[draw=lwmbrot,angle radius=4.5mm,pic text={$\alpha$},angle eccentricity=1.5] {angle=Q2--Q1--P1};
+  \pic[draw=lwmblila,angle radius=6mm,pic text={$\beta$},angle eccentricity=.6] {angle=Q1--P1--P2};
+  \pic[draw=lwmblila,angle radius=4mm] {angle=X--Q2--P2};
+  \foreach \p/\n/\w in {P1/P_1/-120,P2/P_2/165,Q1/Q_1/-40,Q2/Q_2/15,X/X/90,S1/S_1/0,S2/S_2/0}
+    \node[punkt,label={\w:$\n$}] at (\p) {};
+  \node[gray] at (-2.05,1.0) {$K_1$}; \node[gray] at (1.35,1.1) {$K_2$}; \node at (0,-1.13) {$K_3$};
+\end{tikzpicture}%

@@ -1,0 +1,29 @@
+\begin{tikzpicture}[scale=.85]
+  \begin{scope}
+    \draw[gray!70] (0,0) rectangle (3.4,3.4);
+    \draw[->] (-.2,0) -- (4,0); \draw[->] (0,-.2) -- (0,4);
+    \coordinate (A) at (0,1.5); \coordinate (B) at (2.8,0); \coordinate (C) at (1.6,3.4);
+    \draw[thick,fill=hell] (A)--(B)--(C)--cycle;
+    \node[punkt] at (A){}; \node[punkt] at (B){}; \node[punkt] at (C){};
+    \node[left] at (A) {$A(0,y)$};
+    \node[below] at ($(B)+(-.45,0)$) {$B(x_2,0)$};
+    \node[above] at (C) {$C(x_1,a)$};
+    \node[left] at (0,3.4) {$a$};
+    \node[below] at (3.4,0) {$a$};
+    \node at (1.7,-1.1) {\lang{Fall 1}{Case 1}};
+  \end{scope}
+  \begin{scope}[xshift=8cm]
+    \draw[gray!70] (0,0) rectangle (3.4,3.4);
+    \draw[->] (-.2,0) -- (4,0); \draw[->] (0,-.2) -- (0,4);
+    \coordinate (A) at (0,1.2); \coordinate (B) at (2.9,3.4); \coordinate (C) at (1.4,3.4);
+    \draw[thick,fill=hell] (A)--(B)--(C)--cycle;
+    \draw[lwmbrot,very thick] (0,1.2)--(0,3.4) node[midway,left]{$a-y$};
+    \node[punkt] at (A){}; \node[punkt] at (B){}; \node[punkt] at (C){};
+    \node[left] at (A) {$A(0,y)$};
+    \node[above right] at ($(B)+(-.35,0)$) {$B(x_2,a)$};
+    \node[above] at ($(C)+(-.1,0)$) {$C(x_1,a)$};
+    \node[left] at (0,3.5) {$a$};
+    \node[below right] at (3.4,0) {$a$};
+    \node at (1.7,-1.1) {\lang{Fall 3}{Case 3}};
+  \end{scope}
+\end{tikzpicture}%

@@ -1,0 +1,77 @@
+\contest{2005/06}
+
+% ---------------------------------------------------------------
+\begin{problem}{1}{Pieces of Paper}
+A piece of paper is cut into 7 or 10 pieces. Now one of the resulting pieces is again cut into
+either 7 or 10 pieces; this process is repeated several times.
+
+Is it possible to obtain 2006 pieces of paper in this way?
+\end{problem}
+
+\begin{solution}
+Cutting one piece into $7$ increases the number of pieces by $7-1=6$, cutting it
+into $10$ increases it by $10-1=9$:
+
+\begin{center}
+\figur{2005-06-p1-1}
+\end{center}
+
+So the total number of pieces $N$ after cutting into $7$ pieces $n$ times and
+into $10$ pieces $m$ times is given by
+\[
+  N = 6n+9m+1 .
+\]
+If $N=2006$, we have $2005=3(2n+3m)$. But since $3\ndivides2005$, ending up
+with exactly $2006$ pieces is \textbf{impossible}.
+\end{solution}
+
+% ---------------------------------------------------------------
+\begin{problem}{5}{Four Primes}
+Among four different prime numbers, all of which are greater than 5, the largest and the
+smallest differ by less than 10. Show that the sum of these four primes is divisible by 60.
+\end{problem}
+
+\begin{solution}
+Let $n>5$ be the smallest of the four primes and consider the numbers from $n$
+to $n+9$. Half of them are divisible by two, and since $n>5$, all of those are
+composite. This leaves $n$, $n+2$, $n+4$, $n+6$ and $n+8$ as candidates.
+
+\textbf{Divisibility by 12.} Exactly one of $n$, $n+2$, $n+4$ is divisible by
+$3$. It is not the prime $n$. If it were $n+2$, then $n+8$ would be divisible by
+$3$ as well and only three candidates would remain. So for four of the
+candidates to be prime, we need $3\divides n+4$, and the four primes are $n$,
+$n+2$, $n+6$ and $n+8$:
+
+\begin{center}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{l|cccccccccc}
+   & $n$ & $n{+}1$ & $n{+}2$ & $n{+}3$ & $n{+}4$ & $n{+}5$ & $n{+}6$ & $n{+}7$ & $n{+}8$ & $n{+}9$\\
+  \midrule
+  divisible by 2 & & $\bullet$ & & $\bullet$ & & $\bullet$ & & $\bullet$ & & $\bullet$\\
+  divisible by 3 & & $\bullet$ & & & $\bullet$ & & & $\bullet$ & & \\
+  divisible by 5 & & & & & $\bullet$ & & & & & $\bullet$\\
+  \midrule
+  prime & \good & & \good & & & & \good & & \good &
+\end{tabular}
+\end{center}
+
+From $3\divides n+4$ and $2\divides n+1$ we get $6\divides n+1$, i.e.\ $n+1=6k$ and
+$n=6k-1$ for some $k\in\N_{>1}$. Now the sum of the primes is
+\[
+  S = n+(n+2)+(n+6)+(n+8) = 4n+16 = 24k+12 = 12(2k+1),
+\]
+and therefore $12\divides S$.
+
+\textbf{Divisibility by 20.} Since $n$, $n+2$, $n+6$ and $n+8$ are primes greater
+than $5$, none of them is divisible by $5$. Shifting by $5$, neither are $n+5$,
+$n+7$, $n+1$ and $n+3$. But two of the ten consecutive numbers are multiples of
+$5$, which forces $5\divides n+4$ and $5\divides n+9$. As $n+9$ is even, even
+$10\divides n+9$ holds. So $n+9=10l$, i.e.\ $n=10l-9$ for some $l\in\N_{>1}$, and
+\[
+  S = 4n+16 = 4(10l-9)+16 = 40l-20 = 20(2l-1),
+\]
+and therefore $20\divides S$.
+
+Since $12\divides S$ and $20\divides S$, their least common multiple divides $S$ as
+well. With $\lcm(12,20)=60$ we get $60\divides S$.
+\end{solution}

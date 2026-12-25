@@ -1,0 +1,195 @@
+\contest{2008/09}
+
+% ---------------------------------------------------------------
+\begin{problem}{1}{Zerlegung eines Vierecks}
+\begin{minipage}[t]{.58\linewidth}\setlength{\parskip}{4pt}
+Das abgebildete Viereck soll durch einen einzigen geraden Schnitt so zerlegt
+werden, dass zwei Teile gleicher Form und Größe entstehen.
+
+Begründe, dass dies möglich ist.
+\end{minipage}\hfill
+\figur{2008-09-p1-1}
+\end{problem}
+
+\begin{solution}
+Wir legen das Viereck mit den Ecken $(0,0)$, $(4,0)$, $(4,3)$ und $(0,1)$ in ein
+Koordinatensystem. Der Schnitt geht durch die Punkte $(2,2)$ und $(3,0)$.
+
+\begin{center}
+\figur{2008-09-p1-2}
+\end{center}
+
+Der Punkt $(2,2)$ ist der Mittelpunkt der oberen Seite, denn
+$\tfrac12\bigl((0,1)+(4,3)\bigr)=(2,2)$. Beide Hälften der oberen Seite und die
+Schnittstrecke sind gleich lang:
+\[
+  \sqrt{2^2+1^2}=\sqrt5
+  \qquad\text{und}\qquad
+  \sqrt{(3-2)^2+(0-2)^2}=\sqrt5 .
+\]
+Wie zu sehen ist, haben damit beide Teilvierecke der Reihe nach die Seitenlängen
+$1$, $3$, $\sqrt5$, $\sqrt5$ und jeweils einen rechten Winkel zwischen den Seiten
+der Längen $1$ und $3$. Dadurch sind sie eindeutig festgelegt. Das Viereck wird
+also in zwei kongruente Hälften geteilt.
+\end{solution}
+
+% ---------------------------------------------------------------
+\begin{problem}{2}{Produkt aller Differenzen}
+Gegeben sind sechs verschiedene Zahlen. Theo bildet alle möglichen Differenzen von
+je zwei dieser Zahlen. Anschließend multipliziert er diese Ergebnisse miteinander.
+
+Warum ist dieses Produkt immer negativ?
+\end{problem}
+
+\begin{solution}
+Es sei $M=\{x_1,x_2,\dots,x_6\}$ die Menge der ausgewählten Zahlen.
+
+\begin{center}
+\figur{2008-09-p2-1}
+\end{center}
+
+Da alle Differenzen gebildet werden, beinhaltet das Produkt für je zwei
+verschiedene Zahlen $x_i,x_j\in M$ sowohl den Term $x_i-x_j$ als auch den Term
+$x_j-x_i$, also den kombinierten Term $-(x_i-x_j)^2$. Bei sechs Zahlen gibt es
+$\binom62=15$ solche Paare. Damit ist das Produkt aller Differenzen
+\[
+  \prod_{\substack{x,y\in M\\x\neq y}}(x-y)
+  =\prod_{\substack{x,y\in M\\x<y}}\bigl(-(x-y)^2\bigr)
+  =(-1)^{15}\cdot\prod_{\substack{x,y\in M\\x<y}}(x-y)^2<0 ,
+\]
+denn alle Quadrate sind positiv, weil die Zahlen verschieden sind.
+\end{solution}
+
+% ---------------------------------------------------------------
+\begin{problem}{3}{Zahlen wegwischen}
+An der Tafel stehen die natürlichen Zahlen von 1 bis $n$. Du darfst immer dann drei
+Zahlen wegwischen, wenn eine dieser Zahlen die Summe der beiden anderen ist.
+
+Für welche $n\le20$ kannst Du alle Zahlen wegwischen?
+\end{problem}
+
+\begin{solution}
+Da drei Zahlen verwendet werden müssen, ist $n>2$. Da sich zudem die Anzahl der an
+der Tafel stehenden Zahlen in jeder Runde um genau drei verringert, muss
+$3\divides n$ gelten~(I).
+
+Es sei $T_n:=\sum_{i=1}^{n}i$. Außerdem seien $1\le x<y<z\le n$ die drei zu
+entfernenden Zahlen mit $x+y=z$. Nach dem ersten Löschen ist die Summe der
+verbleibenden Zahlen also
+\[
+  T_n-(x+y+z)=T_n-2z .
+\]
+Genauso verringert sich die Summe auch in jeder weiteren Runde um einen geraden
+Betrag. Um $0$ zu erreichen, muss $T_n$ daher gerade sein~(II).
+
+Für die Vielfachen von $3$ bis $20$ gilt:
+
+\begin{center}
+\begin{tabular}{c|cccccc}
+  $n$ & 3 & 6 & 9 & 12 & 15 & 18\\
+  \midrule
+  $T_n$ & 6 & 21 & 45 & 78 & 120 & 171\\
+  gerade? & \good & \bad & \bad & \good & \good & \bad
+\end{tabular}
+\end{center}
+
+Nach (I) und (II) muss also $n\in\{3,12,15\}$ gelten. Alle drei Fälle sind möglich:
+
+\casehead{Fall $n=3$:} Streiche $1,2,3$, da $1+2=3$. Dann ist $T_3-6=0$. \good
+
+\casehead{Fall $n=12$:} $T_{12}=78$. Die Streichreihenfolge ist
+\[
+  1+5=6,\quad 2+9=11,\quad 3+7=10,\quad 4+8=12
+  \quad\Rightarrow\quad T_{12}-78=0.\ \good
+\]
+
+\casehead{Fall $n=15$:} $T_{15}=120$. Die Streichreihenfolge ist
+\[
+  1+5=6,\ \ 2+10=12,\ \ 3+11=14,\ \ 4+9=13,\ \ 7+8=15
+  \quad\Rightarrow\quad T_{15}-120=0.\ \good
+\]
+
+Alle Zahlen lassen sich also genau für $\boxed{n\in\{3,12,15\}}$ wegwischen.
+\end{solution}
+
+% ---------------------------------------------------------------
+\begin{problem}{4}{Würfel aus Spielwürfeln}
+Aus mehreren gleichartigen Spielwürfeln soll ein massiver Würfel gebaut werden.
+Dabei muss die Summe der Augenzahlen auf seiner Oberfläche kleiner sein als die
+Anzahl der verwendeten Spielwürfel.
+
+Für welche Anzahlen von Spielwürfeln ist dies möglich?
+\end{problem}
+
+\begin{solution}
+Sei $n$ die Kantenlänge des massiven Würfels. Dieser besteht somit aus $n^3$ kleinen
+Würfeln. Wir unterscheiden vier Würfeltypen, bei denen die sichtbare Augenzahl
+jeweils minimal werden soll:
+
+\begin{itemize}
+  \item \textbf{Eckwürfel (E)} befinden sich an den Ecken des massiven Würfels. Von
+    diesen sind immer drei Seiten zu sehen. Wir wählen sie so, dass die kleinsten
+    Augenzahlen $1$, $2$, $3$ gezeigt werden. Das ist möglich, da gegenüberliegende
+    Augenzahlen bei einem regulären Spielwürfel $7$ ergeben und sich die Seiten mit
+    $1$, $2$ und $3$ somit eine Ecke teilen. Die minimale Summe ist also $6$.
+  \item \textbf{Kantenwürfel (K)} befinden sich an den Kanten des großen Würfels, sind
+    aber selbst keine Eckwürfel. Wir legen sie so, dass die Augenzahlen $1$ und $2$
+    gezeigt werden. Die Summe pro Kantenwürfel ist also $1+2=3$.
+  \item \textbf{Seitenwürfel (S)} liegen auf den Seitenflächen des großen Würfels, sind
+    aber weder Eck- noch Kantenwürfel. Sie werden so hingelegt, dass die Augenzahl
+    $1$ zu sehen ist.
+  \item \textbf{Innere Würfel (I)} liegen nicht an der Oberfläche und tragen somit
+    nichts zur Summe bei.
+\end{itemize}
+
+\begin{center}
+\figur{2008-09-p4-1}
+\end{center}
+
+Bezeichnen $E$, $K$, $S$ und $I$ die Beiträge der einzelnen Typen zur Augensumme, so
+muss für den großen Würfel also $n^3>E+K+S+I$ gelten. Für $n\ge2$ ist
+\[
+  E=8\cdot6=48,\qquad
+  S=6\,(n-2)^2\cdot1,\qquad
+  K=9\,\bigl(n^2-(n-2)^2-4\bigr),\qquad
+  I=0 .
+\]
+Dabei hat jede der sechs Seitenflächen $n^2-(n-2)^2-4$ Felder, die zu Kantenwürfeln
+gehören. Jeder Kantenwürfel belegt zwei Felder, das ergibt insgesamt
+$\tfrac62\cdot3=9$ Augen pro Feld einer Seitenfläche. Daraus folgt
+\[
+  n^3>48+6\,(n-2)^2+9\,\bigl(n^2-(n-2)^2-4\bigr).
+\]
+Nach Umformung ergibt sich
+\[
+  n^3>6n^2+12n
+  \iff n^2-6n-12>0
+  \iff n>3+\sqrt{21}\approx7{,}58
+  \iff n\ge8 .
+\]
+Für $n=1$ ist die Bedingung trivialerweise nicht erfüllt, da alle Seiten des kleinen
+Würfels zu sehen sind.
+
+Möglich ist dies also genau für die Anzahlen $\boxed{n^3\text{ mit }n\ge8}$. Es werden
+mindestens $8^3=512$ Spielwürfel benötigt.
+\end{solution}
+
+% ---------------------------------------------------------------
+\begin{problem}{5}{Differenz zweier Quadratzahlen}
+Zeige: Unter drei beliebig gewählten ganzen Zahlen gibt es stets zwei, deren Produkt
+eine Differenz von zwei Quadratzahlen ist.
+\end{problem}
+
+\begin{solution}
+Es seien $a,b,c\in\Z$. Nach dem Schubfachprinzip haben mindestens zwei dieser Zahlen
+die gleiche Parität. O.\,B.\,d.\,A.\ seien diese $a$ und $b$. Da $a$ und $b$ die
+gleiche Parität haben, gilt $2\divides(a\pm b)$. Wir wählen nun
+\[
+  m=\frac{a+b}{2}\qquad\text{und}\qquad n=\frac{a-b}{2},
+\]
+wobei $m,n\in\Z$. Nun gilt
+\[
+  m^2-n^2=\tfrac14(a+b)^2-\tfrac14(a-b)^2=\tfrac14\,(2a\cdot2b)=ab .
+\]
+Somit lässt sich $ab$ als Differenz zweier Quadratzahlen schreiben.
+\end{solution}

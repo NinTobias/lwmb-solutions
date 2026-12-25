@@ -1,0 +1,220 @@
+\contest{2013/14}
+
+% ---------------------------------------------------------------
+\begin{problem}{1}{Primzahlsummen im Achteck}
+Wolfgang will die Zahlen $1,2,3,\dots,8$ an die Ecken eines Achtecks schreiben und
+jede Zahl einmal verwenden. Dabei soll die Summe von je zwei Zahlen, die an
+benachbarten Ecken stehen, eine Primzahl sein.
+
+Welche Möglichkeiten hat Wolfgang, das Achteck so zu beschriften?
+\end{problem}
+
+\begin{solution}
+Es sei $S=\{1,2,\dots,8\}$. Für verschiedene $s_1,s_2\in S$ gilt
+$\min(s_1+s_2)=3$ und $\max(s_1+s_2)=15$. Als Summen kommen also nur die Primzahlen
+\[
+  P=\{\,p\mid 3\le p\le15,\ p\text{ prim}\,\}=\{3,5,7,11,13\}
+\]
+in Frage. Sie lassen sich wie folgt darstellen. Im Graphen sind alle Zahlen
+verbunden, die nebeneinander stehen dürfen:
+
+\begin{center}
+\begin{minipage}{.42\linewidth}\centering
+\begin{tabular}{c|l}
+  $p$ & $s_1+s_2=p$\\
+  \midrule
+  3 & $1+2$\\
+  5 & $1+4,\ 2+3$\\
+  7 & $1+6,\ 2+5,\ 3+4$\\
+  11 & $3+\textcolor{lwmbrot}{\mathbf8},\ 4+\textcolor{lwmbrot}{\mathbf7},\ 5+6$\\
+  13 & $5+\textcolor{lwmbrot}{\mathbf8},\ 6+\textcolor{lwmbrot}{\mathbf7}$
+\end{tabular}
+\end{minipage}
+\begin{minipage}{.42\linewidth}\centering
+\figur{2013-14-p1-1}
+\end{minipage}
+\end{center}
+
+\textbf{(I)} Erzwungen sind die Tripel $3$--$8$--$5$ und $4$--$7$--$6$, da die Zahlen
+$7$ und $8$ nur in diesen Kombinationen eine Primzahlsumme mit einem anderen Element
+aus $S$ ergeben können.
+
+\textbf{(II)} Für benachbarte Zahlen $s_i,s_j\in S$ muss $s_i+s_j\in P$ gelten. Da
+jedes Element von $P$ ungerade ist, muss jeweils eine der beiden Zahlen gerade und die
+andere ungerade sein. Das Achteck ist also so aufgebaut, dass benachbarte Zahlen
+unterschiedliche Parität besitzen:
+
+\begin{center}
+\figur{2013-14-p1-2}
+\end{center}
+
+Das Tripel $3$--$8$--$5$ hat an beiden Enden ungerade Zahlen, seine beiden Nachbarn
+sind also gerade. Als gerade Zahlen außerhalb des Tripels stehen dafür nur die $2$ und
+die Enden von $4$--$7$--$6$ zur Verfügung. Da die $2$ nur einmal vorkommt, grenzen die
+beiden Tripel auf mindestens einer Seite direkt aneinander, sie bilden also eine
+zusammenhängende Kette. Dies ist nur möglich für
+\[
+  3\text{--}8\text{--}5\text{ --- }6\text{--}7\text{--}4
+  \qquad\text{oder}\qquad
+  5\text{--}8\text{--}3\text{ --- }4\text{--}7\text{--}6 ,
+\]
+da $5$--$8$--$3$ --- $6$--$7$--$4$ und $3$--$8$--$5$ --- $4$--$7$--$6$ an der
+Verbindungsstelle die Summe $9\notin P$ ergeben. In die beiden übrigen Ecken kommen
+$1$ und $2$, wobei die $2$ aus Paritätsgründen neben der ungeraden Zahl am Ende der
+Kette steht:
+
+\begin{center}
+\figur{2013-14-p1-3}
+\end{center}
+
+Zudem liefern alle $8$ Rotationen und alle $8$ Spiegelungen des Achtecks für jeden Fall
+eine valide Belegung. Es gibt also $2\cdot(8+8)=\boxed{32}$ Belegungen.
+\end{solution}
+
+% ---------------------------------------------------------------
+\begin{problem}{2}{Drei Punkte auf einer Geraden?}
+\begin{minipage}[t]{.55\linewidth}\setlength{\parskip}{4pt}
+Die nebenstehende Figur besteht aus einem Quadrat und zwei gleichseitigen Dreiecken.
+
+Liegen die drei fett markierten Punkte auf einer Geraden?
+\end{minipage}\hfill
+\figur{2013-14-p2-1}
+\end{problem}
+
+\begin{solution}
+Seien $P_1$, $P_2$ und $P_3$ die drei Punkte mit $P_i(x_i,y_i)$ für $i\in\{1,2,3\}$. Sie liegen auf einer
+Geraden, wenn es eine lineare Funktion $f(x)=mx+b$ mit $f(x_i)=y_i$ für alle $i\in\{1,2,3\}$ gibt.
+
+\begin{center}
+\figur{2013-14-p2-2}
+\end{center}
+
+Hat das Quadrat die Seitenlänge $2s$, dann haben die gleichseitigen Dreiecke die Höhe $s\sqrt3$, und mit
+dem Ursprung in der linken unteren Ecke gilt
+\[
+  P_1(0,\,2s),\qquad P_2(s,\,s\sqrt3),\qquad P_3(2s+s\sqrt3,\,s).
+\]
+Nun betrachten wir die Gerade durch $P_1$ und $P_2$. Ihre Steigung ist
+\[
+  m=\frac{y_2-y_1}{x_2-x_1}=\frac{s(\sqrt3-2)}{s-0}=\sqrt3-2 .
+\]
+Einsetzen von $P_1$ ergibt $2s=(\sqrt3-2)\cdot0+b$, also $b=2s$ und $f(x)=(\sqrt3-2)\,x+2s$. Nun
+betrachten wir
+\[
+  f(x_3)=(\sqrt3-2)(2s+s\sqrt3)+2s=-s\,\bigl(2^2-\sqrt3^{\,2}\bigr)+2s=-s+2s=s=y_3 .
+\]
+Also liegt $P_3$ auf der Geraden durch $P_1$ und $P_2$. \textbf{Ja}, die drei Punkte liegen auf einer
+Geraden.
+\end{solution}
+
+% ---------------------------------------------------------------
+\begin{problem}{3}{Addition mit Übertrag}
+Josef addiert zwei zufällig ausgewählte dreistellige Zahlen. Mit welcher
+Wahrscheinlichkeit gibt es dabei mindestens einen Übertrag?
+\end{problem}
+
+\begin{solution}
+Es sei $X$ die Anzahl der Überträge. Gesucht ist die Wahrscheinlichkeit
+$P(X\ge1)$, dass es mindestens einen Übertrag gibt. Es gilt
+\[
+  P(X\ge1)=1-P(X=0),
+\]
+wobei $P(X=0)$ die Wahrscheinlichkeit für keinen Übertrag ist.
+
+Seien $a_1a_2a_3$ und $b_1b_2b_3$ die Zifferndarstellungen der dreistelligen Zahlen mit
+$a_1,b_1\neq0$. Damit es keinen Übertrag gibt, muss $a_i+b_i<10$ für alle
+$i\in\{1,2,3\}$ gelten. Die Tabelle zeigt alle Ziffernpaare, die das erfüllen:
+
+\begin{center}
+\small\setlength{\tabcolsep}{6pt}
+\begin{tabular}{c|cccccccccc}
+  $+$ & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9\\
+  \midrule
+  0 & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9\\
+  1 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & \\
+  2 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & & \\
+  3 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & & & \\
+  4 & 4 & 5 & 6 & 7 & 8 & 9 & & & & \\
+  5 & 5 & 6 & 7 & 8 & 9 & & & & & \\
+  6 & 6 & 7 & 8 & 9 & & & & & & \\
+  7 & 7 & 8 & 9 & & & & & & & \\
+  8 & 8 & 9 & & & & & & & & \\
+  9 & 9 & & & & & & & & &
+\end{tabular}
+\end{center}
+
+Für $i=2$ und $i=3$ sind das $10+9+\dots+1=55$ von $100$ Paaren, die Wahrscheinlichkeit
+ist also $\tfrac{55}{100}$. Für $i=1$ entfallen die Zeile und die Spalte zur Ziffer
+$0$. Es bleiben $8+7+\dots+1=36$ von $81$ Paaren, die Wahrscheinlichkeit ist hier
+$\tfrac{36}{81}$. Da die Ziffern unabhängig voneinander sind, folgt
+\[
+  P(X=0)=P(a_1+b_1<10)\cdot P(a_2+b_2<10)\cdot P(a_3+b_3<10)
+  =\frac{36}{81}\cdot\frac{55}{100}\cdot\frac{55}{100}=\frac{121}{900}
+\]
+und damit
+\[
+  P(X\ge1)=1-P(X=0)=\boxed{\frac{779}{900}\approx86{,}6\,\%}\,. \qedhere
+\]
+\end{solution}
+
+% ---------------------------------------------------------------
+\begin{problem}{6}{Teilbarkeit durch 288}
+Zeige: Bildet man von fünf verschiedenen natürlichen Zahlen alle möglichen positiven
+Differenzen je zweier dieser Zahlen, so ist das Produkt aller Differenzen durch 288
+teilbar.
+\end{problem}
+
+\begin{solution}
+Es gilt $288=144\cdot2=12^2\cdot2=2^5\cdot3^2$. Sei $A=\{a,b,c,d,e\}\subset\N$ mit
+$a>b>c>d>e$. Es gibt die zehn positiven Differenzen
+\[
+  a-b,\ a-c,\ a-d,\ a-e,\ b-c,\ b-d,\ b-e,\ c-d,\ c-e,\ d-e .
+\]
+Sei $\Pi$ ihr Produkt. Im Folgenden bezeichnen $s_1,\dots,s_5$ stets die fünf Elemente von $A$ in einer
+passenden Reihenfolge. Ob eine Differenz als $s_i-s_j$ oder $s_j-s_i$ geschrieben wird, macht für die
+Teilbarkeit keinen Unterschied.
+
+\textbf{Teilbarkeit durch $3^2$.} Wir betrachten $s\bmod3$ für alle $s\in A$. Nach dem Schubfachprinzip
+haben mindestens $\ceil*{\frac53}=2$ Werte aus $A$ denselben Rest $r\in\{0,1,2\}$, sagen wir $s_1$ und
+$s_2$. Dann ist $s_1-s_2=(3k+r)-(3l+r)=3(k-l)$, also $3\divides(s_1-s_2)$. Nun betrachten wir die übrigen
+Werte:
+
+\casehead{Fall 1:} \emph{Nur $s_1$ und $s_2$ haben den Rest $r$.} Dann bleiben für $s_3$, $s_4$, $s_5$ nur
+zwei Reste übrig. Nach dem Schubfachprinzip haben mindestens $\ceil*{\frac32}=2$ von ihnen denselben
+Rest, also ist auch ihre Differenz ein Vielfaches von drei.
+
+\casehead{Fall 2:} \emph{Mindestens eine der Zahlen $s_3$, $s_4$, $s_5$ hat ebenfalls den Rest $r$},
+sagen wir $s_3$. Dann gilt neben $3\divides(s_1-s_2)$ auch $3\divides(s_1-s_3)$.
+
+\medskip
+In beiden Fällen sind mindestens zwei der zehn Differenzen Vielfache von $3$, also
+$9\divides\Pi$. \hfill(I)
+
+\textbf{Teilbarkeit durch $2^5$.} Wir betrachten $s\bmod2$ für alle $s\in A$. Nach dem Schubfachprinzip
+haben mindestens $\ceil*{\frac52}=3$ Werte aus $A$ denselben Rest $r\in\{0,1\}$, sagen wir $s_1$, $s_2$
+und $s_3$. Dann gilt
+\[
+  2\divides(s_1-s_2),\qquad 2\divides(s_1-s_3),\qquad 2\divides(s_2-s_3).
+\]
+Wir schreiben $s_i=2k_i+r$ für $i\in\{1,2,3\}$. Wieder nach dem Schubfachprinzip haben mindestens
+$\ceil*{\frac32}=2$ der Zahlen $k_1,k_2,k_3$ dieselbe Parität, o.\,B.\,d.\,A.\ $k_1$ und $k_2$. Dann ist
+$k_1-k_2$ gerade und
+\[
+  s_1-s_2=(2k_1+r)-(2k_2+r)=2(k_1-k_2)
+  \quad\Rightarrow\quad 4\divides(s_1-s_2).
+\]
+Diese drei Differenzen liefern zusammen also bereits den Faktor $4\cdot2\cdot2=2^4$. Nun betrachten wir
+die übrigen Werte $s_4$ und $s_5$:
+
+\casehead{Fall 1:} \emph{Nur $s_1$, $s_2$, $s_3$ haben den Rest $r$.} Dann müssen $s_4$ und $s_5$
+denselben Rest $q\neq r$ haben, also gilt $2\divides(s_4-s_5)$.
+
+\casehead{Fall 2:} \emph{Mindestens eine der Zahlen $s_4$, $s_5$ hat ebenfalls den Rest $r$}, sagen wir
+$s_4$. Dann gilt $2\divides(s_1-s_4)$, $2\divides(s_2-s_4)$ und $2\divides(s_3-s_4)$.
+
+\medskip
+In beiden Fällen enthält das Produkt den Faktor $2$ mindestens fünfmal, also
+$32\divides\Pi$. \hfill(II)
+
+Wegen $\ggT(9,32)=1$ folgt aus (I) und (II) zusammen $9\cdot32=288\divides\Pi$.
+\end{solution}

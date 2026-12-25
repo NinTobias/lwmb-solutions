@@ -1,0 +1,11 @@
+\begin{tikzpicture}[scale=1.15]
+  \coordinate (B) at (4,0);
+  \halbkreisfigur
+  \draw[dashed,gray] (B) arc[start angle=0,end angle=28,radius=2];
+  \draw[dashed,gray] (M)--(B)--(D);
+  \draw[lwmbrot,thick] (A)--(D)--(M)--cycle;
+  \pic[draw,angle radius=13mm,angle eccentricity=1.15,pic text={$\beta$},pic text options={font=\small}] {angle=B--A--C};
+  \pic[draw,angle radius=7mm,angle eccentricity=1.4,pic text={$\gamma$},pic text options={font=\small}] {angle=C--A--D};
+  \pic[draw,angle radius=7mm,angle eccentricity=1.35,pic text={$\alpha$},pic text options={font=\small}] {angle=D--B--A};
+  \foreach \p/\w in {A/180,M/-90,B/0,C/20,D/90} \node[punkt,label={\w:$\p$}] at (\p) {};
+\end{tikzpicture}%

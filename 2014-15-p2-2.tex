@@ -1,0 +1,8 @@
+\begin{tikzpicture}[scale=.8]
+  \pgfmathsetmacro{\R}{1/(2*sin(22.5))}
+  \pgfmathsetmacro{\d}{.5+(1+sqrt(2))/2}
+  \foreach \w in {0,90,180,270}
+    \draw[fill=lwmbblau!18,shift={(\w:\d)}]
+      (22.5:\R) \foreach \i in {1,...,7} {--({22.5+45*\i}:\R)} --cycle;
+  \draw[fill=lwmbblau!80] (-.5,-.5) rectangle (.5,.5);
+\end{tikzpicture}%

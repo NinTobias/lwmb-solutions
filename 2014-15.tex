@@ -1,0 +1,208 @@
+\contest{2014/15}
+
+% ---------------------------------------------------------------
+\begin{problem}{2}{Umrahmte Vielecke}
+\begin{minipage}[t]{.62\linewidth}\setlength{\parskip}{4pt}
+Jedes regelmäßige $n$-Eck kann von $n$ kongruenten Platten fugenlos umrahmt werden,
+wie es die nebenstehende Zeichnung am Beispiel $n=7$ mit fünfeckigen Platten zeigt.
+
+Für welche Werte von $n$ können diese Platten regelmäßige Vielecke sein? Wie viele
+Ecken haben diese Platten dann?
+
+{\small Bemerkung: Ein Vieleck heißt regelmäßig, wenn alle Seiten gleich lang und alle
+Innenwinkel gleich groß sind.}
+\end{minipage}\hfill
+\figur{2014-15-p2-1}
+\end{problem}
+
+\begin{solution}
+Die Innenwinkelsumme eines $n$-Ecks ist $(n-2)\cdot180^\circ$. Ist das $n$-Eck
+regelmäßig, hat also jeder Innenwinkel den Wert
+\[
+  \alpha=\frac{(n-2)\cdot180^\circ}{n}=180^\circ-\frac{360^\circ}{n}.
+\]
+An jeder Ecke des $n$-Ecks liegen zwei der umrahmenden Platten an, wie hier bei einem
+Quadrat mit vier regelmäßigen Achtecken:
+
+\begin{center}
+\figur{2014-15-p2-2}
+\end{center}
+
+Sind die Platten regelmäßige $m$-Ecke, so gilt daher:
+\begin{align*}
+  360^\circ &= 180^\circ-\frac{360^\circ}{n}
+               +2\left(180^\circ-\frac{360^\circ}{m}\right)\\
+  360^\circ &= 180^\circ-\frac{360^\circ}{n}+360^\circ-\frac{720^\circ}{m}\\
+  180^\circ &= 360^\circ\left(\frac1n+\frac2m\right)
+  \qquad\bigm|\ :180^\circ\\
+  1 &= \frac2n+\frac4m .
+\end{align*}
+Daraus folgt $nm=2m+4n$ und somit
+\[
+  n=\frac{2m}{m-4}=2+\frac{8}{m-4}\,.
+\]
+Also gilt $(m-4)\divides8$. Da $n>2$ ist, muss zudem $m-4>0$ sein. Damit kommen nur
+$m\in\{5,6,8,12\}$ in Frage, und alle Paare $(n,m)$ sind somit
+\[
+  \boxed{L=\{(10,5),\,(6,6),\,(4,8),\,(3,12)\}}\,. \qedhere
+\]
+\end{solution}
+
+% ---------------------------------------------------------------
+\begin{problem}{3}{Vier Primzahlen}
+Das Produkt von vier nicht unbedingt verschiedenen Primzahlen ist das Zehnfache ihrer
+Summe. Bestimme alle Möglichkeiten für diese vier Primzahlen.
+\end{problem}
+
+\begin{solution}
+Es gilt $p_1p_2p_3p_4=10\,(p_1+p_2+p_3+p_4)$, wobei jedes $p_i$ prim ist. Die rechte Seite ist durch $2$
+und $5$ teilbar, also müssen beide Primzahlen auf der linken Seite vorkommen. O.\,B.\,d.\,A.\ sei
+$p_1=2$, dann folgt $p_2p_3p_4=5\,(2+p_2+p_3+p_4)$, und o.\,B.\,d.\,A.\ sei $p_2=5$, dann folgt
+\[
+  p_3p_4=p_3+p_4+7 .
+\]
+
+\textbf{Beobachtung 1:} $p_3\neq p_4$. Andernfalls ergäbe sich mit $m=p_3=p_4$ die Gleichung
+$m^2-2m-7=0$, also $m_{1,2}=\frac{2\pm\sqrt{4+28}}{2}\notin\N$, ein Widerspruch.
+
+\textbf{Beobachtung 2:} $p_3$ und $p_4$ sind ungerade. Andernfalls wäre o.\,B.\,d.\,A.\ $p_3=2$, und aus
+$2p_4=p_4+9$ würde $p_4=9=3\cdot3$ folgen, ein Widerspruch.
+
+\medskip
+Sei also $p_4=2n-1$ mit $n\in\N$, $n\ge2$. Dann gilt
+\begin{align*}
+  p_3(2n-1) &= p_3+2n-1+7\\
+  2n\,p_3-p_3 &= p_3+2n+6\\
+  p_3 &= \frac{n+3}{n-1}=1+\frac{4}{n-1}.
+\end{align*}
+Das ist nur für $n\in\{-3,-1,0,2,3,5\}$ eine ganze Zahl, und wegen $n\ge2$ bleiben drei Fälle:
+
+\casehead{Fall 1:} $n=2$ ergibt $p_3=5$ und $p_4=3$, also $(p_1,p_2,p_3,p_4)=(2,5,5,3)$.
+Probe: $2\cdot5\cdot5\cdot3=150=10\,(2+5+5+3)$.~\good
+
+\casehead{Fall 2:} $n=3$ ergibt $p_3=3$ und $p_4=5$, eine Permutation von Fall 1.~\good
+
+\casehead{Fall 3:} $n=5$ ergibt $p_3=2$ und $p_4=9=3\cdot3$, was keine Primzahl ist.~\bad
+
+\medskip
+Die einzige Lösung ist $\boxed{\{2,\,3,\,5,\,5\}}$, bis auf die Reihenfolge der vier Primzahlen.
+\end{solution}
+
+% ---------------------------------------------------------------
+\begin{problem}{4}{Dreieck im Koordinatensystem}
+\begin{minipage}[t]{.62\linewidth}\setlength{\parskip}{4pt}
+Zwei Eckpunkte eines Dreiecks liegen auf den Achsen eines Koordinatensystems, sein
+dritter Eckpunkt liegt im 4.~Quadranten. Die Inhalte der auf den 1., 2.\ und
+3.~Quadranten entfallenden Teilflächen des Dreiecks verhalten sich wie $1:2:3$.
+
+Welcher Anteil der Dreiecksfläche liegt im 4.~Quadranten?
+\end{minipage}\hfill
+\figur{2014-15-p4-1}
+\end{problem}
+
+\begin{solution}
+Die beiden Eckpunkte auf den Achsen seien $(-a,0)$ und $(0,b)$ mit $a,b>0$. Seien $x$ und $-y$ die
+übrigen Achsenabschnitte des Dreiecks, und sei $A$ der Flächeninhalt im 1.~Quadranten. Dann sind die
+Flächeninhalte im 2.\ und 3.~Quadranten $2A$ und $3A$.
+
+\begin{center}
+\figur{2014-15-p4-2}
+\end{center}
+
+\begin{itemize}
+  \item Aus dem 2.~Quadranten folgt $\tfrac12ab=2A$, also $A=\tfrac14ab$. Aus dem 1.~Quadranten folgt
+    $\tfrac12bx=A=\tfrac14ab$, also $x=\tfrac12a$.
+  \item Aus dem 3.~Quadranten folgt $\tfrac12ay=3A$, also $\tfrac16ay=A=\tfrac14ab$ und
+    damit $y=\tfrac32b$.
+\end{itemize}
+
+Die beiden Dreiecksseiten, die sich im 4.~Quadranten treffen, liegen also auf den Geraden
+\[
+  f(x)=-2\,\frac ba\,x+b
+  \qquad\text{und}\qquad
+  h(x)=-\frac32\,\frac ba\,x-\frac32\,b .
+\]
+Sie schneiden sich für
+\[
+  -2\,\frac ba\,x+b=-\frac32\,\frac ba\,x-\frac32\,b
+  \iff 5b=\frac ba\,x
+  \iff x=5a,
+\]
+woraus $y=-9b$ folgt. Sei $B$ der Flächeninhalt im 4.~Quadranten. Der Teil des Dreiecks rechts von der
+$y$-Achse hat den Flächeninhalt
+\begin{align*}
+  A+B &= \int_0^{5a}\bigl(f(x)-h(x)\bigr)\,dx
+       = \int_0^{5a}\left(-\frac12\,\frac ba\,x+\frac52\,b\right)dx
+       = -\frac12\int_0^{5a}\left(\frac ba\,x-5b\right)dx\\
+      &= -\frac12\left[\frac{b}{2a}\,x^2-5bx\right]_0^{5a}
+       = -\frac12\left(\frac{25}{2}\,ab-25\,ab\right)
+       = \frac{25}{4}\,ab .
+\end{align*}
+Wegen $A=\tfrac14ab$ folgt $B=6ab=24A$. Der Anteil im 4.~Quadranten ist also
+\[
+  \frac{B}{A+2A+3A+B}=\frac{24A}{30A}=\boxed{80\,\%}\,. \qedhere
+\]
+\end{solution}
+
+% ---------------------------------------------------------------
+\begin{problem}{5}{Plus oder Minus}
+Zwischen die Zahlen $4,5,6,\dots,n$ werden Plus- oder Minuszeichen geschrieben. So
+entsteht ein Term.
+
+Für welche Werte von $n$ kann dieser Term den Wert 0 annehmen?
+\end{problem}
+
+\begin{solution}
+Es soll $S:=4\pm5\pm6\pm\dots\pm n=0$ gelten. Für $n\le6$ gibt es keine Lösung, denn
+$4$, $4+5$, $4-5$, $4+5+6$, $4+5-6$, $4-5+6$ und $4-5-6$ sind alle von $0$ verschieden.
+Wir können also $n\ge7$ annehmen.
+
+Die Summe $S$ setzt sich aus der Summe ihrer geraden Glieder und der Summe ihrer ungeraden Glieder
+zusammen. Außerdem gilt:
+\begin{itemize}
+  \item Die Summe/Differenz beliebig vieler gerader Zahlen ist gerade. \hfill(I)
+  \item Die Summe/Differenz einer ungeraden Anzahl ungerader Zahlen ist ungerade. \hfill(II)
+\end{itemize}
+
+Nun können wir vier Fälle für $n=4k-r$ mit $k\ge2$ und $r\in\{0,1,2,3\}$ unterscheiden.
+
+\casehead{Fall $n=4k-3$:} Der Term enthält die $2k-3$ geraden Zahlen $4,6,\dots,4k-4$ und die $2k-3$
+ungeraden Zahlen $5,7,\dots,4k-3$. Da $2k-3$ ungerade ist, ergeben die geraden Glieder nach~(I) zusammen
+$2\alpha$ mit $\alpha\in\Z$ und die ungeraden Glieder nach~(II) zusammen $2\beta+1$ mit $\beta\in\Z$. Also
+ist $S=2(\alpha+\beta)+1\neq0$.~\bad
+
+\casehead{Fall $n=4k-2$:} Identisch zum Fall $n=4k-3$, nur mit einer geraden Zahl mehr, die für das
+Paritätsargument keine Rolle spielt. Wieder ist $S\neq0$.~\bad
+
+\casehead{Fall $n=4k-1$:} Wir betrachten vier aufeinanderfolgende Zahlen $m,\,m+1,\,m+2,\,m+3$. Wählen
+wir die Vorzeichen wie folgt, dann gilt
+\[
+  m-(m+1)-(m+2)+(m+3)=0 .
+\]
+Die Zahlen $4,5,\dots,4k-1$ lassen sich in $k-1$ Blöcke $\{4j,\,4j+1,\,4j+2,\,4j+3\}$ aus vier
+aufeinanderfolgenden Zahlen mit $1\le j\le k-1$ zerlegen. Wählt man die Vorzeichen in jedem Block auf
+diese Weise, ergibt sich $S=0$.~\good
+
+\casehead{Fall $n=4k$:} Wir können den Fall $n=4k-1$ übernehmen, nur dass wir für die Zahlen von $4$ bis
+$8$ Folgendes wählen:
+\[
+  4+5+6-7-8=0 .
+\]
+Die übrigen Zahlen $9,10,\dots,4k$ (falls es welche gibt) lassen sich wieder in Blöcke aus vier
+aufeinanderfolgenden Zahlen zerlegen, von denen jeder $0$ beiträgt. Also ist $S=0$.~\good
+
+\begin{center}
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{c|ccc|cccc|cccc|cccc|c}
+  $n$ & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12 & 13 & 14 & 15 & 16 & 17 & 18 & \dots\\
+  \midrule
+  $S=0$ möglich? & \bad & \bad & \bad & \good & \good & \bad & \bad & \good & \good & \bad
+    & \bad & \good & \good & \bad & \bad & \dots
+\end{tabular}
+\end{center}
+
+Der Term kann den Wert $0$ also genau für alle Zahlen der folgenden Form annehmen:
+\[
+  \boxed{n=4k-1\quad\text{und}\quad n=4k\quad\text{mit }k\ge2}\,. \qedhere
+\]
+\end{solution}

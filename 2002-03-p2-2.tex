@@ -1,0 +1,11 @@
+\begin{tikzpicture}[scale=2.3,font=\small]
+  \zweikreisfigur
+  \draw[lwmblila,thick] (B)--(D);
+  \draw[lwmbrot,thick] (M)--(D) (M)--(B);
+  \pic[draw=lwmbblau,angle radius=11mm,pic text={$\varphi$},angle eccentricity=1.2] {angle=C--A--D};
+  \pic[draw=lwmbrot,angle radius=15mm,pic text={$\alpha$},angle eccentricity=1.13] {angle=B--A--C};
+  \pic[draw=lwmbblau,angle radius=11mm,pic text={$\varphi$},angle eccentricity=1.2] {angle=M--Ms--B};
+  \pic[draw=lwmbblau,angle radius=6mm,pic text={$\varphi$},angle eccentricity=1.45] {angle=C--B--D};
+  \foreach \p/\w in {A/180,B/0,M/-90,C/10,D/140} \node[punkt,label={\w:$\p$}] at (\p) {};
+  \node[punkt,label={90:$M'$}] at (Ms) {};
+\end{tikzpicture}%

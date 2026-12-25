@@ -1,0 +1,11 @@
+\begin{tikzpicture}[scale=1.35]
+  \draw[gray] (0,0) rectangle (2,2);
+  \draw[gray] (0,0)--(1,{sqrt(3)})--(2,0) (2,0)--({2+sqrt(3)},1)--(2,2);
+  \draw[lwmbblau,thick] ($(0,2)!-.08!({2+sqrt(3)},1)$)--($(0,2)!1.08!({2+sqrt(3)},1)$);
+  \draw[lwmbrot,dashed] (1,0)--(1,{sqrt(3)}) node[pos=.25,right=-1pt] {$s\sqrt3$};
+  \draw[lwmbrot,dashed] (2,1)--({2+sqrt(3)},1) node[pos=.32,below] {$s\sqrt3$};
+  \node[punkt,label=above:{$P_1$}] at (0,2) {};
+  \node[punkt] at (1,{sqrt(3)}) {}; \node at (.6,1.5) {$P_2$};
+  \node[punkt,label=above right:{$P_3$}] at ({2+sqrt(3)},1) {};
+  \node[below] at (.5,0) {$s$}; \node[below] at (1.5,0) {$s$};
+\end{tikzpicture}%

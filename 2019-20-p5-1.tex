@@ -1,0 +1,15 @@
+\begin{tikzpicture}[scale=4.9,font=\small]
+  \coordinate (O) at (0,0);
+  \coordinate (P1) at (102:1); \coordinate (P2) at (78:1);
+  \coordinate (S1) at (98:1); \coordinate (S2) at (83.5:1);
+  \draw[thick] (O)--(P1) (O)--(P2);
+  \draw[lwmbblau] (O)--(S1) (O)--(S2);
+  \draw[thick] (P1) arc[start angle=102,end angle=78,radius=1];
+  \pic[draw,angle radius=16mm] {angle=P2--O--P1};
+  \pic[draw=lwmbblau,angle radius=24mm] {angle=S2--O--S1};
+  \node[right] at (72:.32) {$\frac{360^\circ}{19}$};
+  \node[lwmbblau,right] at (74:.5) {$\frac{360^\circ}{20}$};
+  \node[left] at (P1) {$P_1$}; \node[right] at (P2) {$P_2$};
+  \node[above,lwmbblau] at (S1) {$S_1$}; \node[above,lwmbblau] at (S2) {$S_2$};
+  \foreach \p in {P1,P2,S1,S2,O} \node[punkt] at (\p) {};
+\end{tikzpicture}%

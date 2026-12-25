@@ -1,0 +1,190 @@
+\contest{2008/09}
+
+% ---------------------------------------------------------------
+\begin{problem}{1}{Dividing a Quadrilateral}
+\begin{minipage}[t]{.58\linewidth}\setlength{\parskip}{4pt}
+The quadrilateral shown is to be divided by a single straight cut in such a way that two parts of
+the same shape and size are formed.
+
+Explain why this is possible.
+\end{minipage}\hfill
+\figur{2008-09-p1-1}
+\end{problem}
+
+\begin{solution}
+We place the quadrilateral with the vertices $(0,0)$, $(4,0)$, $(4,3)$ and $(0,1)$ in a
+coordinate system. The cut goes through the points $(2,2)$ and $(3,0)$.
+
+\begin{center}
+\figur{2008-09-p1-2}
+\end{center}
+
+The point $(2,2)$ is the midpoint of the upper side, because
+$\tfrac12\bigl((0,1)+(4,3)\bigr)=(2,2)$. The two halves of the upper side and the cut have the
+same length:
+\[
+  \sqrt{2^2+1^2}=\sqrt5
+  \qquad\text{and}\qquad
+  \sqrt{(3-2)^2+(0-2)^2}=\sqrt5 .
+\]
+As can be seen, both partial quadrilaterals therefore have the side lengths
+$1$, $3$, $\sqrt5$, $\sqrt5$ in this order, and each has a right angle between the sides
+of lengths $1$ and $3$. This determines them uniquely. So the quadrilateral is
+divided into two congruent halves.
+\end{solution}
+
+% ---------------------------------------------------------------
+\begin{problem}{2}{Product of All Differences}
+Six different numbers are given. Theo forms all possible differences of two of these numbers.
+Then he multiplies these results together.
+
+Why is this product always negative?
+\end{problem}
+
+\begin{solution}
+Let $M=\{x_1,x_2,\dots,x_6\}$ be the set of the chosen numbers.
+
+\begin{center}
+\figur{2008-09-p2-1}
+\end{center}
+
+Since all differences are formed, for any two different numbers $x_i,x_j\in M$ the product
+contains the term $x_i-x_j$ as well as the term $x_j-x_i$, i.e.\ the combined term
+$-(x_i-x_j)^2$. For six numbers there are $\binom62=15$ such pairs. So the product of all
+differences is
+\[
+  \prod_{\substack{x,y\in M\\x\neq y}}(x-y)
+  =\prod_{\substack{x,y\in M\\x<y}}\bigl(-(x-y)^2\bigr)
+  =(-1)^{15}\cdot\prod_{\substack{x,y\in M\\x<y}}(x-y)^2<0 ,
+\]
+because all squares are positive, as the numbers are different.
+\end{solution}
+
+% ---------------------------------------------------------------
+\begin{problem}{3}{Wiping Out Numbers}
+The natural numbers from 1 to $n$ are written on the board. You may wipe out three numbers
+whenever one of these numbers is the sum of the other two.
+
+For which $n\le20$ can you wipe out all numbers?
+\end{problem}
+
+\begin{solution}
+Since three numbers have to be used, we have $n>2$. Since, moreover, the number of numbers on the
+board decreases by exactly three in every round, $3\divides n$ must hold~(I).
+
+Let $T_n:=\sum_{i=1}^{n}i$. Furthermore, let $1\le x<y<z\le n$ be the three numbers to be removed,
+with $x+y=z$. So after the first removal, the sum of the remaining numbers is
+\[
+  T_n-(x+y+z)=T_n-2z .
+\]
+In the same way, the sum decreases by an even amount in every further round. To reach $0$, $T_n$
+therefore has to be even~(II).
+
+For the multiples of $3$ up to $20$ we have:
+
+\begin{center}
+\begin{tabular}{c|cccccc}
+  $n$ & 3 & 6 & 9 & 12 & 15 & 18\\
+  \midrule
+  $T_n$ & 6 & 21 & 45 & 78 & 120 & 171\\
+  even? & \good & \bad & \bad & \good & \good & \bad
+\end{tabular}
+\end{center}
+
+So by (I) and (II), $n\in\{3,12,15\}$ must hold. All three cases are possible:
+
+\casehead{Case $n=3$:} Cross out $1,2,3$, since $1+2=3$. Then $T_3-6=0$. \good
+
+\casehead{Case $n=12$:} $T_{12}=78$. The order of removal is
+\[
+  1+5=6,\quad 2+9=11,\quad 3+7=10,\quad 4+8=12
+  \quad\Rightarrow\quad T_{12}-78=0.\ \good
+\]
+
+\casehead{Case $n=15$:} $T_{15}=120$. The order of removal is
+\[
+  1+5=6,\ \ 2+10=12,\ \ 3+11=14,\ \ 4+9=13,\ \ 7+8=15
+  \quad\Rightarrow\quad T_{15}-120=0.\ \good
+\]
+
+So all numbers can be wiped out exactly for $\boxed{n\in\{3,12,15\}}$.
+\end{solution}
+
+% ---------------------------------------------------------------
+\begin{problem}{4}{A Cube Made of Dice}
+A solid cube is to be built from several identical dice. The sum of the pips on its surface has to
+be smaller than the number of dice used.
+
+For which numbers of dice is this possible?
+\end{problem}
+
+\begin{solution}
+Let $n$ be the edge length of the solid cube. It therefore consists of $n^3$ small cubes. We
+distinguish four types of cubes, for each of which the visible number of pips should be minimal:
+
+\begin{itemize}
+  \item \textbf{Corner cubes (E)} are located at the corners of the solid cube. Three of their
+    faces are always visible. We place them so that the smallest numbers of pips $1$, $2$, $3$
+    are shown. This is possible because opposite numbers of pips on a regular die add up to $7$,
+    so the faces with $1$, $2$ and $3$ share a corner. The minimal sum is therefore $6$.
+  \item \textbf{Edge cubes (K)} are located at the edges of the large cube, but are not corner
+    cubes themselves. We place them so that the numbers of pips $1$ and $2$ are shown. So the
+    sum per edge cube is $1+2=3$.
+  \item \textbf{Face cubes (S)} lie on the faces of the large cube, but are neither corner cubes
+    nor edge cubes. They are placed so that the number of pips $1$ is visible.
+  \item \textbf{Inner cubes (I)} are not on the surface and therefore contribute nothing to the
+    sum.
+\end{itemize}
+
+\begin{center}
+\figur{2008-09-p4-1}
+\end{center}
+
+Let $E$, $K$, $S$ and $I$ denote the contributions of the individual types to the sum of the pips
+(the letters come from the German names \emph{Eckwürfel}, \emph{Kantenwürfel},
+\emph{Seitenwürfel} and \emph{Innere Würfel}). For the large cube, $n^3>E+K+S+I$ must then hold.
+For $n\ge2$ we have
+\[
+  E=8\cdot6=48,\qquad
+  S=6\,(n-2)^2\cdot1,\qquad
+  K=9\,\bigl(n^2-(n-2)^2-4\bigr),\qquad
+  I=0 .
+\]
+Here, each of the six faces has $n^2-(n-2)^2-4$ squares that belong to edge cubes. Every edge
+cube covers two squares, which makes a total of $\tfrac62\cdot3=9$ pips per square of one face. It
+follows that
+\[
+  n^3>48+6\,(n-2)^2+9\,\bigl(n^2-(n-2)^2-4\bigr).
+\]
+Rearranging gives
+\[
+  n^3>6n^2+12n
+  \iff n^2-6n-12>0
+  \iff n>3+\sqrt{21}\approx7.58
+  \iff n\ge8 .
+\]
+For $n=1$ the condition is trivially not satisfied, since all faces of the small cube are visible.
+
+So this is possible exactly for the numbers $\boxed{n^3\text{ with }n\ge8}$. At least $8^3=512$
+dice are needed.
+\end{solution}
+
+% ---------------------------------------------------------------
+\begin{problem}{5}{Difference of Two Squares}
+Show: Among any three integers there are always two whose product is a difference of two square
+numbers.
+\end{problem}
+
+\begin{solution}
+Let $a,b,c\in\Z$. By the pigeonhole principle, at least two of these numbers have the same parity.
+W.l.o.g.\ let these be $a$ and $b$. Since $a$ and $b$ have the same parity, we have
+$2\divides(a\pm b)$. We now choose
+\[
+  m=\frac{a+b}{2}\qquad\text{and}\qquad n=\frac{a-b}{2},
+\]
+where $m,n\in\Z$. Now we have
+\[
+  m^2-n^2=\tfrac14(a+b)^2-\tfrac14(a-b)^2=\tfrac14\,(2a\cdot2b)=ab .
+\]
+So $ab$ can be written as a difference of two square numbers.
+\end{solution}

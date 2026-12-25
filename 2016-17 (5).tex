@@ -1,0 +1,131 @@
+\contest{2016/17}
+
+% ---------------------------------------------------------------
+\begin{problem}{1}{A Rectangle Made of Twelve Squares}
+\begin{minipage}[t]{.6\linewidth}\setlength{\parskip}{4pt}
+The rectangle shown is divided into twelve squares. The coloured square has an area of one square
+metre.
+
+What is the area of the whole rectangle?
+\end{minipage}\hfill
+\figur{2016-17-p1-1}
+\end{problem}
+
+\begin{solution}
+All lengths are given in metres. The coloured square has the side length $1$. We denote by $x$ the
+side length of the two squares in the upper left and by $y$ the side length of the two medium-sized
+squares to the right of them.
+
+\begin{center}
+\figur{2016-17-p1-2}
+\end{center}
+
+The four small squares in the lower left all have the side length $1$, so the large square next to
+them has the side length $2$. The three smallest squares together are as wide as two squares of side
+length $y$, so they have the side length $\tfrac23y$.
+
+Comparing the width of the rectangle at the top and at the bottom gives
+\[
+  2x+2y=4\quad\Rightarrow\quad x=2-y. \tag{I}
+\]
+Comparing the height of the rectangle on the left and on the right gives
+\[
+  2+x=2+y+\tfrac23y=2+\tfrac53y\quad\Rightarrow\quad x=\tfrac53y. \tag{II}
+\]
+Equating the two yields $2-y=\tfrac53y$, so $y=\tfrac34$. The area of the whole rectangle is
+therefore
+\[
+  A=4\cdot\left(2+\tfrac53y\right)=4\cdot\left(2+\tfrac54\right)=\boxed{13\,\text{m}^2}\,. \qedhere
+\]
+\end{solution}
+
+% ---------------------------------------------------------------
+\begin{problem}{4}{A Necklace of Beads}
+Maximilian makes a closed necklace out of red and black beads for his sister Theresa. Between two
+beads of the same colour he inserts a golden connector, between two beads of different colours a
+silver connector. Theresa notices that her necklace has as many golden connectors as silver ones.
+
+Show that the number of beads is a multiple of 4.
+\end{problem}
+
+\begin{solution}
+Let $P_S$ and $P_R$ be the numbers of black and red beads, respectively, and let $B_S$ and $B_G$ be
+the numbers of silver and golden connectors, respectively.
+
+\textbf{Observation 1:} Since the necklace is closed, there are as many beads as connectors, so
+$P_S+P_R=B_S+B_G$. Since $B_S=B_G$, this number is even.
+
+\textbf{Observation 2:} We now consider a part of an arbitrary closed necklace made of black
+(\pearlblack) and red (\pearlred) beads with golden (\linkgold) and silver (\linksilver) connectors,
+and change the colour of a single bead. Up to swapping the colours and reflection, there are three
+cases:
+
+\begin{center}
+\begin{tabular}{@{}l@{\qquad}r@{\ \ $\to$\ \ }l@{\qquad}r@{\ \ $\to$\ \ }l@{}}
+  \textbf{Case 1:} & \pearlblack\linkgold\pearlblack\linkgold\pearlblack & \pearlblack\linksilver\pearlred\linksilver\pearlblack & $(B_S,B_G)$ & $(B_S+2,\,B_G-2)$\\[3pt]
+  \textbf{Case 2:} & \pearlblack\linkgold\pearlblack\linksilver\pearlred & \pearlblack\linksilver\pearlred\linkgold\pearlred & $(B_S,B_G)$ & $(B_S,\,B_G)$\\[3pt]
+  \textbf{Case 3:} & \pearlblack\linksilver\pearlred\linksilver\pearlblack & \pearlblack\linkgold\pearlblack\linkgold\pearlblack & $(B_S,B_G)$ & $(B_S-2,\,B_G+2)$
+\end{tabular}
+\end{center}
+
+So when the colour of one bead is changed, $B_S$ either does not change at all or changes by exactly
+$\pm2$, while the sum $B_S+B_G$ stays the same.
+
+\medskip
+\textbf{Proof by contradiction:} Assume that $B_S+B_G=4n+2$ with $n\in\N_0$. Since
+$B_S=B_G$, we have $B_S=B_G=2n+1$. By a combined application of cases 1--3 it is possible to bring
+every such necklace into a state in which $B_S=1$ and $B_G=4n+1$: As long as $B_S\ge3$, we change
+the colour of all beads of a connected section of the same colour between two silver connectors, one
+after the other. This turns these two connectors golden, and $B_S$ decreases by $2$.
+
+Now consider this necklace with only one silver connector:
+
+\begin{center}
+\figur{2016-17-p4-1}
+\end{center}
+
+Going around the necklace once, starting from the silver connector, the colour only changes at this
+one place. But since the necklace is closed, the colour necessarily has to change back at a second
+place, which creates a second silver connector. This is a contradiction to $B_S=1$.
+
+So $B_S+B_G\neq4n+2$. Since $B_S+B_G$ is even by observation~1, the number of connectors and
+therefore also the number of beads has to be a multiple of $4$.
+\end{solution}
+
+% ---------------------------------------------------------------
+\begin{problem}{5}{Years and Powers of Two}
+Determine all years $N$ for which the following holds: $N-2000$ is a power of two and $N$ is the
+difference of two powers of two.
+\end{problem}
+
+\begin{solution}
+We are looking for all $N\in\N$ for which the following holds:
+\begin{align}
+  N-2000 &= 2^k, & k&\in\N_0 \quad(\Rightarrow N>2000), \tag{1}\\
+  N &= 2^n-2^m, & n&>m,\ \ n,m\in\N_0 . \tag{2}
+\end{align}
+If we consider $N$ as a binary number, (2) means:
+\[
+  N=(1\underbrace{0\dots0}_{n\text{ zeros}})_2-(1\underbrace{0\dots0}_{m\text{ zeros}})_2
+   =(\underbrace{1\dots1}_{n-m\text{ ones}}\,\underbrace{0\dots0}_{m\text{ zeros}})_2 .
+  \tag{$*$}
+\]
+So in the binary representation of $N$, there may be a one to the left of a zero, but no longer to
+the right of it. With $2000=11111010000_2$, (1) becomes
+\[
+  N=(1\underbrace{0\dots0}_{k\text{ zeros}})_2+11111\mathbf{01}0000_2 .
+\]
+The highlighted digits are at the positions $2^5$ and $2^4$. For $k\le3$ and for
+$k\ge6$ they remain unchanged by the addition, so that in $N$ there is still a one to the right of a
+zero. Since $N>2^6$, there is also a one to the left of it, and $N$ does not have the form~$(*)$. So
+there are only the following possibilities for $k$:
+
+\casehead{Case 1:} $k=4$. Then
+$N=10000_2+11111010000_2=11111100000_2=2^{11}-2^5=2016$.
+
+\casehead{Case 2:} $k=5$. Then
+$N=100000_2+11111010000_2=11111110000_2=2^{11}-2^4=2032$.
+
+\medskip
+The years we are looking for are $\boxed{N=2016}$ and $\boxed{N=2032}$.
+\end{solution}

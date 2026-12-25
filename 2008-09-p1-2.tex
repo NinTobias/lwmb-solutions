@@ -1,0 +1,23 @@
+\begin{tikzpicture}[scale=1.25]
+  \coordinate (O) at (0,0); \coordinate (E) at (4,0); \coordinate (F) at (4,3);
+  \coordinate (G) at (0,1); \coordinate (M) at (2,2); \coordinate (P) at (3,0);
+  \fill[lwmbblau!8] (O)--(P)--(M)--(G)--cycle;
+  \fill[lwmbgruen!8] (P)--(E)--(F)--(M)--cycle;
+  \draw[gray,thin] ($(M)!-.22!(P)$)--($(P)!-.22!(M)$);
+  \begin{scope}[line width=1.6pt,line cap=round]
+    \draw[lwmbrot] (O)--(G) (P)--(E);
+    \draw[lwmbgruen] (O)--(P) (E)--(F);
+    \draw[lwmblila] (G)--(M);
+    \draw[lwmbblau] (M)--(F);
+    \draw[lwmblila] ($(M)+(-.022,-.011)$)--($(P)+(-.022,-.011)$);
+    \draw[lwmbblau] ($(M)+(.022,.011)$)--($(P)+(.022,.011)$);
+  \end{scope}
+  \foreach \p in {O,E,F,G,M,P} \node[punkt] at (\p) {};
+  \node[below left] at (O) {$(0,0)$}; \node[below] at ($(P)+(-.1,-.05)$) {$(3,0)$};
+  \node[below right] at (E) {$(4,0)$}; \node[right] at (F) {$(4,3)$};
+  \node[left] at (G) {$(0,1)$}; \node[above left] at (M) {$(2,2)$};
+  \node[left,lwmbrot] at (0,.5) {$1$}; \node[below,lwmbrot] at (3.5,0) {$1$};
+  \node[below,lwmbgruen] at (1.5,0) {$3$}; \node[right,lwmbgruen] at (4,1.5) {$3$};
+  \node[above,lwmblila] at (.9,1.5) {$\sqrt5$}; \node[above,lwmbblau] at (2.9,2.5) {$\sqrt5$};
+  \node[left,lwmblila] at (2.5,.95) {$\sqrt5$}; \node[right,lwmbblau] at (2.55,1.05) {$\sqrt5$};
+\end{tikzpicture}%

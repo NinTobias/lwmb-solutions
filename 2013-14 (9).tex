@@ -1,0 +1,217 @@
+\contest{2013/14}
+
+% ---------------------------------------------------------------
+\begin{problem}{1}{Prime Sums in an Octagon}
+Wolfgang wants to write the numbers $1,2,3,\dots,8$ at the vertices of an octagon, using every
+number once. The sum of any two numbers at neighbouring vertices has to be a prime number.
+
+What possibilities does Wolfgang have for labelling the octagon in this way?
+\end{problem}
+
+\begin{solution}
+Let $S=\{1,2,\dots,8\}$. For different $s_1,s_2\in S$ we have
+$\min(s_1+s_2)=3$ and $\max(s_1+s_2)=15$. So the only possible sums are the primes
+\[
+  P=\{\,p\mid 3\le p\le15,\ p\text{ prime}\,\}=\{3,5,7,11,13\}
+\]
+They can be represented as follows. In the graph, all numbers that are allowed to be next to each
+other are connected:
+
+\begin{center}
+\begin{minipage}{.42\linewidth}\centering
+\begin{tabular}{c|l}
+  $p$ & $s_1+s_2=p$\\
+  \midrule
+  3 & $1+2$\\
+  5 & $1+4,\ 2+3$\\
+  7 & $1+6,\ 2+5,\ 3+4$\\
+  11 & $3+\textcolor{lwmbrot}{\mathbf8},\ 4+\textcolor{lwmbrot}{\mathbf7},\ 5+6$\\
+  13 & $5+\textcolor{lwmbrot}{\mathbf8},\ 6+\textcolor{lwmbrot}{\mathbf7}$
+\end{tabular}
+\end{minipage}
+\begin{minipage}{.42\linewidth}\centering
+\figur{2013-14-p1-1}
+\end{minipage}
+\end{center}
+
+\textbf{(I)} The triples $3$--$8$--$5$ and $4$--$7$--$6$ are forced, since the numbers
+$7$ and $8$ can only form a prime sum with another element of $S$ in these combinations.
+
+\textbf{(II)} For neighbouring numbers $s_i,s_j\in S$, $s_i+s_j\in P$ must hold. Since
+every element of $P$ is odd, one of the two numbers has to be even and the other one odd. So the
+octagon is structured in such a way that neighbouring numbers have different parity:
+
+\begin{center}
+\figur{2013-14-p1-2}
+\end{center}
+
+The triple $3$--$8$--$5$ has odd numbers at both ends, so its two neighbours are even. The only
+even numbers outside the triple that are available for this are the $2$ and the ends of
+$4$--$7$--$6$. Since the $2$ only occurs once, the two triples are directly adjacent to each other
+on at least one side, so they form a connected chain. This is only possible for
+\[
+  3\text{--}8\text{--}5\text{ --- }6\text{--}7\text{--}4
+  \qquad\text{or}\qquad
+  5\text{--}8\text{--}3\text{ --- }4\text{--}7\text{--}6 ,
+\]
+since $5$--$8$--$3$ --- $6$--$7$--$4$ and $3$--$8$--$5$ --- $4$--$7$--$6$ give the sum $9\notin P$
+at the connection point. The numbers $1$ and $2$ go into the two remaining vertices, where for
+parity reasons the $2$ is next to the odd number at the end of the chain:
+
+\begin{center}
+\figur{2013-14-p1-3}
+\end{center}
+
+In addition, all $8$ rotations and all $8$ reflections of the octagon yield a valid labelling for
+each case. So there are $2\cdot(8+8)=\boxed{32}$ labellings.
+\end{solution}
+
+% ---------------------------------------------------------------
+\begin{problem}{2}{Three Points on a Line?}
+\begin{minipage}[t]{.55\linewidth}\setlength{\parskip}{4pt}
+The figure shown consists of a square and two equilateral triangles.
+
+Do the three points marked in bold lie on a straight line?
+\end{minipage}\hfill
+\figur{2013-14-p2-1}
+\end{problem}
+
+\begin{solution}
+Let the three points be $P_1$, $P_2$ and $P_3$ with $P_i(x_i,y_i)$ for
+$i\in\{1,2,3\}$. They are collinear if there is a linear function $f(x)=mx+b$ with
+$f(x_i)=y_i$ for all $i\in\{1,2,3\}$.
+
+\begin{center}
+\figur{2013-14-p2-2}
+\end{center}
+
+If we let the square have the side length $2s$, the equilateral triangles have the
+height $s\sqrt3$, and with the origin in the lower left corner we have
+\[
+  P_1(0,\,2s),\qquad P_2(s,\,s\sqrt3),\qquad P_3(2s+s\sqrt3,\,s).
+\]
+Now consider the line through $P_1$ and $P_2$. Its slope is
+\[
+  m=\frac{y_2-y_1}{x_2-x_1}=\frac{s(\sqrt3-2)}{s-0}=\sqrt3-2 .
+\]
+Plugging in $P_1$, we get $2s=(\sqrt3-2)\cdot0+b$, so $b=2s$ and
+$f(x)=(\sqrt3-2)\,x+2s$. Now consider
+\[
+  f(x_3)=(\sqrt3-2)(2s+s\sqrt3)+2s=-s\,\bigl(2^2-\sqrt3^{\,2}\bigr)+2s=-s+2s=s=y_3 .
+\]
+So $P_3$ lies on the line through $P_1$ and $P_2$. \textbf{Yes}, the three points are
+collinear.
+\end{solution}
+
+% ---------------------------------------------------------------
+\begin{problem}{3}{Addition with a Carry}
+Josef adds two randomly chosen three-digit numbers. What is the probability that at least one
+carry occurs?
+\end{problem}
+
+\begin{solution}
+Let $X$ be the number of carries. We are looking for the probability
+$P(X\ge1)$ that there is at least one carry. We have
+\[
+  P(X\ge1)=1-P(X=0),
+\]
+where $P(X=0)$ is the probability that there is no carry.
+
+Let $a_1a_2a_3$ and $b_1b_2b_3$ be the digit representations of the three-digit numbers with
+$a_1,b_1\neq0$. For there to be no carry, $a_i+b_i<10$ must hold for all
+$i\in\{1,2,3\}$. The table shows all pairs of digits that satisfy this:
+
+\begin{center}
+\small\setlength{\tabcolsep}{6pt}
+\begin{tabular}{c|cccccccccc}
+  $+$ & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9\\
+  \midrule
+  0 & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9\\
+  1 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & \\
+  2 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & & \\
+  3 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & & & \\
+  4 & 4 & 5 & 6 & 7 & 8 & 9 & & & & \\
+  5 & 5 & 6 & 7 & 8 & 9 & & & & & \\
+  6 & 6 & 7 & 8 & 9 & & & & & & \\
+  7 & 7 & 8 & 9 & & & & & & & \\
+  8 & 8 & 9 & & & & & & & & \\
+  9 & 9 & & & & & & & & &
+\end{tabular}
+\end{center}
+
+For $i=2$ and $i=3$ these are $10+9+\dots+1=55$ out of $100$ pairs, so the probability is
+$\tfrac{55}{100}$. For $i=1$, the row and the column for the digit $0$ are omitted. This leaves
+$8+7+\dots+1=36$ out of $81$ pairs, so the probability here is
+$\tfrac{36}{81}$. Since the digits are independent of each other, it follows that
+\[
+  P(X=0)=P(a_1+b_1<10)\cdot P(a_2+b_2<10)\cdot P(a_3+b_3<10)
+  =\frac{36}{81}\cdot\frac{55}{100}\cdot\frac{55}{100}=\frac{121}{900}
+\]
+and therefore
+\[
+  P(X\ge1)=1-P(X=0)=\boxed{\frac{779}{900}\approx86.6\%}\,. \qedhere
+\]
+\end{solution}
+
+% ---------------------------------------------------------------
+\begin{problem}{6}{Divisibility by 288}
+Show: If all possible positive differences of any two of five different natural numbers are
+formed, then the product of all these differences is divisible by 288.
+\end{problem}
+
+\begin{solution}
+Notice that $288=144\cdot2=12^2\cdot2=2^5\cdot3^2$. Let $A=\{a,b,c,d,e\}\subset\N$ with
+$a>b>c>d>e$. We have the ten positive differences
+\[
+  a-b,\ a-c,\ a-d,\ a-e,\ b-c,\ b-d,\ b-e,\ c-d,\ c-e,\ d-e .
+\]
+Let $\Pi$ be their product. In the following, $s_1,\dots,s_5$ always denote the five
+elements of $A$ in a suitable order. Whether a difference is written as $s_i-s_j$ or
+$s_j-s_i$ makes no difference for divisibility.
+
+\textbf{Divisibility by $3^2$.} Consider $s\bmod3$ for all $s\in A$. By the pigeonhole
+principle, at least $\ceil*{\frac53}=2$ values of $A$ share the same remainder
+$r\in\{0,1,2\}$, let's say $s_1$ and $s_2$. Then
+$s_1-s_2=(3k+r)-(3l+r)=3(k-l)$, so $3\divides(s_1-s_2)$. Now consider the remaining
+values:
+
+\casehead{Case 1:} \emph{Only $s_1$ and $s_2$ have the remainder $r$.} Then only two
+remainders are left for $s_3$, $s_4$, $s_5$. By the pigeonhole principle, at least
+$\ceil*{\frac32}=2$ of them have the same remainder, so their difference is also a
+multiple of three.
+
+\casehead{Case 2:} \emph{At least one of $s_3$, $s_4$, $s_5$ also has the remainder $r$},
+say $s_3$. Then $3\divides(s_1-s_3)$ in addition to $3\divides(s_1-s_2)$.
+
+\medskip
+In both cases at least two of the ten differences are multiples of $3$, so
+$9\divides\Pi$. \hfill(I)
+
+\textbf{Divisibility by $2^5$.} Consider $s\bmod2$ for all $s\in A$. By the pigeonhole
+principle, at least $\ceil*{\frac52}=3$ values of $A$ share the same remainder
+$r\in\{0,1\}$, let's say $s_1$, $s_2$ and $s_3$. Then
+\[
+  2\divides(s_1-s_2),\qquad 2\divides(s_1-s_3),\qquad 2\divides(s_2-s_3).
+\]
+Write $s_i=2k_i+r$ for $i\in\{1,2,3\}$. Again by the pigeonhole principle, at least
+$\ceil*{\frac32}=2$ of the numbers $k_1,k_2,k_3$ have the same parity, say w.l.o.g.\
+$k_1$ and $k_2$. Then $k_1-k_2$ is even and
+\[
+  s_1-s_2=(2k_1+r)-(2k_2+r)=2(k_1-k_2)
+  \quad\Rightarrow\quad 4\divides(s_1-s_2).
+\]
+So these three differences together already contribute the factor
+$4\cdot2\cdot2=2^4$. Now consider the remaining values $s_4$ and $s_5$:
+
+\casehead{Case 1:} \emph{Only $s_1$, $s_2$, $s_3$ have the remainder $r$.} This forces $s_4$
+and $s_5$ to have the same remainder $q\neq r$, so $2\divides(s_4-s_5)$.
+
+\casehead{Case 2:} \emph{At least one of $s_4$, $s_5$ also has the remainder $r$}, say
+$s_4$. Then $2\divides(s_1-s_4)$, $2\divides(s_2-s_4)$ and $2\divides(s_3-s_4)$.
+
+\medskip
+In both cases the product contains the factor $2$ at least five times, so
+$32\divides\Pi$. \hfill(II)
+
+Since $\gcd(9,32)=1$, combining (I) and (II) gives $9\cdot32=288\divides\Pi$.
+\end{solution}

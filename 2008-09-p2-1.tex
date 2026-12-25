@@ -1,0 +1,8 @@
+\begin{tikzpicture}[scale=1.35]
+  \foreach \i/\w in {1/120,2/60,3/0,4/-60,5/-120,6/180}
+    \node[inner sep=2pt] (x\i) at (\w:1.2) {$x_{\i}$};
+  \foreach \i in {1,...,5}{
+    \pgfmathtruncatemacro{\s}{\i+1}
+    \foreach \j in {\s,...,6} \draw[gray] (x\i)--(x\j);
+  }
+\end{tikzpicture}%

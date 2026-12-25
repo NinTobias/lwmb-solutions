@@ -1,0 +1,8 @@
+\begin{tikzpicture}[scale=2.5,font=\small]
+  \radiusfigur
+  \draw[lwmbrot,thick] (M)--(C) node[midway,above left=-2pt] {$r$};
+  \pic[draw,angle radius=11mm,pic text={$\alpha$},angle eccentricity=1.2] {angle=B--A--C};
+  \pic[draw,angle radius=8mm,pic text={$2\alpha$},angle eccentricity=1.4] {angle=C--D--A};
+  \pic[draw=lwmbrot,angle radius=8mm,pic text={$2\alpha$},angle eccentricity=1.4] {angle=B--M--C};
+  \foreach \p/\w in {A/-90,M/-90,B/-90,C/70,D/-90} \node[punkt,label={\w:$\p$}] at (\p) {};
+\end{tikzpicture}%

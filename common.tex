@@ -1,0 +1,99 @@
+% Helper macros shared by several figures.
+% Hilfsmakros, die mehrere Abbildungen gemeinsam nutzen.
+
+% --- 2002-03 ----------------------------------------
+\newcommand{\zweikreisfigur}{%
+  \coordinate (A) at (-1,0); \coordinate (B) at (1,0); \coordinate (M) at (0,0);
+  \coordinate (C) at (.90097,.43388); \coordinate (D) at (.22252,.97493);
+  \coordinate (Ms) at (.5,2.19064);
+  \draw[thick] (B) arc[start angle=0,end angle=180,radius=1];
+  \draw[thick] (B) arc[start angle=-77.143,end angle=-102.857,radius=2.24698];
+  \draw (A)--(B) (M)--(Ms)--(B) (A)--(C) (A)--(D);}
+\newcommand{\sternpfad}{(0,0)--(.4,.2)--(.5,0)--(.6,.2)--(1,0)--(.8,.4)--(1,.5)--(.8,.6)%
+  --(1,1)--(.6,.8)--(.5,1)--(.4,.8)--(0,1)--(.2,.6)--(0,.5)--(.2,.4)--cycle}
+
+% --- 2007-08 ----------------------------------------
+% Würfel in Schrägprojektion: #1 vorne, #2 oben, #3 rechts, #4 links, #5 unten
+\newcommand{\wuerfel}[5]{%
+  \begin{tikzpicture}[scale=.95,line join=round]
+    \path[fill=#4] (0,0)--(.45,.4)--(.45,1.4)--(0,1)--cycle;
+    \path[fill=#5] (0,0)--(1,0)--(1.45,.4)--(.45,.4)--cycle;
+    \path[fill=#1,fill opacity=.75] (0,0) rectangle (1,1);
+    \path[fill=#2,fill opacity=.75] (0,1)--(1,1)--(1.45,1.4)--(.45,1.4)--cycle;
+    \path[fill=#3,fill opacity=.75] (1,0)--(1.45,.4)--(1.45,1.4)--(1,1)--cycle;
+    \draw[densely dashed,gray] (0,0)--(.45,.4)--(1.45,.4) (.45,.4)--(.45,1.4);
+    \draw[thick] (0,0) rectangle (1,1) (0,1)--(.45,1.4)--(1.45,1.4)--(1,1)
+      (1.45,1.4)--(1.45,.4)--(1,0);
+  \end{tikzpicture}}
+\colorlet{wb}{lwmbblau!55}
+
+% --- 2013-14 ----------------------------------------
+% Achteck mit acht Feldern, im Uhrzeigersinn ab oben links
+\newcommand{\achteck}[8]{%
+  \foreach \i/\t in {0/#1,1/#2,2/#3,3/#4,4/#5,5/#6,6/#7,7/#8}
+    \node[feld] (o\i) at ({112.5-45*\i}:1.75) {\t};
+  \foreach \i in {0,...,7}{
+    \pgfmathtruncatemacro{\j}{mod(\i+1,8)}
+    \draw (o\i)--(o\j);
+  }}
+
+% --- 2015-16 ----------------------------------------
+\newcommand{\halbkreisfigur}{%
+  \coordinate (A) at (0,0); \coordinate (M) at (2,0);
+  \coordinate (D) at (60:2); \coordinate (C) at ($(M)+(38:2)$);
+  \draw[thick] (A) arc[start angle=180,end angle=28,radius=2];
+  \draw[thick] (M) arc[start angle=0,end angle=86,radius=2];
+  \draw[thick] (M)--(A)--(C)--(D);
+  \pic[draw,thick,fill=lwmbblau!20,angle radius=8mm,pic text={$\alpha$},pic text options={font=\small}] {angle=D--C--A};}
+
+% --- 2016-17 ----------------------------------------
+% s = schwarze Perle, r = rote Perle, G = gold (=), S = silber (-)
+\newcommand{\pearlblack}{\tikz[baseline=-.6ex]\fill (0,0) circle (2.3pt);}
+\newcommand{\pearlred}{\tikz[baseline=-.6ex]\draw[lwmbrot,line width=.9pt] (0,0) circle (2.1pt);}
+\newcommand{\linkgold}{\;\textcolor{orange!75!black}{$=$}\;}
+\newcommand{\linksilver}{\;\textcolor{gray}{$-$}\;}
+
+% --- 2019-20 ----------------------------------------
+\newcommand{\stabfigur}{%
+  \coordinate (D) at (0,0);
+  \coordinate (B) at (-118:1);
+  \coordinate (A) at (164.857:1);
+  \coordinate (C) at ($(B)+(36.286:1)$);
+  \draw[dotted,thick,lwmbblau] (A)--(B) (D)--(C);
+  \draw[very thick] (A)--(D)--(B)--(C);}
+\newcommand{\quadratfigur}{%
+  \coordinate (A) at (0,0); \coordinate (B) at (1,0); \coordinate (C) at (1,1);
+  \coordinate (D) at (0,1); \coordinate (S) at (.5,.5);
+  \coordinate (Q) at (0,.585786); \coordinate (P) at (.292893,.707107);
+  \draw (A)--(B)--(C)--(D)--cycle (A)--(C) (B)--(D);
+  \draw ($(C)!-.12!(Q)$)--($(C)!1.18!(Q)$);}
+
+% --- 2024-25 ----------------------------------------
+\newcommand{\tangentenfigur}{%
+  \coordinate (A) at (-1,0); \coordinate (B) at (1,0); \coordinate (C) at (0,1);
+  \coordinate (D) at (0,0); \coordinate (E) at (.866025,.5);
+  \coordinate (F) at (.57735,.42265); \coordinate (M) at (.57735,1);
+  \draw[dotted,thick] (M) circle[radius=.57735];
+  \draw (A)--(B)--(C)--cycle (C)--(D)--(E)--cycle (A)--(E);}
+
+% --- 2025-26 ----------------------------------------
+\newcommand{\halbkreislinien}{%
+  \coordinate (A) at (180:1); \coordinate (B) at (0,0); \coordinate (C) at (0:1);
+  \coordinate (D) at (38:1); \coordinate (E) at (80:1); \coordinate (F) at (140:1);
+  \draw[thick] (C) arc[start angle=0,end angle=180,radius=1];
+  \draw[thick] (A)--(C); \draw (A)--(D)--(F);
+  \draw[lwmbblau,very thick] (F)--(E);
+  \node[lwmbblau] at (110:1.1) {$x$};}
+
+% --- 2026-27 ----------------------------------------
+\newcommand{\radiusfigur}{%
+  \coordinate (A) at (-1,0); \coordinate (M) at (0,0); \coordinate (B) at (1,0);
+  \coordinate (C) at (34:1); \coordinate (D) at ({2*cos(34)},0);
+  \draw[thick] (B) arc[start angle=0,end angle=180,radius=1];
+  \draw (A)--(D) (A)--(C);
+  \draw[lwmbblau,very thick] (C)--(D);}
+\newcommand{\crepepunkte}{%
+  \coordinate (P1) at (-.6947,-.7193); \coordinate (P2) at (-.5878,.8090);
+  \coordinate (Q1) at (.7314,-.6820); \coordinate (Q2) at (-.2198,.9755);
+  \coordinate (X) at (-.5374,1.5290); \coordinate (S2) at (-.4340,.6190);
+  \coordinate (S1) at (-.3369,-.2358);}

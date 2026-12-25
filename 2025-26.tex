@@ -1,0 +1,36 @@
+\contest{2025/26}
+
+% ---------------------------------------------------------------
+\begin{problem}{4}{Eine Länge im Halbkreis}
+Wie groß ist die Länge $x$? Begründe dein Ergebnis!
+\begin{center}
+\figur{2025-26-p4-1}
+\end{center}
+\end{problem}
+
+\begin{solution}
+Wir bezeichnen die Punkte wie in der Abbildung. Dabei ist $B$ der Mittelpunkt des
+Halbkreises.
+
+\begin{center}
+\figur{2025-26-p4-2}
+\end{center}
+
+Nach dem Satz über Umfangs- und Mittelpunktswinkel ist jeder Mittelpunktswinkel doppelt so
+groß wie der Umfangswinkel über demselben Bogen. Damit gilt:
+\begin{align*}
+  \sphericalangle CBD &= 2\cdot\sphericalangle CAD = 2\cdot19^\circ = 38^\circ,\\
+  \sphericalangle DBE &= 2\cdot\sphericalangle DFE = 2\cdot21^\circ = 42^\circ,\\
+  \sphericalangle FBA &= 2\cdot\sphericalangle FDA = 2\cdot20^\circ = 40^\circ .
+\end{align*}
+Das Dreieck $FBE$ ist gleichschenklig, da $[BF]$ und $[BE]$ Radien sind. Hat jeder seiner
+Basiswinkel die Größe $\alpha$, so ist $\sphericalangle EBF=180^\circ-2\alpha$. Da die vier
+Winkel bei $B$ zusammen einen gestreckten Winkel ergeben, folgt
+\[
+  180^\circ=40^\circ+42^\circ+38^\circ+(180^\circ-2\alpha)
+  \quad\Rightarrow\quad 2\alpha=120^\circ
+  \quad\Rightarrow\quad \alpha=60^\circ .
+\]
+Das Dreieck $FBE$ ist also gleichseitig, und es gilt
+$x=\overline{FE}=\overline{BF}=r=\boxed{5\,\text{cm}}$.
+\end{solution}

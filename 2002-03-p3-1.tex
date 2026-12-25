@@ -1,0 +1,18 @@
+\begin{tikzpicture}[scale=1.1]
+  \begin{scope}
+    \foreach \i in {0,...,5} \coordinate (h\i) at (90+60*\i:1);
+    \foreach \i in {0,...,3}{\pgfmathtruncatemacro{\s}{\i+2}
+      \foreach \j in {\s,...,5}{\pgfmathtruncatemacro{\q}{\j-\i}
+        \ifnum\q<5 \draw[lwmbblau] (h\i)--(h\j);\fi}}
+    \draw[thick] (h0)--(h1)--(h2)--(h3)--(h4)--(h5)--cycle;
+    \node[font=\small,align=center] at (0,-1.55) {\lang{Diagonalen im $n$-Eck}{Diagonals of an $n$-gon}\\($n=6$)};
+  \end{scope}
+  \begin{scope}[xshift=5cm,yshift=-.75cm]
+    \foreach \n/\x/\y in {a/-1/.1,b/.1/-.25,c/1/.1,d/-.1/.45}{
+      \coordinate (u\n) at (\x,\y); \coordinate (o\n) at (\x,\y+1.45);}
+    \draw[densely dashed,gray] (ua)--(ud)--(uc) (ud)--(od);
+    \draw[lwmbrot] (ua)--(oc) (uc)--(oa) (ub)--(od) (ud)--(ob);
+    \draw[thick] (ua)--(ub)--(uc)--(oc)--(od)--(oa)--cycle (oa)--(ob)--(oc) (ub)--(ob);
+    \node[font=\small,align=center] at (0,-.8) {\lang{Raumdiagonalen}{Space diagonals}\\($n=4$)};
+  \end{scope}
+\end{tikzpicture}%

@@ -1,0 +1,11 @@
+\begin{tikzpicture}[scale=3.6,font=\small]
+  \quadratfigur
+  \draw[line width=1.6pt] (Q)--(D)--(P);
+  \draw[line width=1.6pt,lwmbgruen] (A)--(Q);
+  \draw[line width=1.6pt,lwmbrot] (S)--(P);
+  \pic[draw=lwmbblau,angle radius=4mm] {angle=P--Q--D};
+  \pic[draw=lwmbblau,angle radius=4mm] {angle=D--P--Q};
+  \pic[draw=lwmbblau,angle radius=4mm] {angle=B--P--C};
+  \pic[draw=lwmbblau,angle radius=6mm] {angle=P--C--B};
+  \foreach \p/\w in {A/-135,B/-45,C/60,D/135,S/-90,Q/170,P/70} \node[punkt,label={\w:$\p$}] at (\p) {};
+\end{tikzpicture}%

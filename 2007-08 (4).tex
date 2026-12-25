@@ -1,0 +1,41 @@
+\contest{2007/08}
+
+% ---------------------------------------------------------------
+\begin{problem}{1}{Coloured Cubes}
+Hans makes cubes. He colours each face either white or blue.
+
+How many cubes that differ only in their colouring can Hans make?
+\end{problem}
+
+\begin{solution}
+Any cube can have between $0$ and $6$ white faces. We only need to consider the
+cases of $0$, $1$, $2$ and $3$ white faces, because by swapping the two colours
+we get analogous cases for $6$, $5$ and $4$ white faces.
+
+In total there are $2^6=64$ possible colourings. These contain cubes that are
+rotationally equivalent. For every type of cube we count the redundant
+colourings, i.e.\ all colourings of that type except one:
+
+\begin{itemize}
+  \item Colourings with \textbf{exactly 1} blue (or white) face contain $5$
+    redundant ones, since all $6$ of them are equivalent.
+  \item Colourings with \textbf{exactly 2} blue (or white) faces contain $13$
+    redundant ones: $3-1=2$ with the two faces opposite to each other and
+    $12-1=11$ with the two faces sharing an edge.
+  \item Colourings with \textbf{exactly 3} blue faces contain $18$ redundant ones:
+    $8-1=7$ with the three faces sharing a corner and $12-1=11$ with the three
+    faces in a row.
+\end{itemize}
+
+\begin{center}
+\small
+\figur{2007-08-p1-1}
+\end{center}
+
+The cases with $1$ and $2$ faces each occur twice, once for blue and once for
+white. The colourings with $0$ and $6$ white faces are not redundant. So the total
+number of distinct cubes is
+\[
+  64-2\,(5+13)-18=\boxed{10}\,. \qedhere
+\]
+\end{solution}

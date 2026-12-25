@@ -1,0 +1,7 @@
+\begin{tikzpicture}[scale=1.7,baseline={(0,2.1)},font=\small]
+  \zweikreisfigur
+  \pic[draw=lwmbblau,angle radius=8mm,pic text={$\varphi$},angle eccentricity=1.3] {angle=C--A--D};
+  \pic[draw=lwmbblau,angle radius=9mm,pic text={$\varphi$},angle eccentricity=1.25] {angle=M--Ms--B};
+  \foreach \p/\w in {A/180,B/0,M/-90,C/10,D/140} \node[punkt,label={\w:$\p$}] at (\p) {};
+  \node[punkt,label={90:$M'$}] at (Ms) {};
+\end{tikzpicture}%

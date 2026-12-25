@@ -1,0 +1,25 @@
+\begin{tikzpicture}[scale=1]
+  \begin{scope}[scale=1.1]
+    \draw[gray] (-2.4,0)--(1.6,0) (0,-2.2)--(0,1.7);
+    \draw (-2,0)--(0,1.2)--(1,0) (-2,0)--(0,-1.8);
+    \draw[line width=1.4pt,lwmblila] (-2,0)--(0,0) node[midway,below]{$a$};
+    \draw[line width=1.4pt,lwmbrot] (0,0)--(0,1.2) node[midway,left]{$b$};
+    \draw[line width=1.4pt,lwmbblau] (0,0)--(1,0);
+    \node[lwmbblau,below] at (.75,0) {$x=\tfrac12a$};
+    \draw[line width=1.4pt,lwmbgruen] (0,0)--(0,-1.8);
+    \node[lwmbgruen,right] at (0,-1.35) {$y=\tfrac32b$};
+    \node at (-.75,.33) {$2A$}; \node at (.3,.35) {$A$}; \node at (-.45,-.85) {$3A$};
+  \end{scope}
+  \begin{scope}[xshift=5.4cm,yshift=1.2cm,x=8.5mm,y=3.6mm]
+    \fill[lwmbblau!18] (0,0)--(.5,0)--(5,-9)--(0,-1.5)--cycle;
+    \draw[->,gray] (-1.5,0)--(5.6,0); \draw[->,gray] (0,-9.6)--(0,2.6);
+    \draw (-1,0)--(0,1);
+    \draw[lwmbgruen,thick] (0,1)--(5,-9) node[pos=.45,above right]{$f$};
+    \draw[lwmblila,thick] (-1,0)--(5,-9) node[pos=.6,below left]{$h$};
+    \node[punkt] at (-1,0){}; \node[punkt] at (0,1){}; \node[punkt] at (5,-9){};
+    \node[above left,font=\small] at (-1,0){$(-a,0)$};
+    \node[above right,font=\small] at (0,1){$(0,b)$};
+    \node[left,font=\small] at (4.9,-9){$(5a,-9b)$};
+    \node at (1.35,-2.6) {$B$};
+  \end{scope}
+\end{tikzpicture}%

@@ -1,0 +1,29 @@
+\contest{1999/2000}
+
+% ---------------------------------------------------------------
+\begin{problem}{6}{Die Zahlen 19, 199, 1999, \dots}
+Gibt es unter den Zahlen $19$, $199$, $1999$, $19999$, \dots{} unendlich viele,
+die keine Primzahlen sind?
+\end{problem}
+
+\begin{solution}
+Die Zahlen haben die Form $2\cdot10^n-1$ mit $n\ge1$. Während $19$, $199$ und
+$1999$ prim sind, ist $19999=7\cdot2857$ es nicht. Außerdem beobachten wir:
+
+\begin{center}
+\begin{tabular}{c|ccccc}
+  $n$ & 4 & 10 & 16 & 22 & 28\\
+  \midrule
+  $2\cdot10^n-1 \pmod 7$ & 0 & 0 & 0 & 0 & 0
+\end{tabular}
+\end{center}
+
+Das legt nahe, $n=6k+4$ mit $k\in\N_0$ zu betrachten. Tatsächlich gilt
+\[
+  2\cdot10^{6k+4}-1
+  = \underbrace{20000}_{\equiv\,1}\cdot\bigl(\underbrace{10^6}_{\equiv\,1}\bigr)^k-1
+  \equiv 1-1 \equiv 0 \pmod 7 .
+\]
+Für jedes $k\in\N_0$ gilt also $7\divides 2\cdot10^{6k+4}-1$. Da alle diese Zahlen größer als $7$ sind,
+sind sie zusammengesetzt. \textbf{Ja}, es gibt unendlich viele Zahlen dieser Form, die nicht prim sind.
+\end{solution}

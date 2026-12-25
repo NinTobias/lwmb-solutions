@@ -1,0 +1,169 @@
+\contest{1998/99}
+
+% ---------------------------------------------------------------
+\begin{problem}{2}{Vorzeichen im Hunderterfeld}
+In ein Quadrat mit 100 Feldern werden die Zahlen 1 bis 100 der Reihe nach von
+links nach rechts, zeilenweise von oben nach unten eingetragen. Danach wird bei
+50 Zahlen ein Minuszeichen so davor gesetzt, dass in jeder Zeile und in jeder
+Spalte jeweils fünf positive und fünf negative Zahlen stehen. Diese 100 Zahlen
+werden addiert.
+
+Welches ist die kleinste Summe, die man bei diesem Verfahren erhalten kann?
+\end{problem}
+
+\begin{solution}
+Als erstes Beispiel betrachten wir das Feld als Schachbrettmuster und bilden die Summe der
+schwarzen Felder:
+\[
+  1+3+5+7+9+12+14+16+18+20+\dots+100 = 2525 .
+\]
+
+\begin{center}
+\figur{1998-99-p2-1}
+\end{center}
+
+Dieser Wert ist kein Zufall. Wir betrachten die 50 negativen Zahlen in einer beliebigen
+zulässigen Anordnung. Jede Spalte enthält genau fünf von ihnen, also kommt jede Einerziffer genau
+fünfmal vor: Gäbe es eine Ziffer $d$, für die das nicht gilt, dann gäbe es eine Spalte mit mehr oder
+weniger als fünf negativen Zahlen. Da auch jede Zeile genau fünf von ihnen enthält, muss mit
+derselben Begründung jede Zehnerziffer genau fünfmal vorkommen. Dabei wird die letzte Zahl einer
+Zeile ($10, 20, \dots, 100$) mit der Zehnerziffer ihrer Zeile gezählt, sodass sie einen zusätzlichen
+Übertrag von $10$ beiträgt. Die Beträge der negativen Zahlen ergeben daher zusammen
+\[
+  S = \underbrace{5\cdot\sum_{i=0}^{9} 10i}_{\text{Zehnerziffern}}
+    + \underbrace{5\cdot\sum_{i=0}^{9} i}_{\text{Einerziffern}}
+    + \underbrace{5\cdot 10\vphantom{\sum_{i=0}^{9}}}_{\text{Übertrag}}
+    = 2250 + 225 + 50 = 2525 .
+\]
+Da die Gesamtsumme $\sum_{i=1}^{100} i = 5050$ ist, ergeben auch die positiven Zahlen zusammen
+$5050-2525 = 2525$. Also ist die Summe immer $2525-2525=0$, und insbesondere ist die kleinstmögliche
+Summe $\boxed{0}$.
+\end{solution}
+
+% ---------------------------------------------------------------
+\begin{problem}{3}{Dreieck im Quadrat}
+Die Eckpunkte eines Dreiecks liegen auf den Seiten eines Quadrats.
+
+Welches ist der größtmögliche Flächeninhalt, den ein solches Dreieck haben kann?
+\end{problem}
+
+\begin{solution}
+Seien $A$, $B$, $C$ die drei Eckpunkte des Dreiecks und sei $a$ die Seitenlänge des Quadrats. Sie
+können nicht alle auf derselben Seite des Quadrats liegen, denn drei Punkte auf einer Geraden bilden
+kein Dreieck. Damit bleiben drei Fälle.
+
+\begin{center}
+\figur{1998-99-p3-1}
+\end{center}
+
+\casehead{Fall 1:} \emph{Alle drei Punkte liegen auf verschiedenen Seiten des Quadrats.}
+Zwei dieser Seiten liegen einander gegenüber, also können wir aus Symmetriegründen die oben gezeigte
+Lage annehmen. Mit der Gaußschen Trapezformel und $0\le x_1,x_2,y\le a$ gilt:
+\[
+  A_\triangle
+  = \tfrac12\bigl| 0\cdot 0 + x_2a + x_1y - x_2y - 0\cdot x_1 - 0\cdot a \bigr|
+  = \tfrac12\bigl| \underbrace{x_2(a-y) + x_1y}_{\ge 0} \bigr|
+  = \tfrac12\bigl( x_2(a-y) + x_1y \bigr).
+\]
+Da $a-y\ge0$ und $y\ge 0$ ist, wird der Ausdruck maximal, wenn man $x_1$ und $x_2$ so groß wie möglich
+wählt, d.\,h.\ $x_1=x_2=a$. Damit bleibt
+\[
+  \max(A_\triangle) = \tfrac12\bigl(a^2-ay+ay\bigr) = \tfrac12a^2 = \tfrac12A_\squareshape .
+\]
+
+\casehead{Fall 2:} \emph{$B$ und $C$ liegen auf der Seite gegenüber von $A$.}
+Dann ist $A_\triangle=\tfrac12a(x_2-x_1)$. Wegen $0\le x_1<x_2\le a$ ist die Differenz maximal für
+$x_2=a$ und $x_1=0$, d.\,h.\ $x_2-x_1=a$. Der maximale Flächeninhalt ist
+$A_\triangle=\tfrac12a^2=\tfrac12A_\squareshape$.
+
+\casehead{Fall 3:} \emph{$B$ und $C$ liegen auf einer Seite, die senkrecht zur Seite von $A$ ist.}
+Hier ist $A_\triangle=\tfrac12(x_2-x_1)(a-y)$. Mit einer ähnlichen Begründung wie in Fall 2 ist
+$\max(x_2-x_1)=a$, und $a-y$ ist maximal für $y=0$. Also gilt
+$\max(A_\triangle)=\tfrac12a^2=\tfrac12A_\squareshape$.
+
+\medskip
+In jedem Fall erhalten wir $\max(A_\triangle)=\tfrac12a^2=\tfrac12A_\squareshape$. Das Dreieck kann
+also höchstens die \textbf{Hälfte des Quadrats} bedecken.
+\end{solution}
+
+% ---------------------------------------------------------------
+\begin{problem}{4}{Produkt aller Teiler}
+Das Produkt aller Teiler einer natürlichen Zahl $n>1$ ist $n^3$.
+
+Wie viele Primfaktoren kann $n$ haben und wie oft kann jeder Primfaktor vorkommen?
+\end{problem}
+
+\begin{solution}
+\textbf{Beobachtung 1:} $n$ ist nicht prim, da das Produkt aller Teiler einer Primzahl $p$ gleich
+$1\cdot p=p\neq p^3$ ist.
+
+\textbf{Beobachtung 2:} Sei $n=p_1^{\alpha_1}p_2^{\alpha_2}\cdots p_k^{\alpha_k}$
+mit $\alpha_i>0$. Die Anzahl der Teiler von $n$ ist
+\[
+  d_n=\prod_{i=1}^{k}(\alpha_i+1).
+\]
+Nun fassen wir die Teiler zu Paaren zusammen:
+\[
+  p_1^{\alpha_1-\beta_1}p_2^{\alpha_2-\beta_2}\cdots p_k^{\alpha_k-\beta_k}
+  \quad\text{und}\quad
+  p_1^{\beta_1}p_2^{\beta_2}\cdots p_k^{\beta_k},
+  \qquad \alpha_i\ge\beta_i\ge0 .
+\]
+Multipliziert man die beiden Teiler eines Paares, ergibt sich genau $n$, und es gibt
+$\tfrac{d_n}{2}$ Paare. (Ist $n$ eine Quadratzahl, dann ist $\sqrt n=n^{1/2}$ sein eigener Partner und
+zählt als halbes Paar, sodass die Formel gültig bleibt.) Das Produkt aller Teiler von $n$ ist also
+$n^{d_n/2}$.
+
+Es soll $n^{d_n/2}=n^3$ gelten, also $d_n=6$. Wegen $\alpha_i\ge1$ ist jeder Faktor $\alpha_i+1$
+mindestens $2$, und es gibt zwei Fälle:
+
+\casehead{Fall 1:} $d_n=6=3\cdot2=(2+1)(1+1)$. Damit erhalten wir zwei Primfaktoren $p_1$, $p_2$,
+von denen einer die Vielfachheit zwei und der andere die Vielfachheit eins hat:
+\[
+  n=p_1^2\,p_2,\qquad d_n=(\alpha_1+1)(\alpha_2+1)=(2+1)(1+1)=6 .
+\]
+
+\casehead{Fall 2:} $d_n=6=5+1$. Damit bleibt nur ein Primfaktor $p_1$ mit der Vielfachheit fünf:
+\[
+  n=p_1^5,\qquad d_n=\alpha_1+1=5+1=6 .
+\]
+
+Also hat $n$ entweder \textbf{zwei verschiedene Primfaktoren}, von denen einer zweimal und der andere
+einmal vorkommt, oder \textbf{einen einzigen Primfaktor}, der fünfmal vorkommt.
+\end{solution}
+
+% ---------------------------------------------------------------
+\begin{problem}{6}{Zahlenfolge mit 1001}
+Beginnend mit einer natürlichen Zahl werden fortlaufend neue Zahlen dadurch
+gebildet, dass die Einerziffer abgetrennt und dann deren Vierfaches zur
+verbleibenden Zahl addiert wird.
+
+Beispiel:\quad
+$393 \to 51\;(=39+4\cdot3) \to 9\;(=5+4\cdot1) \to 36\;(=0+4\cdot9) \to \dots$
+
+Zeige: Wenn in einer solchen Zahlenfolge die Zahl 1001 vorkommt, dann gibt es in
+ihr keine Primzahl.
+\end{problem}
+
+\begin{solution}
+Es gilt $1001\to104\to26\to26\to26\to\dots$, also ist $26$ ein Fixpunkt der Folge. Außerdem liefert
+$13=3\cdot4+1$ die Folge $13\to13\to13\to\dots$, also ist auch $13$ ein Fixpunkt.
+
+Die Folge ist definiert durch
+\[
+  a_{n+1}=\floor*{\frac{a_n}{10}}+4\,(a_n\bmod 10).
+\]
+Das ist genau die Teilbarkeitsregel für $13$: Mit $r=a_n\bmod10$ gilt
+$10\,a_{n+1}=(a_n-r)+40r=a_n+39r$, und wegen $13\divides39$ und $\ggT(10,13)=1$ folgt
+\[
+  13\divides a_{n+1}\iff 13\divides a_n .
+\]
+
+Wegen $1001=7\cdot11\cdot13$ gilt $13\divides1001$. Enthält also eine Folge $(a_n)$ das Glied $1001$,
+dann müssen alle ihre Glieder durch $13$ teilbar sein. Die einzige durch $13$ teilbare Primzahl ist
+$13$ selbst.
+
+Die $13$ kann jedoch nicht in der Folge vorkommen. Käme sie vor der $1001$, dann könnte die Folge die
+$1001$ nie erreichen, da $13$ ein Fixpunkt ist. Und nach der $1001$ kommen nur $104$ und dann $26$, ein
+weiterer Fixpunkt. Also enthält die Folge keine Primzahl.
+\end{solution}

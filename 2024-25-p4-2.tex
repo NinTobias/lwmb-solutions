@@ -1,0 +1,13 @@
+\begin{tikzpicture}[scale=2.45,font=\small]
+  \tangentenfigur
+  \draw[lwmbrot,thick] (D)--(C) (D)--(E);
+  \draw[gray] (M)--(C) (M)--(E);
+  \node[right] at ($(M)+(.36,.5)$) {$k$};
+  \node[punkt,label={90:$M\bigl(\frac1{\sqrt3},1\bigr)$}] at (M) {};
+  \node[punkt,label={180:{$C(0,1)$}}] at (C) {};
+  \node[punkt,label={0:{$E\bigl(\frac{\sqrt3}2,\frac12\bigr)$}}] at (E) {};
+  \node[punkt] at (F) {}; \node (Fl) at (.47,.14) {$F$}; \draw[gray,thin] (Fl)--(F);
+  \node[punkt,label={-90:{$A(-1,0)$}}] at (A) {};
+  \node[punkt,label={-90:{$B(1,0)$}}] at (B) {};
+  \node[punkt,label={-90:{$D(0,0)$}}] at (D) {};
+\end{tikzpicture}%

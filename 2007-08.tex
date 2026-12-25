@@ -1,0 +1,42 @@
+\contest{2007/08}
+
+% ---------------------------------------------------------------
+\begin{problem}{1}{Gefärbte Würfel}
+Hans bastelt Würfel. Jede Seitenfläche färbt er entweder weiß oder blau.
+
+Wie viele Würfel, die sich allein durch ihre Färbung unterscheiden, kann Hans
+herstellen?
+\end{problem}
+
+\begin{solution}
+Jeder Würfel kann zwischen $0$ und $6$ weiße Seitenflächen haben. Wir müssen nur die Fälle mit $0$, $1$,
+$2$ und $3$ weißen Flächen betrachten, da wir durch Vertauschen der beiden Farben die analogen Fälle mit
+$6$, $5$ und $4$ weißen Flächen erhalten.
+
+Insgesamt gibt es $2^6=64$ mögliche Färbungen. Darunter sind Würfel, die durch Drehung ineinander
+übergehen. Für jede Art von Würfel zählen wir die überflüssigen Färbungen, d.\,h.\ alle Färbungen dieser
+Art bis auf eine:
+
+\begin{itemize}
+  \item Färbungen mit \textbf{genau 1} blauen (oder weißen) Fläche enthalten $5$ überflüssige, da alle
+    $6$ von ihnen gleichwertig sind.
+  \item Färbungen mit \textbf{genau 2} blauen (oder weißen) Flächen enthalten $13$ überflüssige:
+    $3-1=2$, bei denen sich die beiden Flächen gegenüberliegen, und $12-1=11$, bei denen die beiden
+    Flächen eine gemeinsame Kante haben.
+  \item Färbungen mit \textbf{genau 3} blauen Flächen enthalten $18$ überflüssige: $8-1=7$, bei denen die
+    drei Flächen eine gemeinsame Ecke haben, und $12-1=11$, bei denen die drei Flächen in einer Reihe
+    liegen.
+\end{itemize}
+
+\begin{center}
+\small
+\figur{2007-08-p1-1}
+\end{center}
+
+Die Fälle mit $1$ und $2$ Flächen treten jeweils zweimal auf, einmal für Blau und einmal für Weiß. Die
+Färbungen mit $0$ und $6$ weißen Flächen sind nicht überflüssig. Die Gesamtzahl der verschiedenen Würfel
+ist also
+\[
+  64-2\,(5+13)-18=\boxed{10}\,. \qedhere
+\]
+\end{solution}

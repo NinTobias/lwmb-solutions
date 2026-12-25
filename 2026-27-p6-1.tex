@@ -1,0 +1,12 @@
+\begin{tikzpicture}[scale=1.35,baseline={(0,1.75)},font=\small]
+  \crepepunkte
+  \fill[lwmbblau!25] (P1) arc[start angle=226,end angle=317,radius=1]--(Q2)
+    arc[start angle=102.7,end angle=126,radius=1]--cycle;
+  \draw (P1) arc[start angle=226,end angle=317,radius=1]--(Q2)
+    arc[start angle=102.7,end angle=126,radius=1]--cycle;
+  \draw (P1) arc[start angle=-54,end angle=46,radius=1];
+  \draw (Q2) arc[start angle=137,end angle=282.7,radius=1];
+  \draw[dashed] (P2)--(X)--(Q2);
+  \node[punkt,label={0:$P$}] at (X) {}; \node[punkt,label={0:$Q$}] at (S2) {};
+  \node[punkt,label={0:$R$}] at (S1) {};
+\end{tikzpicture}%

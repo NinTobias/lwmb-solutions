@@ -1,0 +1,6 @@
+\begin{tikzpicture}[scale=1.7,baseline={(0,1.4)},font=\small]
+  \radiusfigur
+  \pic[draw,angle radius=9mm,pic text={$\alpha$},angle eccentricity=1.25] {angle=B--A--C};
+  \pic[draw,angle radius=8mm,pic text={$2\alpha$},angle eccentricity=.68] {angle=C--D--A};
+  \foreach \p in {A,B,C,D} \node[punkt] at (\p) {};
+\end{tikzpicture}%

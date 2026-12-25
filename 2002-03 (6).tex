@@ -1,0 +1,208 @@
+\contest{2002/03}
+
+% ---------------------------------------------------------------
+\begin{problem}{1}{Square Numbers in a Row of Cards}
+Write each of the numbers $1,2,3,\dots,15$ on a separate index card. Arrange these 15 cards in
+a row in such a way that the sum of the numbers on two neighbouring cards is always a square
+number.
+
+How many such arrangements are possible?
+\end{problem}
+
+\begin{solution}
+The sum of two different cards is at least $1+2=3$ and at most $14+15=29$, so the only
+possible square sums are $4$, $9$, $16$ and $25$. This gives the following possible
+neighbours for each card:
+
+\begin{center}
+\small\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{l|ccccccccccccccc}
+  card & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12 & 13 & 14 & 15\\
+  \midrule
+  neighbours & 3 & 7 & 1 & 5 & 4 & 3 & 2 & \textbf1 & \textbf7 & 6 & 5 & 4 & 3 & 2 & 1\\
+   & 8 & 14 & 6 & 12 & 11 & 10 & 9 & & & 15 & 14 & 13 & 12 & 11 & 10\\
+   & 15 & & 13 & & & & & & & & & & & &
+\end{tabular}
+\end{center}
+
+The cards $8$ and $9$ only have one possible neighbour each, so they have to be the two
+ends of the row. We start at the end with the $9$. As long as a card has only two possible
+neighbours, the next card is forced:
+\[
+  9-7-2-14-11-5-4-12-13-3 .
+\]
+At the $3$, the neighbours $1$ and $6$ remain. The cards $1$, $6$, $8$, $10$ and $15$ have
+not been used yet, and the $8$ has to be the last one.
+
+\casehead{Option 1:} Continue with $6$. Then $6-10-15-1-8$ is forced. All cards are used and
+the row ends with the $8$. \good
+
+\casehead{Option 2:} Continue with $1$ and then with $15$. Then $1-15-10-6$ is forced, and the
+only neighbours of the $6$ are $10$ and $3$, which are both used. This closes the cycle
+$3-1-15-10-6-3$, and the $8$ can no longer be placed. \bad
+
+\casehead{Option 3:} Continue with $1$ and then with $8$. The $8$ has no other neighbour, so
+the row ends there, although $6$, $10$ and $15$ are still missing. \bad
+
+\medskip
+So there is exactly one row that starts with the $9$, and by reversing it we get the one
+that starts with the $8$:
+\begin{gather*}
+  9,\,7,\,2,\,14,\,11,\,5,\,4,\,12,\,13,\,3,\,6,\,10,\,15,\,1,\,8\\
+  8,\,1,\,15,\,10,\,6,\,3,\,13,\,12,\,4,\,5,\,11,\,14,\,2,\,7,\,9
+\end{gather*}
+There are exactly $\boxed{2}$ possible arrangements.
+\end{solution}
+
+% ---------------------------------------------------------------
+\begin{problem}{2}{Two Circles, One Angle}
+\begin{minipage}[t]{.56\linewidth}
+In the figure shown, $M$ and $M'$ are the centres of the circles. The two angles
+$CAD$ and $MM'B$ have the same measure $\varphi$. Determine $\varphi$.
+\end{minipage}\hfill
+\figur{2002-03-p2-1}
+\end{problem}
+
+\begin{solution}
+Let $\alpha=\sphericalangle BAC$.
+
+\begin{center}
+\figur{2002-03-p2-2}
+\end{center}
+
+\begin{itemize}
+  \item By the inscribed angle theorem for the chord $[DC]$, we have
+    $\sphericalangle CBD=\sphericalangle CAD=\varphi$.
+  \item Since $[AB]$ is a diameter, Thales' theorem gives
+    $\sphericalangle ADB=90^\circ$. With the angle sum in triangle $ABD$ it follows that
+    $\sphericalangle DBA=90^\circ-(\alpha+\varphi)$.
+  \item Triangle $MBM'$ is isosceles with $\overline{M'M}=\overline{M'B}$. So by the
+    base angle theorem we have
+    \[
+      \sphericalangle BMM'=\sphericalangle M'BM=90^\circ-\frac\varphi2 .
+    \]
+  \item Since $C$ lies on $[M'B]$, we have
+    $\sphericalangle M'BM=\sphericalangle CBD+\sphericalangle DBA$. Substituting yields
+    \[
+      90^\circ-\frac\varphi2=\varphi+90^\circ-\alpha-\varphi
+      \quad\Rightarrow\quad \alpha=\frac\varphi2 .
+    \]
+  \item Since $D$ lies on $[MM']$, we have $\sphericalangle BMD=\sphericalangle BMM'$. With the
+    angle sum in triangle $MBD$ it follows that
+    \[
+      \sphericalangle MDB
+      =180^\circ-\Bigl(90^\circ-\frac\varphi2\Bigr)-\bigl(90^\circ-(\alpha+\varphi)\bigr)
+      =\frac32\varphi+\alpha .
+    \]
+  \item We have $\overline{MD}=\overline{MB}$, since both segments are radii of the circle
+    around $M$. So triangle $MBD$ is isosceles, and
+    $\sphericalangle DBA=\sphericalangle MDB$. Hence
+    \[
+      90^\circ-(\alpha+\varphi)=\frac32\varphi+\alpha
+      \iff 180^\circ=5\varphi+4\alpha .
+    \]
+\end{itemize}
+With $\alpha=\frac\varphi2$ we get $180^\circ=7\varphi$ and therefore
+\[
+  \boxed{\varphi=\frac{180^\circ}{7}\approx25.71^\circ}\,. \qedhere
+\]
+\end{solution}
+
+% ---------------------------------------------------------------
+\begin{problem}{3}{Diagonals in a Prism}
+The base of a prism is a regular $n$-gon. Adding the number of face diagonals and the number of
+space diagonals gives one hundred times the number of edges. Determine $n$.
+\end{problem}
+
+\begin{solution}
+For a prism whose base is an $n$-gon, the following holds:
+\begin{itemize}
+  \item \textbf{Edges:} The base, the top and the lateral surface contribute $n$ edges each,
+    so $n+n+n=3n$ in total.
+  \item \textbf{Face diagonals:} An $n$-gon has $\frac{n(n-3)}2$ diagonals. In addition, there
+    are two diagonals in each of the $n$ rectangles of the lateral surface. In total this makes
+    \[
+      \frac{n(n-3)}2+\frac{n(n-3)}2+2n=n^2-3n+2n=n(n-1).
+    \]
+  \item \textbf{Space diagonals:} Each of the $n$ vertices of the base is connected by a space
+    diagonal to all vertices of the top, except for the vertex directly above it and the two
+    neighbours of that vertex. In total this makes $n(n-3)$.
+\end{itemize}
+
+\begin{center}
+\figur{2002-03-p3-1}
+\end{center}
+
+So we need:
+\begin{align*}
+  100\cdot3n &= n(n-1)+n(n-3)\\
+  300n &= 2n^2-4n\\
+  0 &= n\,(2n-304).
+\end{align*}
+Since $n>0$, it follows that $2n-304=0$ and therefore $\boxed{n=152}$.
+\end{solution}
+
+% ---------------------------------------------------------------
+\begin{problem}{5}{Star in a Square}
+\begin{minipage}[t]{.62\linewidth}\setlength{\parskip}{4pt}
+In a square with side length $a$, the midpoints of the sides are connected to the opposite
+vertices. This creates the highlighted star.
+
+What is its area in terms of $a$?
+\end{minipage}\hfill
+\figur{2002-03-p5-1}
+\end{problem}
+
+\begin{solution}
+We place the square in a coordinate system with the origin in the lower left corner. The star
+is obtained by cutting eight congruent triangles off the square, two at each side.
+
+\begin{center}
+\figur{2002-03-p5-2}
+\end{center}
+
+The two connecting lines drawn in the figure have the equations
+\[
+  f(x)=-2x+a \qquad\text{and}\qquad g(x)=\tfrac12x .
+\]
+From $f(x)=g(x)$ it follows that $x=\tfrac25a$, so
+$P\bigl(\tfrac25a,\,g(\tfrac25a)\bigr)=P\bigl(\tfrac25a,\,\tfrac15a\bigr)$. The triangle
+$A_\triangle$ therefore has the base $\tfrac a2$ and the height $h_\triangle=\tfrac15a$. For
+the area of the star we get
+\[
+  A_\star=A_\squareshape-8A_\triangle
+  =a^2-8\cdot\frac12\cdot\frac a2\cdot\frac a5
+  =a^2-\frac25a^2=\boxed{\frac35\,a^2}\,. \qedhere
+\]
+\end{solution}
+
+% ---------------------------------------------------------------
+\begin{problem}{6}{101 Balls in Two Bowls}
+101 balls are numbered consecutively from 1 to 101. They are distributed between two bowls $A$
+and $B$. The ball with the number 40 is in $A$. It is now moved to bowl $B$. This increases the
+mean of the ball numbers in both bowls by $0.25$. How many balls were in bowl $A$ at the
+beginning?
+\end{problem}
+
+\begin{solution}
+Let $n=101$. The sum of all ball numbers is $\frac{101\cdot102}2=5151$. At the beginning, let
+$\lvert A\rvert=k$, so that $\lvert B\rvert=n-k$. Furthermore, let $S_A$ and $S_B$ be the sums of
+the ball numbers in the two bowls, so $S_B=5151-S_A$.
+
+Since both means increase by $\frac14$, we have:
+\begin{align}
+  \frac{S_A-40}{k-1}-\frac{S_A}{k}=\frac14
+    &\iff 4S_A=k^2+159k, \tag{I}\\
+  \frac{S_B+40}{n-k+1}-\frac{S_B}{n-k}=\frac14
+    &\iff 4S_B=159(n-k)-(n-k)^2 . \tag{II}
+\end{align}
+Because of $4S_A+4S_B=4\cdot5151=20604$, adding (I) and (II) gives
+\[
+  20604=k^2+159k+159n-159k-n^2+2nk-k^2=159n-n^2+2nk .
+\]
+With $n=101$ it follows that
+\[
+  20604=5858+202k \quad\Rightarrow\quad k=\frac{14746}{202}=73 .
+\]
+So at the beginning there were exactly $\boxed{73\text{ balls}}$ in bowl $A$.
+\end{solution}

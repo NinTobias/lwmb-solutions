@@ -1,0 +1,6 @@
+\begin{tikzpicture}[x=11.6mm,font=\small]
+  \foreach \t [count=\i from 0] in {61,13,37,79,97,73,31,11,17,71,19}{
+    \ifnum\i=0 \colorlet{cc}{gray!25}\else\colorlet{cc}{lwmbblau!12}\fi
+    \node[feld,fill=cc] (p\i) at (\i,0) {\t};}
+  \foreach \i in {0,...,9}{\pgfmathtruncatemacro{\j}{\i+1}\draw[->] (p\i)--(p\j);}
+\end{tikzpicture}%

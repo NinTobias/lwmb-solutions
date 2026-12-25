@@ -1,0 +1,78 @@
+\contest{2005/06}
+
+% ---------------------------------------------------------------
+\begin{problem}{1}{Papierstücke}
+Ein Stück Papier wird in 7 oder 10 Stücke zerschnitten. Nun wird eines der
+vorhandenen Stücke wieder wahlweise in 7 oder 10 Stücke zerschnitten; dieser
+Vorgang wird mehrmals wiederholt.
+
+Kann man auf diese Weise 2006 Papierstücke erhalten?
+\end{problem}
+
+\begin{solution}
+Zerschneidet man ein Stück in $7$ Teile, erhöht sich die Anzahl der Stücke um $7-1=6$, zerschneidet man
+es in $10$ Teile, erhöht sie sich um $10-1=9$:
+
+\begin{center}
+\figur{2005-06-p1-1}
+\end{center}
+
+Wird $n$-mal in $7$ Stücke und $m$-mal in $10$ Stücke zerschnitten, ist die Gesamtzahl $N$ der Stücke
+also
+\[
+  N = 6n+9m+1 .
+\]
+Für $N=2006$ gilt $2005=3(2n+3m)$. Da aber $3\ndivides2005$ gilt, ist es \textbf{unmöglich}, am Ende
+genau $2006$ Stücke zu erhalten.
+\end{solution}
+
+% ---------------------------------------------------------------
+\begin{problem}{5}{Vier Primzahlen}
+Von vier verschiedenen Primzahlen, die alle größer als 5 sind, unterscheiden sich
+die größte und die kleinste um weniger als 10. Zeige, dass die Summe dieser vier
+Primzahlen durch 60 teilbar ist.
+\end{problem}
+
+\begin{solution}
+Sei $n>5$ die kleinste der vier Primzahlen. Wir betrachten die Zahlen von $n$ bis $n+9$. Die Hälfte
+davon ist durch zwei teilbar, und wegen $n>5$ sind diese alle zusammengesetzt. Als Kandidaten bleiben
+$n$, $n+2$, $n+4$, $n+6$ und $n+8$.
+
+\textbf{Teilbarkeit durch 12.} Genau eine der Zahlen $n$, $n+2$, $n+4$ ist durch $3$ teilbar. Die
+Primzahl $n$ ist es nicht. Wäre es $n+2$, dann wäre auch $n+8$ durch $3$ teilbar, und es blieben nur
+drei Kandidaten übrig. Damit vier der Kandidaten prim sind, muss also $3\divides n+4$ gelten, und die
+vier Primzahlen sind $n$, $n+2$, $n+6$ und $n+8$:
+
+\begin{center}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{l|cccccccccc}
+   & $n$ & $n{+}1$ & $n{+}2$ & $n{+}3$ & $n{+}4$ & $n{+}5$ & $n{+}6$ & $n{+}7$ & $n{+}8$ & $n{+}9$\\
+  \midrule
+  teilbar durch 2 & & $\bullet$ & & $\bullet$ & & $\bullet$ & & $\bullet$ & & $\bullet$\\
+  teilbar durch 3 & & $\bullet$ & & & $\bullet$ & & & $\bullet$ & & \\
+  teilbar durch 5 & & & & & $\bullet$ & & & & & $\bullet$\\
+  \midrule
+  prim & \good & & \good & & & & \good & & \good &
+\end{tabular}
+\end{center}
+
+Aus $3\divides n+4$ und $2\divides n+1$ folgt $6\divides n+1$, d.\,h.\ $n+1=6k$ und $n=6k-1$ für ein
+$k\in\N_{>1}$. Nun ist die Summe der Primzahlen
+\[
+  S = n+(n+2)+(n+6)+(n+8) = 4n+16 = 24k+12 = 12(2k+1),
+\]
+und daher gilt $12\divides S$.
+
+\textbf{Teilbarkeit durch 20.} Da $n$, $n+2$, $n+6$ und $n+8$ Primzahlen größer als $5$ sind, ist keine
+von ihnen durch $5$ teilbar. Verschiebt man um $5$, sind es auch $n+5$, $n+7$, $n+1$ und $n+3$ nicht.
+Von den zehn aufeinanderfolgenden Zahlen sind aber zwei Vielfache von $5$, was $5\divides n+4$ und
+$5\divides n+9$ erzwingt. Da $n+9$ gerade ist, gilt sogar $10\divides n+9$. Also ist $n+9=10l$, d.\,h.\
+$n=10l-9$ für ein $l\in\N_{>1}$, und
+\[
+  S = 4n+16 = 4(10l-9)+16 = 40l-20 = 20(2l-1),
+\]
+und daher gilt $20\divides S$.
+
+Wegen $12\divides S$ und $20\divides S$ teilt auch ihr kleinstes gemeinsames Vielfaches die Summe $S$.
+Mit $\kgV(12,20)=60$ folgt $60\divides S$.
+\end{solution}

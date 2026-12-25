@@ -1,0 +1,32 @@
+\contest{2012/13}
+
+% ---------------------------------------------------------------
+\begin{problem}{1}{Three Numbers on the Board}
+The numbers 20 and 12 are written on the board. Paul wants to add another natural number so that
+each of these three numbers divides the product of the other two without remainder. Determine the
+smallest number that Paul can write on the board.
+\end{problem}
+
+\begin{solution}
+Let $n\in\N$ be Paul's number. We have the statements
+\[
+  \text{(I)}\;\; n\divides12\cdot20,\qquad
+  \text{(II)}\;\; 20\divides12n,\qquad
+  \text{(III)}\;\; 12\divides20n .
+\]
+Factoring the numbers, this is equivalent to
+\[
+  n\divides2^4\cdot3\cdot5,\qquad
+  4\cdot\textcolor{lwmbgruen}{5}\divides3\cdot4\cdot\textcolor{lwmbgruen}{n},\qquad
+  \textcolor{lwmbrot}{3}\cdot4\divides4\cdot5\cdot\textcolor{lwmbrot}{n} .
+\]
+We use Euclid's lemma. From (II) we have $5\divides12n$ and $\gcd(5,12)=1$, so
+$5\divides n$. By the same theorem, from (III) we have $3\divides20n$ and
+$\gcd(3,20)=1$, so $3\divides n$. Together, $15\divides n$, and thus $n\ge15$.
+
+Checking $n=15$:
+\[
+  15\divides240=12\cdot20,\qquad 20\divides180=12\cdot15,\qquad 12\divides300=20\cdot15 .
+\]
+So the smallest value is $\boxed{n=15}$.
+\end{solution}

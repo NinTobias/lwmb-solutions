@@ -1,0 +1,15 @@
+\begin{tikzpicture}[level distance=11mm,
+  level 1/.style={sibling distance=40mm},
+  level 2/.style={sibling distance=20mm},
+  edge from parent/.style={draw,->},
+  every node/.style={font=\small}]
+  \node {1}
+    child { node {7}
+      child { node {13} edge from parent node[left=1mm] {$+6$} }
+      child { node {16} edge from parent node[right=1mm] {$+9$} }
+      edge from parent node[left=2mm] {$+6$} }
+    child { node {10}
+      child { node {16} edge from parent node[left=1mm] {$+6$} }
+      child { node {19} edge from parent node[right=1mm] {$+9$} }
+      edge from parent node[right=2mm] {$+9$} };
+\end{tikzpicture}%

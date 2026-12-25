@@ -1,0 +1,41 @@
+\contest{2023/24}
+
+% ---------------------------------------------------------------
+\begin{problem}{1}{Swapped Digits}
+Florian writes a three-digit number on the board and realises: ``My number is divisible by 3.''
+David swaps the first two digits of Florian's number and notices: ``My number is divisible by 4.''
+Now Mirjam swaps the last two digits of David's number and observes: ``My number is divisible
+by 5.''
+
+Which number can Florian have written on the board? Determine all possibilities.
+\end{problem}
+
+\begin{solution}
+Let Florian's number be $100d_1+10d_2+d_3$ with $d_1,d_2,d_3\in\{0,1,\dots,9\}$ and
+$d_1\neq0$. The three statements are
+\begin{align}
+  100d_1+10d_2+d_3&\equiv0\pmod3, \tag{I}\\
+  100d_2+10d_1+d_3&\equiv0\pmod4, \tag{II}\\
+  100d_2+10d_3+d_1&\equiv0\pmod5. \tag{III}
+\end{align}
+
+From (III) we get $d_1\equiv0\pmod5$, and since $d_1\neq0$, this leaves $d_1=5$.
+
+Plugging this into (II) yields $100d_2+50+d_3\equiv0\pmod4$. Since $100\equiv0$ and
+$50\equiv-2\pmod4$, this means $d_3\equiv2\pmod4$, so $d_3\in\{2,6\}$.
+
+Finally, since $100\equiv10\equiv1\pmod3$, (I) becomes $d_1+d_2+d_3\equiv0\pmod3$ with
+$d_1=5$:
+
+\casehead{Case 1:} $d_3=2$. Then $d_2+7\equiv0\pmod3$, i.e.\ $d_2\equiv2\pmod3$, so
+$d_2\in\{2,5,8\}$.
+
+\casehead{Case 2:} $d_3=6$. Then $d_2+11\equiv0\pmod3$, i.e.\ $d_2\equiv1\pmod3$, so
+$d_2\in\{1,4,7\}$.
+
+\medskip
+All of these digits satisfy (I), (II) and (III), so Florian's number can be any of
+\[
+  \boxed{516,\ 522,\ 546,\ 552,\ 576,\ 582}\,. \qedhere
+\]
+\end{solution}

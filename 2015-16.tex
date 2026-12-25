@@ -1,0 +1,156 @@
+\contest{2015/16}
+
+% ---------------------------------------------------------------
+\begin{problem}{1}{Pauls Geheimzahl}
+Paul will sich eine zehnstellige Geheimzahl für sein Handy ausdenken. Als erste Ziffer
+von links wählt er die 3. Die weiteren Ziffern will er so festlegen, dass je zwei
+aufeinander folgende Ziffern der Geheimzahl eine zweistellige Zahl bilden, die entweder
+durch 17 oder durch 23 teilbar ist.
+
+Bestimme alle Möglichkeiten für Pauls Geheimzahl.
+\end{problem}
+
+\begin{solution}
+Die zweistelligen Vielfachen von $17$ und $23$ sind
+\[
+  D_{17}=\{17,34,51,68,85\}\qquad\text{und}\qquad D_{23}=\{23,46,69,92\}.
+\]
+Sei $d_0d_1\dots d_9$ die Geheimzahl, sodass $d_id_{i+1}\in D_{17}\cup D_{23}$ für jedes $i$ gilt.
+Beginnend mit $d_0=3$ bestimmt jede Ziffer die möglichen nächsten Ziffern. Nur nach einer $6$ gibt es zwei
+Möglichkeiten, $68$ und $69$:
+
+\begin{center}
+\figur{2015-16-p1-1}
+\end{center}
+
+Der erste Pfad endet nach sieben Ziffern, da keine Zahl in $D_{17}\cup D_{23}$ mit einer $7$ beginnt. Die
+anderen beiden Pfade erreichen zehn Ziffern, die einzigen möglichen Geheimzahlen sind also
+\[
+  \boxed{3469234685}\qquad\text{und}\qquad\boxed{3469234692}\,. \qedhere
+\]
+\end{solution}
+
+% ---------------------------------------------------------------
+\begin{problem}{2}{Winkel am Halbkreis}
+Bestimme die Größe des Winkels $\alpha$.
+\begin{center}
+\figur{2015-16-p2-1}
+\end{center}
+\end{problem}
+
+\begin{solution}
+Wir bezeichnen die Punkte wie in der Abbildung. Dabei sind $A$ und $M$ die Mittelpunkte
+der beiden Kreisbögen, und $[AB]$ ist der Durchmesser des Kreises um $M$.
+
+\begin{center}
+\figur{2015-16-p2-2}
+\end{center}
+
+Sei $\sphericalangle BAC=\beta$ und $\sphericalangle CAD=\gamma$.
+\begin{itemize}
+  \item Nach dem Umfangswinkelsatz über der Sehne $[AD]$ gilt
+    $\sphericalangle DBA=\sphericalangle DCA=\alpha$. Das Dreieck $ABD$ ist nach dem
+    Satz des Thales rechtwinklig bei $D$, also gilt $\alpha+\beta+\gamma=90^\circ$.
+  \item Das Dreieck $AMD$ ist gleichseitig, da alle Seiten Radien der beiden gleich
+    großen Kreise sind. Somit gilt $\beta+\gamma=\sphericalangle MAD=60^\circ$.
+\end{itemize}
+Daraus folgt $\alpha=90^\circ-60^\circ=\boxed{30^\circ}$.
+\end{solution}
+
+% ---------------------------------------------------------------
+\begin{problem}{4}{Schnittpunkt zweier Kreise im Quadrat}
+\begin{minipage}[t]{.64\linewidth}\setlength{\parskip}{4pt}
+Im Quadrat $ABCD$ schneidet der Kreis um $D$ mit Radius $[DA]$ den Kreis mit Durchmesser
+$[AB]$ im Punkt $S$. Die Gerade $AS$ schneidet die Seite $[BC]$ im Punkt $P$.
+
+Zeige: $P$ ist der Mittelpunkt der Seite $[BC]$.
+\end{minipage}\hfill
+\figur{2015-16-p4-1}
+\end{problem}
+
+\begin{solution}
+Sei $A$ der Ursprung eines Koordinatensystems mit $B$ auf der $x$-Achse und $D$ auf der
+$y$-Achse, und sei $a$ die Seitenlänge des Quadrats. Für den Kreis $k_1$ um $D$ gilt
+\[
+  k_1:\quad x^2+(y-a)^2=a^2
+  \iff x^2+y^2-2ay=0
+  \ \Rightarrow\ y=\frac{2a\pm\sqrt{4a^2-4x^2}}{2}=a\pm\sqrt{a^2-x^2}
+\]
+und für den Kreis $k_2$ mit Durchmesser $[AB]$
+\[
+  k_2:\quad \left(x-\frac a2\right)^2+y^2=\frac{a^2}{4}
+  \iff x^2-ax+y^2=0
+  \ \Rightarrow\ y=\pm\sqrt{ax-x^2} .
+\]
+Da $S$ innerhalb des Quadrats liegt, gilt $0<y<a$. Daher ist bei $k_1$ das negative und
+bei $k_2$ das positive Vorzeichen zu wählen. Gleichsetzen ergibt
+\begin{align*}
+  a-\sqrt{a^2-x^2} &= \sqrt{ax-x^2} \qquad\bigm|\ (\;)^2\\
+  a^2-2a\sqrt{a^2-x^2}+a^2-x^2 &= ax-x^2\\
+  2a\left(a-\sqrt{a^2-x^2}\right) &= ax\\
+  \sqrt{a^2-x^2} &= a-\frac x2 \qquad\bigm|\ (\;)^2\\
+  a^2-x^2 &= a^2-ax+\frac{x^2}{4}\\
+  x\left(\frac54\,x-a\right) &= 0 .
+\end{align*}
+Die Lösung $x=0$ gehört zum Punkt $A$. Für $S$ gilt also $x=\tfrac45a$, und Einsetzen in
+$k_2$ liefert
+\[
+  y=\sqrt{\frac45\,a^2-\frac{16}{25}\,a^2}=\sqrt{\frac{4}{25}\,a^2}=\frac25\,a .
+\]
+Die Gerade vom Ursprung $A$ durch den Schnittpunkt $S\bigl(\tfrac45a,\tfrac25a\bigr)$ ist
+somit $y=\tfrac12x$. Für $x=a$ ist also $y=\tfrac a2$. Damit ist
+$P\bigl(a,\tfrac a2\bigr)$ der Mittelpunkt der Seite $[BC]$.
+\end{solution}
+
+% ---------------------------------------------------------------
+\begin{problem}{5}{Drei Schalen mit Murmeln}
+Andreas, Barbara und Charlotte haben je eine Schale mit Murmeln. Andreas entnimmt seiner
+Schale die Hälfte der Murmeln und legt sie zu gleichen Teilen in die Schalen der beiden
+anderen. Danach verfährt zunächst Barbara mit den Murmeln in ihrer Schale genauso und
+schließlich auch Charlotte. Erstaunt stellen die drei fest, dass alle nun wieder genau so
+viele Murmeln besitzen wie zu Beginn.
+
+Bestimme alle Anzahlen von Murmeln, die die drei zusammen besitzen können.
+\end{problem}
+
+\begin{solution}
+Seien $a$, $b$ und $c$ die Anzahlen der Murmeln, die Andreas, Barbara und Charlotte zu
+Beginn besitzen. Die drei Schritte verändern diese Anzahlen wie folgt:
+\begin{align*}
+  (a,b,c)
+  &\mapsto \left(\tfrac a2,\ b+\tfrac a4,\ c+\tfrac a4\right)\\[2pt]
+  &\mapsto \left(\tfrac a2+\tfrac14\bigl(b+\tfrac a4\bigr),\
+      \tfrac12\bigl(b+\tfrac a4\bigr),\
+      c+\tfrac a4+\tfrac14\bigl(b+\tfrac a4\bigr)\right)\\
+  &\phantom{{}\mapsto{}}=\left(\tfrac{9}{16}a+\tfrac14b,\
+      \tfrac18a+\tfrac12b,\
+      \tfrac{5}{16}a+\tfrac14b+c\right)\\[2pt]
+  &\mapsto \left(\tfrac{9}{16}a+\tfrac14b+\tfrac14\bigl(\tfrac{5}{16}a+\tfrac14b+c\bigr),\
+      \tfrac18a+\tfrac12b+\tfrac14\bigl(\tfrac{5}{16}a+\tfrac14b+c\bigr),\
+      \tfrac12\bigl(\tfrac{5}{16}a+\tfrac14b+c\bigr)\right)\\
+  &\phantom{{}\mapsto{}}=\left(\tfrac{41}{64}a+\tfrac{5}{16}b+\tfrac14c,\
+      \tfrac{13}{64}a+\tfrac{9}{16}b+\tfrac14c,\
+      \tfrac{5}{32}a+\tfrac18b+\tfrac12c\right).
+\end{align*}
+Am Ende besitzen alle wieder so viele Murmeln wie zu Beginn. Gleichsetzen und
+Multiplizieren mit $64$ ergibt
+\begin{alignat*}{3}
+  \text{(I)}\quad   & 64a=41a+20b+16c &&\iff{}& -23a+20b+16c&=0,\\
+  \text{(II)}\quad  & 64b=13a+36b+16c &&\iff{}& 13a-28b+16c&=0,\\
+  \text{(III)}\quad & 64c=10a+8b+32c  &&\iff{}& 10a+8b-32c&=0 .
+\end{alignat*}
+Aus (I) und (II) folgt $-23a+20b=13a-28b$, also $48b=36a$ und damit $b=\tfrac34a$.
+Einsetzen in (III) liefert $16a=32c$, also $a=2c$ und $b=\tfrac32c$.
+
+Da $b$ eine ganze Zahl ist, muss $c$ gerade sein. Sei also $c=2k$ mit $k\in\N$. Dann ist
+\[
+  (a,b,c)=(4k,3k,2k)=k\cdot(4,3,2).
+\]
+Dabei bleiben auch alle Zwischenstände ganzzahlig:
+\[
+  (4k,3k,2k)\mapsto(2k,4k,3k)\mapsto(3k,2k,4k)\mapsto(4k,3k,2k).
+\]
+
+Die Gesamtzahl der Murmeln ist also $\boxed{9k\text{ mit }k\in\N}$, d.\,h.\ jedes positive
+Vielfache von $9$ ist möglich.
+\end{solution}

@@ -1,0 +1,10 @@
+\begin{tikzpicture}[scale=3,font=\small]
+  \stabfigur
+  \pic[draw,angle radius=6mm,pic text={$\alpha$},angle eccentricity=1.4] {angle=A--D--B};
+  \pic[draw,angle radius=6mm,pic text={$\alpha$},angle eccentricity=1.4] {angle=D--C--B};
+  \pic[draw=lwmblila,angle radius=7mm,pic text={$\beta$},angle eccentricity=1.35] {angle=B--A--D};
+  \pic[draw=lwmblila,angle radius=7mm,pic text={$\beta$},angle eccentricity=1.35] {angle=D--B--A};
+  \pic[draw=lwmbgruen,angle radius=10mm] {angle=C--B--D};
+  \draw[lwmbgruen,thin] ($(B)+(49:.36)$)--($(B)+(12:.75)$) node[right] {$\alpha-\beta$};
+  \foreach \p/\w in {A/150,D/70,B/-100,C/10} \node[punkt,label={\w:$\p$}] at (\p) {};
+\end{tikzpicture}%

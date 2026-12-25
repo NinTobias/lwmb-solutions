@@ -1,0 +1,13 @@
+\begin{tikzpicture}[x=6.2mm,y=6.2mm]
+  \foreach \r in {0,...,9}
+    \foreach \c in {0,...,9}{
+      \pgfmathtruncatemacro{\num}{10*\r+\c+1}
+      \pgfmathtruncatemacro{\parity}{mod(\r+\c,2)}
+      \ifnum\parity=0
+        \fill[lwmbblau!22] (\c,-\r) rectangle ++(1,-1);
+      \fi
+      \node[font=\scriptsize] at (\c+.5,-\r-.5) {\num};
+    }
+  \draw[gray!70,step=1] (0,0) grid (10,-10);
+  \draw[thick] (0,0) rectangle (10,-10);
+\end{tikzpicture}%
