@@ -126,7 +126,7 @@ def generate(data):
     for lang, name in README.items():
         rows = []
         for year in years:
-            items = "<br>".join(f"**{p[0]}**&ensp;{p[1]}" for p in data[lang][year]).replace(r"\dots", "…")
+            items = "<br>".join(f"**{p[0]}.**&ensp;{p[1]}" for p in data[lang][year]).replace(r"\dots", "…")
             pdf = f"pdf/{lang}/{year}.pdf"
             link = pdf if (ROOT / pdf).exists() else f"{lang}/{year}.tex"
             rows.append(f"| [{year_label(year)}]({link}) | {items} |")

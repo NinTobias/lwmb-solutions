@@ -79,3 +79,6 @@ Die Aufgabentexte stammen vom Landeswettbewerb Mathematik Bayern und sind zur
 Nachvollziehbarkeit wiedergegeben. Die Lösungen sind meine eigenen und keine offiziellen
 Musterlösungen. Die offiziellen Aufgabenblätter und Lösungsbeispiele stehen im
 [Archiv des Wettbewerbs](https://lwmb.de/archiv/).
+
+Die Lösungswege stammen von mir. Beim nachträglichen Aufbereiten für dieses
+Repository (LaTeX, Übersetzung, Skizzen, und Korrekturlesen hat mir die KI Claude geholfen.)

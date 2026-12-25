@@ -80,3 +80,6 @@ The problem statements were written by the Landeswettbewerb Mathematik Bayern. T
 version reproduces them, the English version contains an unofficial translation. The
 solutions are my own and not official model solutions. The official problem sheets and
 solutions are in the [competition archive](https://lwmb.de/archiv/) (in German).
+
+The solution approaches are my own. The AI assistant Claude helped me prepare
+them for this repository afterwards (LaTeX, translation, figures, and proofreading).
