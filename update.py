@@ -8,13 +8,16 @@
                                    e.g.  python update.py new 2019-20 1 "Primzahluhr" "Prime Clock"
 
 Generated from the files in de/ and en/ (never edit these by hand):
-  generated.tex, and the marked parts of README.md and README.de.md
+  generated.tex, pdf/ (one PDF per year), and the marked parts of README.md and README.de.md
 """
 import argparse
+import hashlib
+import json
 import re
 import shutil
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -123,8 +126,10 @@ def generate(data):
     for lang, name in README.items():
         rows = []
         for year in years:
-            items = " · ".join(f"{p[0]} {p[1]}" for p in data[lang][year]).replace(r"\dots", "…")
-            rows.append(f"| [{year_label(year)}]({lang}/{year}.tex) | {items} |")
+            items = "<br>".join(f"**{p[0]}**&ensp;{p[1]}" for p in data[lang][year]).replace(r"\dots", "…")
+            pdf = f"pdf/{lang}/{year}.pdf"
+            link = pdf if (ROOT / pdf).exists() else f"{lang}/{year}.tex"
+            rows.append(f"| [{year_label(year)}]({link}) | {items} |")
         text = read(ROOT / name)
         for key, value in (("count", str(count)), ("first", first), ("last", last),
                            ("table", "\n" + table_head(lang) + "\n".join(rows) + "\n")):
@@ -158,6 +163,55 @@ def build():
         if done:
             for ext in "aux fdb_latexmk fls log out toc".split():
                 (ROOT / f"{main}.{ext}").unlink(missing_ok=True)
+    return ok
+
+
+def source_hash(lang, year):
+    """Fingerprint of everything that goes into one year's PDF."""
+    text = read(ROOT / lang / f"{year}.tex")
+    parts = [text, read(ROOT / "preamble.tex"), read(ROOT / "figures" / "common.tex")]
+    parts += [read(ROOT / "figures" / f"{f}.tex") for f in re.findall(r"\\figur\{([^}]*)\}", text)]
+    return hashlib.sha256("\0".join(parts).encode("utf-8")).hexdigest()[:16]
+
+
+def build_years(data):
+    """pdf/<lang>/<year>.pdf, rebuilt only if its sources have changed."""
+    if not shutil.which("pdflatex"):
+        return True
+    store = ROOT / "pdf" / "hashes.json"
+    hashes = json.loads(read(store)) if store.exists() else {}
+    author = re.search(r"\\newcommand\{\\autor\}\{([^}]*)\}", read(ROOT / (MAIN["de"] + ".tex")))[1]
+    ok = True
+    for lang in MAIN:
+        (ROOT / "pdf" / lang).mkdir(parents=True, exist_ok=True)
+        for year in data[lang]:
+            key, target = f"{lang}/{year}", ROOT / "pdf" / lang / f"{year}.pdf"
+            digest = source_hash(lang, year)
+            if target.exists() and hashes.get(key) == digest:
+                continue
+            wrapper = "\n".join([
+                r"\documentclass[11pt,parskip=half]{scrartcl}",
+                rf"\newcommand{{\doclang}}{{{lang}}}",
+                r"\input{preamble}",
+                r"\renewcommand{\contest}[1]{\section{LWMB #1}\noindent{\small " + author + r"}}",
+                r"\begin{document}",
+                rf"\input{{{lang}/{year}}}",
+                r"\end{document}", ""])
+            with tempfile.TemporaryDirectory() as tmp:
+                tex = Path(tmp) / "year.tex"
+                tex.write_text(wrapper, encoding="utf-8")
+                cmd = ["pdflatex", "-interaction=nonstopmode", "-halt-on-error",
+                       f"-output-directory={tmp}", tex.as_posix()]
+                done = all(subprocess.run(cmd, cwd=ROOT, stdout=subprocess.DEVNULL).returncode == 0
+                           for _ in range(2))
+                if done:
+                    shutil.copyfile(Path(tmp) / "year.pdf", target)
+                    hashes[key] = digest
+                    print(f"  built pdf/{key}.pdf")
+                else:
+                    print(f"  FAILED: pdf/{key}.pdf")
+                    ok = False
+    write(store, json.dumps(hashes, indent=1, sort_keys=True) + "\n")
     return ok
 
 
@@ -211,10 +265,11 @@ def main():
         print("  ERROR: " + e)
     if errors:
         sys.exit("Nothing was changed. Please fix the errors first.")
+    built = args.no_pdf or build_years(data)
     count, years = generate(data)
     print(f"{count} problems from {years} years, both languages match."
           if not warnings else f"{count} problems from {years} years, {len(warnings)} note(s).")
-    if not args.no_pdf and not build():
+    if not args.no_pdf and not (build() and built):
         sys.exit(1)
 
 

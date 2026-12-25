@@ -13,26 +13,28 @@ Meine Lösungen zu <!--count-->56<!--/count--> Aufgaben des
 
 Wenn nicht anders angegeben, stammen die Aufgaben aus der ersten Runde.
 
+Jeder Jahrgang in der Tabelle führt zu einem PDF nur mit diesem Jahr.
+
 <!--table-->
 | Jahrgang | Aufgaben |
 |---|---|
-| [1998/99](de/1998-99.tex) | 2 Vorzeichen im Hunderterfeld · 3 Dreieck im Quadrat · 4 Produkt aller Teiler · 6 Zahlenfolge mit 1001 |
-| [1999/2000](de/1999-00.tex) | 6 Die Zahlen 19, 199, 1999, … |
-| [2002/03](de/2002-03.tex) | 1 Quadratzahlen in der Kartenreihe · 2 Zwei Kreise, ein Winkel · 3 Diagonalen im Prisma · 5 Stern im Quadrat · 6 101 Kugeln in zwei Schalen |
-| [2005/06](de/2005-06.tex) | 1 Papierstücke · 5 Vier Primzahlen |
-| [2006/07](de/2006-07.tex) | 1 Ziffernreihe · 2 Der übersehene Winkel · 3 Genau zwei Primteiler · 5 Zocker-Tom |
-| [2007/08](de/2007-08.tex) | 1 Gefärbte Würfel |
-| [2008/09](de/2008-09.tex) | 1 Zerlegung eines Vierecks · 2 Produkt aller Differenzen · 3 Zahlen wegwischen · 4 Würfel aus Spielwürfeln · 5 Differenz zweier Quadratzahlen |
-| [2012/13](de/2012-13.tex) | 1 Drei Zahlen an der Tafel |
-| [2013/14](de/2013-14.tex) | 1 Primzahlsummen im Achteck · 2 Drei Punkte auf einer Geraden? · 3 Addition mit Übertrag · 6 Teilbarkeit durch 288 |
-| [2014/15](de/2014-15.tex) | 2 Umrahmte Vielecke · 3 Vier Primzahlen · 4 Dreieck im Koordinatensystem · 5 Plus oder Minus |
-| [2015/16](de/2015-16.tex) | 1 Pauls Geheimzahl · 2 Winkel am Halbkreis · 4 Schnittpunkt zweier Kreise im Quadrat · 5 Drei Schalen mit Murmeln |
-| [2016/17](de/2016-17.tex) | 1 Rechteck aus zwölf Quadraten · 4 Perlenkette · 5 Jahreszahlen und Zweierpotenzen |
-| [2019/20](de/2019-20.tex) | 2 Drei gleich lange Stäbe · 3 Pauls merkwürdige Zahl · 4 Doppelt so lang · 5 Kreisbögen zwischen 19-Eck und 20-Eck · 6 Zahlen hintereinander schreiben |
-| [2023/24](de/2023-24.tex) | 1 Vertauschte Ziffern |
-| [2024/25](de/2024-25.tex) | 3 (2. Runde) Periodische Partner · 4 (2. Runde) Tangenten an einen Umkreis |
-| [2025/26](de/2025-26.tex) | 1 Spielstein im Ring · 2 Winkel zwischen Winkelhalbierenden · 3 Sechs Billardkugeln · 4 Eine Länge im Halbkreis · 5 Ameisen an der Kreiskette · 6 27 Schüler auf dem Spielfeld |
-| [2026/27](de/2026-27.tex) | 1 Schlangen aus Primzahlen · 2 So lang wie der Radius · 3 Mittelpunkte im Trapez · 6 Gefalteter Crêpe |
+| [1998/99](pdf/de/1998-99.pdf) | **2**&ensp;Vorzeichen im Hunderterfeld<br>**3**&ensp;Dreieck im Quadrat<br>**4**&ensp;Produkt aller Teiler<br>**6**&ensp;Zahlenfolge mit 1001 |
+| [1999/2000](pdf/de/1999-00.pdf) | **6**&ensp;Die Zahlen 19, 199, 1999, … |
+| [2002/03](pdf/de/2002-03.pdf) | **1**&ensp;Quadratzahlen in der Kartenreihe<br>**2**&ensp;Zwei Kreise, ein Winkel<br>**3**&ensp;Diagonalen im Prisma<br>**5**&ensp;Stern im Quadrat<br>**6**&ensp;101 Kugeln in zwei Schalen |
+| [2005/06](pdf/de/2005-06.pdf) | **1**&ensp;Papierstücke<br>**5**&ensp;Vier Primzahlen |
+| [2006/07](pdf/de/2006-07.pdf) | **1**&ensp;Ziffernreihe<br>**2**&ensp;Der übersehene Winkel<br>**3**&ensp;Genau zwei Primteiler<br>**5**&ensp;Zocker-Tom |
+| [2007/08](pdf/de/2007-08.pdf) | **1**&ensp;Gefärbte Würfel |
+| [2008/09](pdf/de/2008-09.pdf) | **1**&ensp;Zerlegung eines Vierecks<br>**2**&ensp;Produkt aller Differenzen<br>**3**&ensp;Zahlen wegwischen<br>**4**&ensp;Würfel aus Spielwürfeln<br>**5**&ensp;Differenz zweier Quadratzahlen |
+| [2012/13](pdf/de/2012-13.pdf) | **1**&ensp;Drei Zahlen an der Tafel |
+| [2013/14](pdf/de/2013-14.pdf) | **1**&ensp;Primzahlsummen im Achteck<br>**2**&ensp;Drei Punkte auf einer Geraden?<br>**3**&ensp;Addition mit Übertrag<br>**6**&ensp;Teilbarkeit durch 288 |
+| [2014/15](pdf/de/2014-15.pdf) | **2**&ensp;Umrahmte Vielecke<br>**3**&ensp;Vier Primzahlen<br>**4**&ensp;Dreieck im Koordinatensystem<br>**5**&ensp;Plus oder Minus |
+| [2015/16](pdf/de/2015-16.pdf) | **1**&ensp;Pauls Geheimzahl<br>**2**&ensp;Winkel am Halbkreis<br>**4**&ensp;Schnittpunkt zweier Kreise im Quadrat<br>**5**&ensp;Drei Schalen mit Murmeln |
+| [2016/17](pdf/de/2016-17.pdf) | **1**&ensp;Rechteck aus zwölf Quadraten<br>**4**&ensp;Perlenkette<br>**5**&ensp;Jahreszahlen und Zweierpotenzen |
+| [2019/20](pdf/de/2019-20.pdf) | **2**&ensp;Drei gleich lange Stäbe<br>**3**&ensp;Pauls merkwürdige Zahl<br>**4**&ensp;Doppelt so lang<br>**5**&ensp;Kreisbögen zwischen 19-Eck und 20-Eck<br>**6**&ensp;Zahlen hintereinander schreiben |
+| [2023/24](pdf/de/2023-24.pdf) | **1**&ensp;Vertauschte Ziffern |
+| [2024/25](pdf/de/2024-25.pdf) | **3 (2. Runde)**&ensp;Periodische Partner<br>**4 (2. Runde)**&ensp;Tangenten an einen Umkreis |
+| [2025/26](pdf/de/2025-26.pdf) | **1**&ensp;Spielstein im Ring<br>**2**&ensp;Winkel zwischen Winkelhalbierenden<br>**3**&ensp;Sechs Billardkugeln<br>**4**&ensp;Eine Länge im Halbkreis<br>**5**&ensp;Ameisen an der Kreiskette<br>**6**&ensp;27 Schüler auf dem Spielfeld |
+| [2026/27](pdf/de/2026-27.pdf) | **1**&ensp;Schlangen aus Primzahlen<br>**2**&ensp;So lang wie der Radius<br>**3**&ensp;Mittelpunkte im Trapez<br>**6**&ensp;Gefalteter Crêpe |
 <!--/table-->
 
 ## Neue Aufgabe hinzufügen

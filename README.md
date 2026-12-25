@@ -14,26 +14,28 @@ languages with the same content:
 
 Unless stated otherwise, the problems are from the first round.
 
+Each year in the table links to a PDF with just that year.
+
 <!--table-->
 | Year | Problems |
 |---|---|
-| [1998/99](en/1998-99.tex) | 2 Signs in the Hundred Square · 3 Triangle in a Square · 4 Product of All Divisors · 6 A Sequence Containing 1001 |
-| [1999/2000](en/1999-00.tex) | 6 The Numbers 19, 199, 1999, … |
-| [2002/03](en/2002-03.tex) | 1 Square Numbers in a Row of Cards · 2 Two Circles, One Angle · 3 Diagonals in a Prism · 5 Star in a Square · 6 101 Balls in Two Bowls |
-| [2005/06](en/2005-06.tex) | 1 Pieces of Paper · 5 Four Primes |
-| [2006/07](en/2006-07.tex) | 1 A Row of Digits · 2 The Overlooked Angle · 3 Exactly Two Prime Divisors · 5 Gambler Tom |
-| [2007/08](en/2007-08.tex) | 1 Coloured Cubes |
-| [2008/09](en/2008-09.tex) | 1 Dividing a Quadrilateral · 2 Product of All Differences · 3 Wiping Out Numbers · 4 A Cube Made of Dice · 5 Difference of Two Squares |
-| [2012/13](en/2012-13.tex) | 1 Three Numbers on the Board |
-| [2013/14](en/2013-14.tex) | 1 Prime Sums in an Octagon · 2 Three Points on a Line? · 3 Addition with a Carry · 6 Divisibility by 288 |
-| [2014/15](en/2014-15.tex) | 2 Framed Polygons · 3 Four Primes · 4 Triangle in the Coordinate System · 5 Plus or Minus |
-| [2015/16](en/2015-16.tex) | 1 Paul's PIN · 2 An Angle at the Semicircle · 4 Intersection of Two Circles in a Square · 5 Three Bowls of Marbles |
-| [2016/17](en/2016-17.tex) | 1 A Rectangle Made of Twelve Squares · 4 A Necklace of Beads · 5 Years and Powers of Two |
-| [2019/20](en/2019-20.tex) | 2 Three Rods of Equal Length · 3 Paul's Curious Number · 4 Twice as Long · 5 Arcs Between a 19-gon and a 20-gon · 6 Writing Numbers One After the Other |
-| [2023/24](en/2023-24.tex) | 1 Swapped Digits |
-| [2024/25](en/2024-25.tex) | 3 (Round 2) Periodic Partners · 4 (Round 2) Tangents to a Circumcircle |
-| [2025/26](en/2025-26.tex) | 1 Piece on a Ring · 2 An Angle between Angle Bisectors · 3 Six Billiard Balls · 4 A Length in the Semicircle · 5 Ants on a Chain of Discs · 6 27 Students on a Board |
-| [2026/27](en/2026-27.tex) | 1 Snakes of Primes · 2 As Long as the Radius · 3 Midpoints in a Trapezium · 6 Folded Crêpe |
+| [1998/99](pdf/en/1998-99.pdf) | **2**&ensp;Signs in the Hundred Square<br>**3**&ensp;Triangle in a Square<br>**4**&ensp;Product of All Divisors<br>**6**&ensp;A Sequence Containing 1001 |
+| [1999/2000](pdf/en/1999-00.pdf) | **6**&ensp;The Numbers 19, 199, 1999, … |
+| [2002/03](pdf/en/2002-03.pdf) | **1**&ensp;Square Numbers in a Row of Cards<br>**2**&ensp;Two Circles, One Angle<br>**3**&ensp;Diagonals in a Prism<br>**5**&ensp;Star in a Square<br>**6**&ensp;101 Balls in Two Bowls |
+| [2005/06](pdf/en/2005-06.pdf) | **1**&ensp;Pieces of Paper<br>**5**&ensp;Four Primes |
+| [2006/07](pdf/en/2006-07.pdf) | **1**&ensp;A Row of Digits<br>**2**&ensp;The Overlooked Angle<br>**3**&ensp;Exactly Two Prime Divisors<br>**5**&ensp;Gambler Tom |
+| [2007/08](pdf/en/2007-08.pdf) | **1**&ensp;Coloured Cubes |
+| [2008/09](pdf/en/2008-09.pdf) | **1**&ensp;Dividing a Quadrilateral<br>**2**&ensp;Product of All Differences<br>**3**&ensp;Wiping Out Numbers<br>**4**&ensp;A Cube Made of Dice<br>**5**&ensp;Difference of Two Squares |
+| [2012/13](pdf/en/2012-13.pdf) | **1**&ensp;Three Numbers on the Board |
+| [2013/14](pdf/en/2013-14.pdf) | **1**&ensp;Prime Sums in an Octagon<br>**2**&ensp;Three Points on a Line?<br>**3**&ensp;Addition with a Carry<br>**6**&ensp;Divisibility by 288 |
+| [2014/15](pdf/en/2014-15.pdf) | **2**&ensp;Framed Polygons<br>**3**&ensp;Four Primes<br>**4**&ensp;Triangle in the Coordinate System<br>**5**&ensp;Plus or Minus |
+| [2015/16](pdf/en/2015-16.pdf) | **1**&ensp;Paul's PIN<br>**2**&ensp;An Angle at the Semicircle<br>**4**&ensp;Intersection of Two Circles in a Square<br>**5**&ensp;Three Bowls of Marbles |
+| [2016/17](pdf/en/2016-17.pdf) | **1**&ensp;A Rectangle Made of Twelve Squares<br>**4**&ensp;A Necklace of Beads<br>**5**&ensp;Years and Powers of Two |
+| [2019/20](pdf/en/2019-20.pdf) | **2**&ensp;Three Rods of Equal Length<br>**3**&ensp;Paul's Curious Number<br>**4**&ensp;Twice as Long<br>**5**&ensp;Arcs Between a 19-gon and a 20-gon<br>**6**&ensp;Writing Numbers One After the Other |
+| [2023/24](pdf/en/2023-24.pdf) | **1**&ensp;Swapped Digits |
+| [2024/25](pdf/en/2024-25.pdf) | **3 (Round 2)**&ensp;Periodic Partners<br>**4 (Round 2)**&ensp;Tangents to a Circumcircle |
+| [2025/26](pdf/en/2025-26.pdf) | **1**&ensp;Piece on a Ring<br>**2**&ensp;An Angle between Angle Bisectors<br>**3**&ensp;Six Billiard Balls<br>**4**&ensp;A Length in the Semicircle<br>**5**&ensp;Ants on a Chain of Discs<br>**6**&ensp;27 Students on a Board |
+| [2026/27](pdf/en/2026-27.pdf) | **1**&ensp;Snakes of Primes<br>**2**&ensp;As Long as the Radius<br>**3**&ensp;Midpoints in a Trapezium<br>**6**&ensp;Folded Crêpe |
 <!--/table-->
 
 ## Adding a problem
