@@ -1,0 +1,55 @@
+\begin{tikzpicture}[scale=3.5,line join=round,
+    winkel/.style={draw,fill=black!7},
+    summe/.style={draw=lwmbrot,fill=lwmbrot!14},
+    wert/.style={inner sep=0pt,font=\footnotesize}]
+  \coordinate (A) at (0,0);
+  \coordinate (P) at (54:1);
+  \coordinate (B) at ($(P)+(-54:1)$);
+  \coordinate (D) at (114:1);
+  \coordinate (Q) at ($(B)+(36:1)$);
+  \coordinate (E) at ($(P)+(36:1)$);
+  \coordinate (C) at ($(Q)+(-36:1)$);
+  \coordinate (F) at ($(Q)+(84:1)$);
+  \coordinate (H1) at ($(C)+(24:1)$);
+  \coordinate (H2) at ($(H1)+(84:1)$);
+  \coordinate (H3) at ($(H2)+(144:1)$);
+  \fill[hell] (A)--(P)--(D)--cycle (P)--(B)--(Q)--(E)--cycle
+    (Q)--(C)--(H1)--(H2)--(H3)--(F)--cycle;
+  % Angles: \sektor{style}{vertex}{from}{to}{radius}
+  \def\sektor#1#2#3#4#5{\path[#1] (#2)--+(#3:#5) arc[start angle=#3,end angle=#4,radius=#5]--cycle;}
+  \sektor{winkel}{A}{0}{54}{.21}
+  \sektor{winkel}{B}{126}{180}{.21}
+  \sektor{winkel}{B}{0}{36}{.43}
+  \sektor{winkel}{C}{144}{180}{.43}
+  \sektor{winkel}{P}{234}{306}{.37}
+  \sektor{winkel}{P}{174}{234}{.24}
+  \sektor{winkel}{P}{36}{174}{.26}
+  \sektor{winkel}{Q}{216}{324}{.2}
+  \sektor{winkel}{Q}{84}{126}{.61}
+  \sektor{summe}{E}{195}{216}{.52}
+  \sektor{summe}{E}{216}{306}{.17}
+  \sektor{summe}{E}{306}{375}{.37}
+  \sektor{winkel}{P}{-54}{36}{.13}
+  \fill ($(E)+(261:.09)$) circle[radius=.3pt] ($(P)+(-9:.07)$) circle[radius=.3pt];
+  \node[wert] at ($(A)+(27:.13)$) {$\alpha$};
+  \node[wert] at ($(B)+(153:.13)$) {$\alpha$};
+  \node[wert] at ($(B)+(14:.28)$) {$90^\circ{-}\alpha$};
+  \node[wert] at ($(C)+(166:.28)$) {$90^\circ{-}\alpha$};
+  \node[wert] at ($(P)+(-90:.29)$) {$180^\circ{-}2\alpha$};
+  \node[wert] at ($(P)+(204:.155)$) {$60^\circ$};
+  \node[wert] at ($(P)+(105:.155)$) {$30^\circ{+}2\alpha$};
+  \node[wert] at ($(Q)+(-90:.12)$) {$2\alpha$};
+  \node[wert] at ($(Q)+(105.5:.52)$) {$150^\circ{-}2\alpha$};
+  \node[wert,rotate=25.5] at ($(E)+(205.5:.38)$) {$75^\circ{-}\alpha$};
+  \node[wert] at ($(E)+(-15:.235)$) {$15^\circ{+}\alpha$};
+  % Outlines
+  \draw[dashed,gray] (-.4,0)--($(C)+(1,0)$);
+  \draw[thick] (A)--(P)--(D)--cycle (P)--(B)--(Q)--(E)--cycle
+    (Q)--(C)--(H1)--(H2)--(H3)--(F)--cycle;
+  \draw[thick,lwmbrot] (D)--(F);
+  \foreach \p in {A,B,C,D,E,F,P,Q,H1,H2,H3} \node[punkt] at (\p) {};
+  \foreach \p/\a in {A/-90,B/-90,C/-90,D/150,E/105,F/120}
+    \node[anchor=\a+180] at ($(\p)+(\a:.03)$) {$\p$};
+  \node at ($(P)+(-9:.2)$) {$P$};
+  \node at ($(Q)+(24:.1)$) {$Q$};
+\end{tikzpicture}

@@ -1,0 +1,19 @@
+\begin{tikzpicture}[scale=2.6,line join=round]
+  \coordinate (A) at (0,0);
+  \coordinate (P) at (54:1);
+  \coordinate (B) at ($(P)+(-54:1)$);
+  \coordinate (D) at (114:1);
+  \coordinate (Q) at ($(B)+(36:1)$);
+  \coordinate (E) at ($(P)+(36:1)$);
+  \coordinate (C) at ($(Q)+(-36:1)$);
+  \coordinate (F) at ($(Q)+(84:1)$);
+  \coordinate (H1) at ($(C)+(24:1)$);
+  \coordinate (H2) at ($(H1)+(84:1)$);
+  \coordinate (H3) at ($(H2)+(144:1)$);
+  \filldraw[thick,fill=hell] (A)--(P)--(D)--cycle;
+  \filldraw[thick,fill=hell] (P)--(B)--(Q)--(E)--cycle;
+  \filldraw[thick,fill=hell] (Q)--(C)--(H1)--(H2)--(H3)--(F)--cycle;
+  \draw[dashed,gray] (-.4,0)--($(C)+(1.1,0)$);
+  \foreach \p in {A,B,C,D,E,F,H1,H2,H3} \node[punkt] at (\p) {};
+  \foreach \p/\a in {A/-90,B/-90,C/-90,D/150,E/100,F/120} \node[anchor=\a+180] at ($(\p)+(\a:.04)$) {$\p$};
+\end{tikzpicture}

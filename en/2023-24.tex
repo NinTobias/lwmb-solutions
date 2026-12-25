@@ -39,3 +39,51 @@ All of these digits satisfy (I), (II) and (III), so Florian's number can be any 
   \boxed{516,\ 522,\ 546,\ 552,\ 576,\ 582}\,. \qedhere
 \]
 \end{solution}
+
+% ---------------------------------------------------------------
+\begin{problem}{4}{Three Regular Polygons}
+An equilateral triangle, a square and a regular hexagon have the same side length. The
+square shares one vertex with the triangle and one with the hexagon. As shown in the figure,
+the points $A$, $B$ and $C$ lie on a straight line.
+
+\begin{center}
+\figur{2023-24-p4-1}
+\end{center}
+
+Do the points $D$, $E$ and $F$ also lie on a straight line? Justify your answer.
+\end{problem}
+
+\begin{solution}
+Yes. Let $APD$ be the triangle, $PBQE$ the square, and let $Q$, $C$, $F$ be vertices of the hexagon.
+
+\begin{center}
+\figur{2023-24-p4-2}
+\end{center}
+
+Let $\sphericalangle BAP=\alpha$. Because all three regular polygons have equal side lengths,
+$\overline{AP}=\overline{BP}$, making the triangle $APB$ isosceles with base angles
+$\sphericalangle BAP=\sphericalangle PBA=\alpha$ and apex angle
+$\sphericalangle APB=180^\circ-2\alpha$. Since the angles around $P$ sum to $360^\circ$, we have
+\[
+  \sphericalangle EPD=360^\circ-60^\circ-90^\circ-(180^\circ-2\alpha)=30^\circ+2\alpha.
+\]
+Because $\overline{DP}=\overline{EP}$, the triangle $EPD$ is isosceles with base angle
+\[
+  \sphericalangle DEP=\frac{180^\circ-(30^\circ+2\alpha)}{2}=75^\circ-\alpha.
+\]
+By the same reasoning along the straight line $ABC$ and around the point $Q$:
+\begin{itemize}
+  \item $\sphericalangle CBQ=180^\circ-\alpha-90^\circ=90^\circ-\alpha$. Since
+    $\overline{BQ}=\overline{CQ}$, the triangle $BCQ$ is isosceles, giving
+    $\sphericalangle BQC=180^\circ-2(90^\circ-\alpha)=2\alpha$.
+  \item Around $Q$ we have $\sphericalangle EQF=360^\circ-90^\circ-120^\circ-2\alpha=150^\circ-2\alpha$. Since
+    $\overline{EQ}=\overline{FQ}$, the triangle $EQF$ is isosceles, giving
+    $\sphericalangle QEF=\frac{180^\circ-(150^\circ-2\alpha)}{2}=15^\circ+\alpha$.
+\end{itemize}
+Finally, we add the three adjacent angles at the vertex $E$:
+\begin{align*}
+  \sphericalangle DEF&=\sphericalangle DEP+\sphericalangle PEQ+\sphericalangle QEF\\
+  &=(75^\circ-\alpha)+90^\circ+(15^\circ+\alpha)=180^\circ.
+\end{align*}
+Since $\sphericalangle DEF=180^\circ$ is a straight angle, the points $D$, $E$ and $F$ lie on a single straight line.
+\end{solution}

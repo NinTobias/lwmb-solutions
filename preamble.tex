@@ -25,6 +25,7 @@
 \usepackage[most]{tcolorbox}
 \usepackage[hidelinks]{hyperref}
 \usepackage{bookmark}
+\usepackage{needspace}
 
 % --- Colours ----------------------------------------------------
 \definecolor{lwmbblau}{HTML}{1F5A96}
@@ -52,6 +53,8 @@
 % --- Problems ---------------------------------------------------
 % \begin{problem}{number}{short title} ... \end{problem}
 \newenvironment{problem}[2]{%
+  % Start a new page if less than half a page is left.
+  \needspace{0.5\textheight}%
   \subsection{\lang{Aufgabe}{Problem} #1 -- #2}%
   \begin{tcolorbox}[enhanced,colback=lwmbblau!4,colframe=lwmbblau,
     boxrule=0pt,leftrule=2.5pt,arc=0pt,left=9pt,right=9pt,top=6pt,bottom=6pt]%

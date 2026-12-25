@@ -39,3 +39,51 @@ Alle diese Ziffern erfüllen (I), (II) und (III), Florians Zahl kann also jede d
   \boxed{516,\ 522,\ 546,\ 552,\ 576,\ 582}\,. \qedhere
 \]
 \end{solution}
+
+% ---------------------------------------------------------------
+\begin{problem}{4}{Drei regelmäßige Vielecke}
+Ein gleichseitiges Dreieck, ein Quadrat und ein regelmäßiges Sechseck haben dieselbe
+Seitenlänge. Das Quadrat hat mit dem Dreieck und mit dem Sechseck je eine Ecke gemeinsam.
+Wie in der Abbildung liegen die Punkte $A$, $B$ und $C$ auf einer Geraden.
+
+\begin{center}
+\figur{2023-24-p4-1}
+\end{center}
+
+Liegen auch die Punkte $D$, $E$ und $F$ auf einer Geraden? Begründe deine Antwort.
+\end{problem}
+
+\begin{solution}
+Ja. Sei $APD$ das Dreieck, $PBQE$ das Quadrat und seien $Q$, $C$, $F$ Ecken des Sechsecks.
+
+\begin{center}
+\figur{2023-24-p4-2}
+\end{center}
+
+Sei $\sphericalangle BAP=\alpha$. Da alle drei regelmäßigen Vielecke dieselbe Seitenlänge haben,
+ist $\overline{AP}=\overline{BP}$. Also ist das Dreieck $APB$ gleichschenklig mit den Basiswinkeln
+$\sphericalangle BAP=\sphericalangle PBA=\alpha$ und $\sphericalangle APB=180^\circ-2\alpha$.
+Da sich die Winkel um $P$ zu $360^\circ$ ergänzen, gilt
+\[
+  \sphericalangle EPD=360^\circ-60^\circ-90^\circ-(180^\circ-2\alpha)=30^\circ+2\alpha.
+\]
+Wegen $\overline{DP}=\overline{EP}$ ist das Dreieck $EPD$ gleichschenklig mit dem Basiswinkel
+\[
+  \sphericalangle DEP=\frac{180^\circ-(30^\circ+2\alpha)}{2}=75^\circ-\alpha.
+\]
+Ebenso folgt an der Geraden $ABC$ und um den Punkt $Q$:
+\begin{itemize}
+  \item $\sphericalangle CBQ=180^\circ-\alpha-90^\circ=90^\circ-\alpha$. Wegen
+    $\overline{BQ}=\overline{CQ}$ ist $BCQ$ gleichschenklig, also
+    $\sphericalangle BQC=180^\circ-2(90^\circ-\alpha)=2\alpha$.
+  \item Um $Q$ gilt $\sphericalangle EQF=360^\circ-90^\circ-120^\circ-2\alpha=150^\circ-2\alpha$. Wegen
+    $\overline{EQ}=\overline{FQ}$ ist $EQF$ gleichschenklig, also
+    $\sphericalangle QEF=\frac{180^\circ-(150^\circ-2\alpha)}{2}=15^\circ+\alpha$.
+\end{itemize}
+Schließlich addieren wir die drei benachbarten Winkel bei $E$:
+\begin{align*}
+  \sphericalangle DEF&=\sphericalangle DEP+\sphericalangle PEQ+\sphericalangle QEF\\
+  &=(75^\circ-\alpha)+90^\circ+(15^\circ+\alpha)=180^\circ.
+\end{align*}
+Da $\sphericalangle DEF=180^\circ$ ein gestreckter Winkel ist, liegen $D$, $E$ und $F$ auf einer Geraden.
+\end{solution}
