@@ -1,6 +1,81 @@
 \contest{2025/26}
 
 % ---------------------------------------------------------------
+\begin{problem}{1}{Spielstein im Ring}
+Andrea stellt einen Spielstein auf das Feld 1 eines Rings mit den Feldern 1 bis 10. Bei jedem Zug rückt sie ihn im Uhrzeigersinn um so viele Felder weiter, wie die Nummer des Feldes angibt, auf dem er steht. Auf welchem Feld steht der Stein nach 2026 Zügen?
+\begin{center}
+\figur{2025-26-p1-1}
+\end{center}
+\end{problem}
+
+\begin{solution}
+Sei $f_n$ das Feld nach $n$ Zügen.
+\begin{center}
+\figur{2025-26-p1-2}
+\end{center}
+\begin{center}
+\begin{tabular}{c|ccccccccc}
+$n$ & 0&1&2&3&4&5&6&7&8\\ \midrule
+$f_n$ & 1&2&4&8&6&2&4&8&6
+\end{tabular}
+\end{center}
+Da der nächste Zug nur vom aktuellen Feld abhängt und $f_5=f_1$ ist, wiederholt sich ab $n=1$ der Block $2,4,8,6$. Für $k\ge0$ gilt also
+\[
+  f_{4k+1}=2,\quad f_{4k+2}=4,\quad f_{4k+3}=8,\quad f_{4k+4}=6 .
+\]
+Wegen $2026=4\cdot506+2$ steht der Stein auf dem Feld $\boxed{4}$.
+\end{solution}
+
+% ---------------------------------------------------------------
+\begin{problem}{2}{Winkel zwischen Winkelhalbierenden}
+In der Abbildung sind zwei Winkelhalbierende des Dreiecks $ABC$ eingezeichnet. Bestimme die Größe von $\alpha$.
+\begin{center}
+\figur{2025-26-p2-1}
+\end{center}
+\end{problem}
+
+\begin{solution}
+Die Winkelhalbierenden aus $C$ und $B$ schneiden sich in $E$. Sie teilen die Winkel bei $C$ in zweimal $\beta$ und bei $B$ in zweimal $\gamma$.
+\begin{center}
+\figur{2025-26-p2-2}
+\end{center}
+Im Dreieck $ABC$ gilt
+\[
+  180^\circ=\alpha+2\beta+2\gamma .
+\]
+Im Dreieck $BCE$ ist $\sphericalangle BEC=180^\circ-(\beta+\gamma)$. Dieser Winkel und $\sphericalangle CEF=2\alpha$ sind Nebenwinkel, also
+\[
+  180^\circ=2\alpha+180^\circ-(\beta+\gamma)\quad\Rightarrow\quad 2\alpha=\beta+\gamma .
+\]
+Einsetzen in die erste Gleichung ergibt $180^\circ=\alpha+2\cdot2\alpha=5\alpha$, also $\boxed{\alpha=36^\circ}$.
+\end{solution}
+
+% ---------------------------------------------------------------
+\begin{problem}{3}{Sechs Billardkugeln}
+Paula legt sechs Billardkugeln mit den Nummern 1 bis 6 wie abgebildet. Für jede Gruppe von drei Kugeln, die sich gegenseitig berühren, multipliziert sie die drei Zahlen. Die vier Produkte multipliziert sie miteinander und teilt durch 5. Zeige, dass bei jeder Anordnung eine Quadratzahl entsteht.
+\begin{center}
+\figur{2025-26-p3-1}
+\end{center}
+\end{problem}
+
+\begin{solution}
+Seien $a,b,c,d,e,f$ die paarweise verschiedenen Zahlen aus $\{1,\dots,6\}$ wie abgebildet.
+\begin{center}
+\figur{2025-26-p3-2}
+\end{center}
+Die vier Trios sich berührender Kugeln sind $abc$, $bde$, $cef$ und $bce$. Das Ergebnis ist
+\begin{align*}
+  A&=abc\cdot bde\cdot cef\cdot bce\cdot\tfrac15 = adf\cdot(bce)^3\cdot\tfrac15\\
+   &=\tfrac15\cdot abcdef\cdot(bce)^2 .
+\end{align*}
+Jede Zahl von 1 bis 6 kommt genau einmal vor, also ist $abcdef=720$. Damit ist
+\[
+  A=144\cdot(bce)^2=\boxed{(12\,bce)^2},
+\]
+also immer eine Quadratzahl.
+\end{solution}
+
+% ---------------------------------------------------------------
 \begin{problem}{4}{Eine Länge im Halbkreis}
 Wie groß ist die Länge $x$? Begründe dein Ergebnis!
 \begin{center}
@@ -9,28 +84,64 @@ Wie groß ist die Länge $x$? Begründe dein Ergebnis!
 \end{problem}
 
 \begin{solution}
-Wir bezeichnen die Punkte wie in der Abbildung. Dabei ist $B$ der Mittelpunkt des
-Halbkreises.
-
+Wir bezeichnen die Punkte wie in der Abbildung. $M$ ist der Mittelpunkt des Halbkreises $k$.
 \begin{center}
 \figur{2025-26-p4-2}
 \end{center}
-
-Nach dem Satz über Umfangs- und Mittelpunktswinkel ist jeder Mittelpunktswinkel doppelt so
-groß wie der Umfangswinkel über demselben Bogen. Damit gilt:
+Da $[MB]$, $[MD]$ und $[ME]$ Radien von $k$ sind, ist $\overline{MB}=\overline{MD}=\overline{ME}=5$\,cm. Das Dreieck $EMD$ ist also gleichschenklig, und nach dem Basiswinkelsatz gilt $\sphericalangle MED=\sphericalangle EDM$. Nach dem Satz über Zentri- und Umfangswinkel gilt außerdem:
 \begin{align*}
-  \sphericalangle CBD &= 2\cdot\sphericalangle CAD = 2\cdot19^\circ = 38^\circ,\\
-  \sphericalangle DBE &= 2\cdot\sphericalangle DFE = 2\cdot21^\circ = 42^\circ,\\
-  \sphericalangle FBA &= 2\cdot\sphericalangle FDA = 2\cdot20^\circ = 40^\circ .
+  \sphericalangle BMC &= 2\cdot\sphericalangle BAC = 38^\circ,\\
+  \sphericalangle EMA &= 2\cdot\sphericalangle ECA = 40^\circ,\\
+  \sphericalangle CMD &= 2\cdot\sphericalangle CED = 42^\circ .
 \end{align*}
-Das Dreieck $FBE$ ist gleichschenklig, da $[BF]$ und $[BE]$ Radien sind. Hat jeder seiner
-Basiswinkel die Größe $\alpha$, so ist $\sphericalangle EBF=180^\circ-2\alpha$. Da die vier
-Winkel bei $B$ zusammen einen gestreckten Winkel ergeben, folgt
+Die vier Winkel bei $M$ bilden zusammen einen gestreckten Winkel:
 \[
-  180^\circ=40^\circ+42^\circ+38^\circ+(180^\circ-2\alpha)
-  \quad\Rightarrow\quad 2\alpha=120^\circ
-  \quad\Rightarrow\quad \alpha=60^\circ .
+  180^\circ=40^\circ+42^\circ+38^\circ+\sphericalangle DME\quad\Rightarrow\quad\sphericalangle DME=60^\circ .
 \]
-Das Dreieck $FBE$ ist also gleichseitig, und es gilt
-$x=\overline{FE}=\overline{BF}=r=\boxed{5\,\text{cm}}$.
+Aus der Innenwinkelsumme $180^\circ=2\sphericalangle MED+60^\circ$ folgt $\sphericalangle MED=\sphericalangle EDM=60^\circ$. Das Dreieck $EMD$ ist also gleichseitig, und es gilt $\overline{ED}=\boxed{5\,\text{cm}}$.
+\end{solution}
+
+% ---------------------------------------------------------------
+\begin{problem}{5}{Ameisen an der Kreiskette}
+Sieben gleich große Kreisscheiben bilden eine geschlossene Kette, in der jede Scheibe nur ihre beiden Nachbarn berührt. Zwei Ameisen $A$ und $B$ starten im selben Berührpunkt und laufen gleich schnell an den Kreisrändern entlang, $A$ auf dem inneren (gestrichelten), $B$ auf dem äußeren Weg. Beweise, dass sich die Ameisen bei jeder Lage der Scheiben wieder im Startpunkt treffen.
+\begin{center}
+\figur{2025-26-p5-1}
+\end{center}
+\end{problem}
+
+\begin{solution}
+Legt eine Ameise in der Zeit $t$ mit der Geschwindigkeit $v$ die Bogenlänge $s=vt$ zurück, so gilt mit dem Radius $r$ und dem Mittelpunktswinkel $\varphi$ auch $s=r\varphi$. Also ist $\varphi=\frac vr\,t$. Da $v$ und $r$ konstant sind, ist $\varphi\propto t$: Gleiche Zeit bedeutet gleicher durchlaufener Winkel.
+
+Die Mittelpunkte bilden ein Siebeneck, weil benachbarte Scheiben sich berühren. Seien $x_i$ seine Innenwinkel. Die Innenwinkelsumme eines Siebenecks ist $900^\circ$, auch wenn es nicht konvex ist. Für eine Runde durchläuft $A$ den Winkel
+\[
+  \sum_{i=1}^{7}x_i=900^\circ,\qquad\text{und $B$}\qquad\sum_{i=1}^{7}(360^\circ-x_i)=1620^\circ .
+\]
+Wegen $\kgV(900,1620)=8100$ sind beide gleichzeitig wieder am Start, nämlich $A$ nach $\frac{8100}{900}=9$ und $B$ nach $\frac{8100}{1620}=5$ Runden. Dabei wurde die Lage der Scheiben nirgends benutzt.
+\end{solution}
+
+% ---------------------------------------------------------------
+\begin{problem}{6}{27 Schüler auf dem Spielfeld}
+Auf jedem der 27 Felder eines $9\times3$-Spielfelds steht ein Schüler. Auf ein Signal hüpft jeder über eine Kante auf ein Nachbarfeld, dabei dürfen mehrere auf demselben Feld landen. Wie viele Felder werden mindestens und wie viele höchstens frei?
+\begin{center}
+\figur{2025-26-p6-1}
+\end{center}
+\end{problem}
+
+\begin{solution}
+Wir färben das Feld schachbrettartig, mit 14 schwarzen und 13 weißen Feldern. Bei jedem Sprung wechselt die Feldfarbe.
+\begin{center}
+\figur{2025-26-p6-2}
+\end{center}
+\casehead{Minimum.} Die 13 Schüler von den weißen Feldern verteilen sich auf 14 schwarze Felder, also bleibt mindestens eines frei. Genau eines ist möglich: Die Schüler auf den abgebildeten Paaren tauschen die Plätze, die drei Felder rechts werden wie gezeigt verlassen.
+\begin{center}
+\figur{2025-26-p6-3}
+\end{center}
+\casehead{Maximum.} Ein Feld hat höchstens vier Nachbarn, also können höchstens vier Schüler darauf landen. Die 13 Schüler der weißen Felder brauchen daher mindestens 4 schwarze Felder. Die 14 Schüler der schwarzen Felder brauchen mindestens 4 weiße Felder. Angenommen, es wären genau 4. Vier Nachbarn haben unter den weißen Feldern nur $w_1$, $w_2$, $w_3$. Die Aufteilung ist also:
+\begin{itemize}
+\item $4+4+4+2$: $w_1$, $w_2$, $w_3$ haben zusammen nur 10 verschiedene Nachbarn, können also keine 12 Schüler aufnehmen.
+\item $4+4+3+3$: Wegen der gemeinsamen Nachbarn $b_1$ bzw. $b_2$ können nur $w_1$ und $w_3$ gleichzeitig je 4 Schüler aufnehmen. Übrig bleiben die schwarzen Felder oben und unten in den Spalten 1, 5 und 9. Kein weißes Feld grenzt an mehr als zwei davon. Zwei weitere Felder nehmen also höchstens $2+2$ Schüler auf, und $8+4<14$.
+\end{itemize}
+Es braucht also mindestens 5 weiße und damit insgesamt $4+5=9$ belegte Felder. Höchstens 18 Felder werden frei. Das ist möglich: Die Schüler der oberen und unteren Reihe hüpfen in die mittlere Reihe, die der mittleren Reihe auf ein Nachbarfeld in dieser Reihe.
+
+\textbf{Ergebnis:} mindestens $\boxed{1}$ und höchstens $\boxed{18}$ freie Felder.
 \end{solution}

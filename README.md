@@ -2,7 +2,7 @@
 
 *[Deutsche Version](README.de.md)*
 
-My solutions to <!--count-->51<!--/count--> problems of the
+My solutions to <!--count-->56<!--/count--> problems of the
 [Landeswettbewerb Mathematik Bayern](https://www.lwmb.de) (LWMB), the state mathematics
 competition of Bavaria, from <!--first-->1998/99<!--/first--> to <!--last-->2026/27<!--/last-->. Typeset in LaTeX and available in two
 languages with the same content:
@@ -32,7 +32,7 @@ Unless stated otherwise, the problems are from the first round.
 | [2019/20](en/2019-20.tex) | 2 Three Rods of Equal Length · 3 Paul's Curious Number · 4 Twice as Long · 5 Arcs Between a 19-gon and a 20-gon · 6 Writing Numbers One After the Other |
 | [2023/24](en/2023-24.tex) | 1 Swapped Digits |
 | [2024/25](en/2024-25.tex) | 3 (Round 2) Periodic Partners · 4 (Round 2) Tangents to a Circumcircle |
-| [2025/26](en/2025-26.tex) | 4 A Length in the Semicircle |
+| [2025/26](en/2025-26.tex) | 1 Piece on a Ring · 2 An Angle between Angle Bisectors · 3 Six Billiard Balls · 4 A Length in the Semicircle · 5 Ants on a Chain of Discs · 6 27 Students on a Board |
 | [2026/27](en/2026-27.tex) | 1 Snakes of Primes · 2 As Long as the Radius · 3 Midpoints in a Trapezium · 6 Folded Crêpe |
 <!--/table-->
 

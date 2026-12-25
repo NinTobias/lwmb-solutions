@@ -1,6 +1,81 @@
 \contest{2025/26}
 
 % ---------------------------------------------------------------
+\begin{problem}{1}{Piece on a Ring}
+Andrea places a game piece on field 1 of a ring with the fields 1 to 10. In each move she advances it clockwise by as many fields as the number of the field it stands on. On which field is the piece after 2026 moves?
+\begin{center}
+\figur{2025-26-p1-1}
+\end{center}
+\end{problem}
+
+\begin{solution}
+Let $f_n$ be the field after $n$ moves.
+\begin{center}
+\figur{2025-26-p1-2}
+\end{center}
+\begin{center}
+\begin{tabular}{c|ccccccccc}
+$n$ & 0&1&2&3&4&5&6&7&8\\ \midrule
+$f_n$ & 1&2&4&8&6&2&4&8&6
+\end{tabular}
+\end{center}
+Since the next move depends only on the current field and $f_5=f_1$, the block $2,4,8,6$ repeats from $n=1$ on. So for $k\ge0$ we have
+\[
+  f_{4k+1}=2,\quad f_{4k+2}=4,\quad f_{4k+3}=8,\quad f_{4k+4}=6 .
+\]
+Since $2026=4\cdot506+2$, the piece is on field $\boxed{4}$.
+\end{solution}
+
+% ---------------------------------------------------------------
+\begin{problem}{2}{An Angle between Angle Bisectors}
+The figure shows two angle bisectors of triangle $ABC$. Determine the size of $\alpha$.
+\begin{center}
+\figur{2025-26-p2-1}
+\end{center}
+\end{problem}
+
+\begin{solution}
+The bisectors from $C$ and $B$ meet in $E$. They split the angle at $C$ into $\beta$ and $\beta$, and the angle at $B$ into $\gamma$ and $\gamma$.
+\begin{center}
+\figur{2025-26-p2-2}
+\end{center}
+In triangle $ABC$ we have
+\[
+  180^\circ=\alpha+2\beta+2\gamma .
+\]
+In triangle $BCE$ we have $\sphericalangle BEC=180^\circ-(\beta+\gamma)$. This angle and $\sphericalangle CEF=2\alpha$ are adjacent angles on a straight line, so
+\[
+  180^\circ=2\alpha+180^\circ-(\beta+\gamma)\quad\Rightarrow\quad 2\alpha=\beta+\gamma .
+\]
+Substituting into the first equation gives $180^\circ=\alpha+2\cdot2\alpha=5\alpha$, so $\boxed{\alpha=36^\circ}$.
+\end{solution}
+
+% ---------------------------------------------------------------
+\begin{problem}{3}{Six Billiard Balls}
+Paula arranges six billiard balls numbered 1 to 6 as shown. For each group of three mutually touching balls she multiplies the three numbers. She multiplies the four products and divides by 5. Show that every arrangement yields a square number.
+\begin{center}
+\figur{2025-26-p3-1}
+\end{center}
+\end{problem}
+
+\begin{solution}
+Let $a,b,c,d,e,f$ be the pairwise different numbers from $\{1,\dots,6\}$ as shown.
+\begin{center}
+\figur{2025-26-p3-2}
+\end{center}
+The four trios of touching balls are $abc$, $bde$, $cef$ and $bce$. The result is
+\begin{align*}
+  A&=abc\cdot bde\cdot cef\cdot bce\cdot\tfrac15 = adf\cdot(bce)^3\cdot\tfrac15\\
+   &=\tfrac15\cdot abcdef\cdot(bce)^2 .
+\end{align*}
+Each number from 1 to 6 occurs exactly once, so $abcdef=720$. Hence
+\[
+  A=144\cdot(bce)^2=\boxed{(12\,bce)^2},
+\]
+which is always a square number.
+\end{solution}
+
+% ---------------------------------------------------------------
 \begin{problem}{4}{A Length in the Semicircle}
 What is the length $x$? Justify your result!
 \begin{center}
@@ -9,28 +84,64 @@ What is the length $x$? Justify your result!
 \end{problem}
 
 \begin{solution}
-We name the points as in the figure. Here, $B$ is the centre of the
-semicircle.
-
+We name the points as in the figure. $M$ is the centre of the semicircle $k$.
 \begin{center}
 \figur{2025-26-p4-2}
 \end{center}
-
-By the inscribed angle theorem, every central angle is twice as large as the inscribed angle over the
-same arc. Therefore we have:
+Since $[MB]$, $[MD]$ and $[ME]$ are radii of $k$, we have $\overline{MB}=\overline{MD}=\overline{ME}=5$\,cm. So triangle $EMD$ is isosceles, and its base angles are equal: $\sphericalangle MED=\sphericalangle EDM$. By the inscribed angle theorem we also have:
 \begin{align*}
-  \sphericalangle CBD &= 2\cdot\sphericalangle CAD = 2\cdot19^\circ = 38^\circ,\\
-  \sphericalangle DBE &= 2\cdot\sphericalangle DFE = 2\cdot21^\circ = 42^\circ,\\
-  \sphericalangle FBA &= 2\cdot\sphericalangle FDA = 2\cdot20^\circ = 40^\circ .
+  \sphericalangle BMC &= 2\cdot\sphericalangle BAC = 38^\circ,\\
+  \sphericalangle EMA &= 2\cdot\sphericalangle ECA = 40^\circ,\\
+  \sphericalangle CMD &= 2\cdot\sphericalangle CED = 42^\circ .
 \end{align*}
-Triangle $FBE$ is isosceles, since $[BF]$ and $[BE]$ are radii. If each of its base angles has the
-size $\alpha$, then $\sphericalangle EBF=180^\circ-2\alpha$. Since the four angles at $B$ together
-form a straight angle, it follows that
+The four angles at $M$ together form a straight angle:
 \[
-  180^\circ=40^\circ+42^\circ+38^\circ+(180^\circ-2\alpha)
-  \quad\Rightarrow\quad 2\alpha=120^\circ
-  \quad\Rightarrow\quad \alpha=60^\circ .
+  180^\circ=40^\circ+42^\circ+38^\circ+\sphericalangle DME\quad\Rightarrow\quad\sphericalangle DME=60^\circ .
 \]
-So triangle $FBE$ is equilateral, and we have
-$x=\overline{FE}=\overline{BF}=r=\boxed{5\,\text{cm}}$.
+The angle sum $180^\circ=2\sphericalangle MED+60^\circ$ gives $\sphericalangle MED=\sphericalangle EDM=60^\circ$. So triangle $EMD$ is equilateral, and $\overline{ED}=\boxed{5\,\text{cm}}$.
+\end{solution}
+
+% ---------------------------------------------------------------
+\begin{problem}{5}{Ants on a Chain of Discs}
+Seven equal discs form a closed chain in which each disc touches only its two neighbours. Two ants $A$ and $B$ start at the same point of contact and walk at the same speed along the edges, $A$ on the inner (dashed) and $B$ on the outer path. Prove that for every position of the discs the ants meet again at the starting point.
+\begin{center}
+\figur{2025-26-p5-1}
+\end{center}
+\end{problem}
+
+\begin{solution}
+If an ant walking at speed $v$ covers the arc length $s=vt$ in the time $t$, then with the radius $r$ and the central angle $\varphi$ we also have $s=r\varphi$. So $\varphi=\frac vr\,t$. Since $v$ and $r$ are constant, $\varphi\propto t$: equal times mean equal angles.
+
+The centres form a heptagon, since neighbouring discs touch. Let $x_i$ be its interior angles. The interior angles of a heptagon add up to $900^\circ$, even if it is not convex. In one round $A$ covers the angle
+\[
+  \sum_{i=1}^{7}x_i=900^\circ,\qquad\text{and $B$}\qquad\sum_{i=1}^{7}(360^\circ-x_i)=1620^\circ .
+\]
+Since $\lcm(900,1620)=8100$, both are back at the start at the same time: $A$ after $\frac{8100}{900}=9$ and $B$ after $\frac{8100}{1620}=5$ rounds. The position of the discs was never used.
+\end{solution}
+
+% ---------------------------------------------------------------
+\begin{problem}{6}{27 Students on a Board}
+One student stands on each of the 27 fields of a $9\times3$ board. At a signal everyone hops across an edge to a neighbouring field, and several may land on the same field. What are the minimum and the maximum number of fields that become free?
+\begin{center}
+\figur{2025-26-p6-1}
+\end{center}
+\end{problem}
+
+\begin{solution}
+We colour the board like a chessboard, with 14 black and 13 white fields. Every hop changes the colour.
+\begin{center}
+\figur{2025-26-p6-2}
+\end{center}
+\casehead{Minimum.} The 13 students from the white fields spread over 14 black fields, so at least one stays free. Exactly one is possible: the students on each pair shown swap places, and the three fields on the right are left as shown.
+\begin{center}
+\figur{2025-26-p6-3}
+\end{center}
+\casehead{Maximum.} A field has at most four neighbours, so at most four students can land on it. Hence the 13 students from the white fields need at least 4 black fields. The 14 students from the black fields need at least 4 white fields. Suppose there were exactly 4. Among the white fields only $w_1$, $w_2$, $w_3$ have four neighbours. So the split is:
+\begin{itemize}
+\item $4+4+4+2$: $w_1$, $w_2$, $w_3$ have only 10 different neighbours in total, so they cannot take 12 students.
+\item $4+4+3+3$: Because of the common neighbours $b_1$ and $b_2$, only $w_1$ and $w_3$ can take 4 students each at the same time. What remains are the black fields at the top and bottom of columns 1, 5 and 9. No white field touches more than two of them. So two more fields take at most $2+2$ students, and $8+4<14$.
+\end{itemize}
+So at least 5 white fields are needed, and $4+5=9$ fields are occupied in total. At most 18 fields become free. This is possible: the students in the top and bottom row hop into the middle row, and those in the middle row hop to a neighbour within it.
+
+\textbf{Result:} at least $\boxed{1}$ and at most $\boxed{18}$ fields become free.
 \end{solution}

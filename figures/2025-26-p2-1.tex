@@ -1,0 +1,12 @@
+\begin{tikzpicture}[scale=1,font=\small]
+  \coordinate (A) at (0.000,0.000);
+  \coordinate (B) at (7.000,0.000);
+  \coordinate (C) at (6.503,4.725);
+  \coordinate (D) at (4.400,0.000);
+  \coordinate (E) at (5.144,1.671);
+  \coordinate (F) at (3.874,2.815);
+  \draw[thick] (A)--(B)--(C)--cycle; \draw (B)--(F) (C)--(D);
+  \pic[draw,angle radius=8mm,pic text={$\alpha$},angle eccentricity=1.25] {angle=B--A--C};
+  \pic[draw,angle radius=4mm,pic text={$2\alpha$},angle eccentricity=1.9] {angle=C--E--F};
+  \node[left] at (A) {$A$}; \node[right] at (B) {$B$}; \node[above] at (C) {$C$};
+\end{tikzpicture}%

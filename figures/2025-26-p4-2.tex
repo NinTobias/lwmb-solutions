@@ -1,9 +1,10 @@
 \begin{tikzpicture}[scale=2.9,font=\small]
   \halbkreislinien
+  \draw (F)--(D) (A)--(F) (E)--(D)--(C);
   \draw[lwmbrot,thick] (F)--(B)--(E) (B)--(D);
   \pic[draw=lwmblila,angle radius=7mm,pic text={$40^\circ$},angle eccentricity=1.45] {angle=F--B--A};
   \pic[draw=lwmbgruen,angle radius=9mm,pic text={$42^\circ$},angle eccentricity=1.9] {angle=D--B--E};
   \pic[draw=orange!80!black,angle radius=9mm,pic text={$38^\circ$},angle eccentricity=1.35] {angle=C--B--D};
   \pic[draw,angle radius=5mm] {angle=E--B--F};
-  \foreach \p/\w in {A/180,B/-90,C/0,D/30,E/80,F/140} \node[punkt,label={\w:$\p$}] at (\p) {};
+  \foreach \p/\n/\w in {A/A/180,B/M/-90,C/B/0,D/C/30,E/D/80,F/E/140} \node[punkt,label={\w:$\n$}] at (\p) {};
 \end{tikzpicture}%

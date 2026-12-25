@@ -2,7 +2,7 @@
 
 *[English version](README.md)*
 
-Meine Lösungen zu <!--count-->51<!--/count--> Aufgaben des
+Meine Lösungen zu <!--count-->56<!--/count--> Aufgaben des
 [Landeswettbewerbs Mathematik Bayern](https://www.lwmb.de) (LWMB) aus den Jahrgängen
 <!--first-->1998/99<!--/first--> bis <!--last-->2026/27<!--/last-->. Gesetzt in LaTeX und in zwei Sprachen mit gleichem Inhalt verfügbar:
 
@@ -31,7 +31,7 @@ Wenn nicht anders angegeben, stammen die Aufgaben aus der ersten Runde.
 | [2019/20](de/2019-20.tex) | 2 Drei gleich lange Stäbe · 3 Pauls merkwürdige Zahl · 4 Doppelt so lang · 5 Kreisbögen zwischen 19-Eck und 20-Eck · 6 Zahlen hintereinander schreiben |
 | [2023/24](de/2023-24.tex) | 1 Vertauschte Ziffern |
 | [2024/25](de/2024-25.tex) | 3 (2. Runde) Periodische Partner · 4 (2. Runde) Tangenten an einen Umkreis |
-| [2025/26](de/2025-26.tex) | 4 Eine Länge im Halbkreis |
+| [2025/26](de/2025-26.tex) | 1 Spielstein im Ring · 2 Winkel zwischen Winkelhalbierenden · 3 Sechs Billardkugeln · 4 Eine Länge im Halbkreis · 5 Ameisen an der Kreiskette · 6 27 Schüler auf dem Spielfeld |
 | [2026/27](de/2026-27.tex) | 1 Schlangen aus Primzahlen · 2 So lang wie der Radius · 3 Mittelpunkte im Trapez · 6 Gefalteter Crêpe |
 <!--/table-->
 
