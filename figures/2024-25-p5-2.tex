@@ -1,0 +1,24 @@
+\begin{tikzpicture}[scale=.95]
+  \draw[densely dotted,gray] (1,0)--(1,-4.15);
+  \draw[densely dotted,gray] (3,0)--(3,-4.15);
+  \draw[densely dotted,gray] (8,0)--(8,-4.15);
+  \draw[densely dotted,gray] (9,0)--(9,-4.15);
+  \draw[densely dotted,gray] (12,0)--(12,-4.15);
+  \draw (.4,0)--(12.6,0);
+  \foreach \n in {1,...,12} \draw[gray] (\n,.07)--(\n,-.07);
+  \node[punkt] at (1,0) {}; \node[above=3pt] at (1,0) {$1$};
+  \node[punkt] at (3,0) {}; \node[above=3pt] at (3,0) {$3$};
+  \node[punkt] at (8,0) {}; \node[above=3pt] at (8,0) {$8$};
+  \node[punkt] at (9,0) {}; \node[above=3pt] at (9,0) {$9$};
+  \node[punkt] at (12,0) {}; \node[above=3pt] at (12,0) {$12$};
+  \draw[decorate,decoration={brace,mirror,amplitude=4pt}] (1+.06,-0.18)--(3-.06,-0.18) node[midway,below=4pt,font=\footnotesize] {$2$};
+  \draw[decorate,decoration={brace,mirror,amplitude=4pt}] (3+.06,-0.18)--(8-.06,-0.18) node[midway,below=4pt,font=\footnotesize] {$5$};
+  \draw[decorate,decoration={brace,mirror,amplitude=4pt}] (8+.06,-0.18)--(9-.06,-0.18) node[midway,below=4pt,font=\footnotesize] {$1$};
+  \draw[decorate,decoration={brace,mirror,amplitude=4pt}] (9+.06,-0.18)--(12-.06,-0.18) node[midway,below=4pt,font=\footnotesize] {$3$};
+  \draw[decorate,decoration={brace,mirror,amplitude=4pt}] (1+.06,-0.86)--(8-.06,-0.86) node[midway,below=4pt,font=\footnotesize] {$7$};
+  \draw[decorate,decoration={brace,mirror,amplitude=4pt}] (8+.06,-0.86)--(12-.06,-0.86) node[midway,below=4pt,font=\footnotesize] {$4$};
+  \draw[decorate,decoration={brace,mirror,amplitude=4pt}] (3+.06,-1.54)--(9-.06,-1.54) node[midway,below=4pt,font=\footnotesize] {$6$};
+  \draw[decorate,decoration={brace,mirror,amplitude=4pt}] (1+.06,-2.22)--(9-.06,-2.22) node[midway,below=4pt,font=\footnotesize] {$8$};
+  \draw[decorate,decoration={brace,mirror,amplitude=4pt}] (3+.06,-2.9)--(12-.06,-2.9) node[midway,below=4pt,font=\footnotesize] {$9$};
+  \draw[decorate,decoration={brace,mirror,amplitude=4pt}] (1+.06,-3.58)--(12-.06,-3.58) node[midway,below=4pt,font=\footnotesize] {$11$};
+\end{tikzpicture}
