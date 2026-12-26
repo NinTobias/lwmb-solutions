@@ -2,7 +2,7 @@
 
 *[English version](README.md)*
 
-Meine Lösungen zu <!--count-->59<!--/count--> Aufgaben des
+Meine Lösungen zu <!--count-->62<!--/count--> Aufgaben des
 [Landeswettbewerbs Mathematik Bayern](https://www.lwmb.de) (LWMB) aus den Jahrgängen
 <!--first-->1998/99<!--/first--> bis <!--last-->2026/27<!--/last-->. Gesetzt in LaTeX und in zwei Sprachen mit gleichem Inhalt verfügbar:
 
@@ -32,7 +32,7 @@ Jeder Jahrgang in der Tabelle führt zu einem PDF nur mit diesem Jahr.
 | [2016/17](pdf/de/2016-17.pdf) | **1.**&ensp;Rechteck aus zwölf Quadraten<br>**4.**&ensp;Perlenkette<br>**5.**&ensp;Jahreszahlen und Zweierpotenzen |
 | [2019/20](pdf/de/2019-20.pdf) | **2.**&ensp;Drei gleich lange Stäbe<br>**3.**&ensp;Pauls merkwürdige Zahl<br>**4.**&ensp;Doppelt so lang<br>**5.**&ensp;Kreisbögen zwischen 19-Eck und 20-Eck<br>**6.**&ensp;Zahlen hintereinander schreiben |
 | [2023/24](pdf/de/2023-24.pdf) | **1.**&ensp;Vertauschte Ziffern<br>**2.**&ensp;Drachenvierecke im Gitter<br>**4.**&ensp;Drei regelmäßige Vielecke<br>**6.**&ensp;Weg des Umkreismittelpunkts |
-| [2024/25](pdf/de/2024-25.pdf) | **3 (2. Runde).**&ensp;Periodische Partner<br>**4 (2. Runde).**&ensp;Tangenten an einen Umkreis |
+| [2024/25](pdf/de/2024-25.pdf) | **1.**&ensp;Die drei kleinsten und die drei größten Zahlen<br>**2.**&ensp;Gefaltetes Drachenviereck<br>**3.**&ensp;n-Eck-Ring<br>**3 (2. Runde).**&ensp;Periodische Partner<br>**4 (2. Runde).**&ensp;Tangenten an einen Umkreis |
 | [2025/26](pdf/de/2025-26.pdf) | **1.**&ensp;Spielstein im Ring<br>**2.**&ensp;Winkel zwischen Winkelhalbierenden<br>**3.**&ensp;Sechs Billardkugeln<br>**4.**&ensp;Eine Länge im Halbkreis<br>**5.**&ensp;Ameisen an der Kreiskette<br>**6.**&ensp;27 Schüler auf dem Spielfeld |
 | [2026/27](pdf/de/2026-27.pdf) | **1.**&ensp;Schlangen aus Primzahlen<br>**2.**&ensp;So lang wie der Radius<br>**3.**&ensp;Mittelpunkte im Trapez<br>**6.**&ensp;Gefalteter Crêpe |
 <!--/table-->
