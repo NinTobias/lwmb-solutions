@@ -1,6 +1,110 @@
 \contest{2024/25}
 
 % ---------------------------------------------------------------
+\begin{problem}{1}{Three Smallest and Three Largest Numbers}
+Alma has written several natural numbers on the board, all of them different. Multiplying the three
+smallest gives $12$, multiplying the three largest gives $120$.
+
+Which numbers can be on the board? State all possibilities.
+\end{problem}
+
+\begin{solution}
+Let $a<b<c$ be the three largest numbers that Alma wrote. If there were only three numbers in total, the
+three smallest would also be the three largest, which is impossible since $12\ne120$. So at most two of
+the three smallest numbers are among $a,b,c$. Since $12=1\cdot2^2\cdot3$ and all numbers are different,
+there are only two possibilities for the three smallest:
+
+\casehead{Case 1:} $12=1\cdot2\cdot6$.
+\begin{itemize}
+  \item $a,b,c>6$: Then $abc\ge7\cdot8\cdot9>120$.~\bad
+  \item $a=6$ and $b,c>6$: Then $abc\ge6\cdot7\cdot8>120$.~\bad
+  \item $a=2$ and $b=6$: From $12c=120$ we get $c=10$, hence $\{1,2,6,10\}$.~\good
+\end{itemize}
+
+\casehead{Case 2:} $12=1\cdot3\cdot4$.
+\begin{itemize}
+  \item $a,b,c>4$: Then $abc\ge5\cdot6\cdot7>120$.~\bad
+  \item $a=4$ and $b,c>4$: From $4bc=120$ we get $bc=30$. Since $4<b<c$, only $b=5$ and $c=6$ is
+    possible, hence $\{1,3,4,5,6\}$.~\good
+  \item $a=3$ and $b=4$: From $12c=120$ we get $c=10$, hence $\{1,3,4,10\}$.~\good
+\end{itemize}
+
+Therefore Alma can only have written $\boxed{\{1,2,6,10\}}$, $\boxed{\{1,3,4,5,6\}}$ or
+$\boxed{\{1,3,4,10\}}$ on the board.
+\end{solution}
+
+% ---------------------------------------------------------------
+\begin{problem}{2}{Folded Kite}
+A paper kite $ABCD$ has right angles at $B$ and $D$ and an acute angle greater than $60^\circ$ at $A$.
+Miriam first folds it so that $B$ lies on $D$, and unfolds it again. Then she folds it so that the crease
+passes through $D$ and $A$ lands on the segment $[AB]$.
+Show that the two creases together with the side $[CD]$ form an isosceles triangle.
+
+\begin{center}
+\figur{2024-25-p2-1}
+\end{center}
+\end{problem}
+
+\begin{solution}
+Let $F$ be the intersection of the side $[AB]$ and the second crease, and let $M$ be the intersection of
+the two creases.
+
+\begin{center}
+\figur{2024-25-p2-2}
+\end{center}
+
+Since the first fold places $B$ on $D$, the first crease is the axis of symmetry $[AC]$ of $ABCD$. With
+$\sphericalangle CAD=\alpha$ we therefore also have $\sphericalangle BAC=\alpha$. In the second fold, $A$
+lands on $[AB]$ again. Hence the crease is perpendicular to $[AB]$, i.e.\
+$\sphericalangle MFA=90^\circ$.
+
+By the angle sum in the triangle $AFM$ we have $\sphericalangle AMF=90^\circ-\alpha$. The vertically
+opposite angle is equal, so $\sphericalangle CMD=90^\circ-\alpha$ as well. Moreover, by the angle sum in
+the triangle $ACD$ with its right angle at $D$, we have
+$\sphericalangle DCM=\sphericalangle DCA=90^\circ-\alpha$.
+
+Since $\sphericalangle DCM=\sphericalangle CMD$, the triangle $DCM$ has two equal base angles and is
+therefore isosceles with $\overline{DC}=\overline{DM}$.
+\end{solution}
+
+% ---------------------------------------------------------------
+\begin{problem}{3}{n-gon Ring}
+For every $n\ge7$, $n$ congruent isosceles triangles can be put together to form a ring that is bounded
+by a regular $n$-gon both on the outside and on the inside. The figure shows the ring for $n=7$.
+
+\begin{center}
+\figur{2024-25-p3-1}
+\end{center}
+
+For which $n\ge7$ are the triangles obtuse?
+\end{problem}
+
+\begin{solution}
+Let $\alpha$ be the base angles in each of the congruent triangles. Then the apex angle is
+$180^\circ-2\alpha$.
+
+\begin{center}
+\figur{2024-25-p3-2}
+\end{center}
+
+At each vertex of the outer $n$-gon, the apex of one triangle meets a base angle of the neighbouring
+triangle. Hence every interior angle of the regular $n$-gon is
+$180^\circ-2\alpha+\alpha=180^\circ-\alpha$.
+
+The interior angles of an $n$-gon sum to $(n-2)\cdot180^\circ$, so every interior angle of a regular
+$n$-gon is $\frac{(n-2)\cdot180^\circ}n=180^\circ-\frac{360^\circ}n$. Therefore
+\[
+  180^\circ-\alpha=180^\circ-\frac{360^\circ}n\iff\alpha=\frac{360^\circ}n.
+\]
+For a triangle to be obtuse, exactly one angle must be greater than $90^\circ$; in an isosceles triangle
+this has to be the apex angle. Thus
+\[
+  180^\circ-2\alpha>90^\circ\iff\alpha<45^\circ\iff\frac{360^\circ}n<45^\circ\iff n>8.
+\]
+So the triangles are obtuse exactly for $\boxed{n\ge9}$.
+\end{solution}
+
+% ---------------------------------------------------------------
 \begin{problem}{3 (Round 2)}{Periodic Partners}
 We call two positive integers $a$ and $b$ \emph{periodic partners} if the two fractions
 $\frac1a$ and $\frac1b$ have a purely periodic decimal representation and the digit sequence of the

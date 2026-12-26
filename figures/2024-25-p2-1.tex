@@ -1,0 +1,17 @@
+\begin{tikzpicture}[scale=.85,line join=round]
+  \coordinate (A) at (0,0); \coordinate (C) at (0,4);
+  \coordinate (B) at (55:3.27661); \coordinate (D) at (125:3.27661);
+  \coordinate (F) at (55:1.12067); \coordinate (M) at (0,1.36808);
+  \fill[hell] (A)--(B)--(C)--(D)--cycle;
+  \fill[lwmbblau!45] (D)--(M)--(C)--cycle;
+  \draw[lwmbblau,dashed] (A)--(C) (D)--(F);
+  \draw[thick] (A)--(B)--(C)--(D)--cycle;
+  % Movements while folding
+  \draw[->,dotted,thick] ($(B)+(-.25,.12)$) to[bend right=22] ($(D)+(.3,.12)$);
+  \draw[->,dotted,thick] ($(A)+(.35,0)$) to[bend right=40] ($(55:2.24134)+(.18,-.08)$);
+  \draw ($(D)+(35:0.24)$)--++(-55:0.24)--($(D)+(-55:0.24)$);
+  \draw ($(B)+(145:0.24)$)--++(235:0.24)--($(B)+(235:0.24)$);
+  \foreach \p/\a in {A/-90,B/0,C/90,D/180}
+    \node[anchor=\a+180,inner sep=4pt] at (\p) {$\p$};
+  \foreach \p in {A,B,C,D} \node[punkt] at (\p) {};
+\end{tikzpicture}

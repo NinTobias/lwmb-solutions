@@ -1,0 +1,28 @@
+\begin{tikzpicture}[scale=1.5,line join=round,wert/.style={inner sep=0pt,font=\footnotesize}]
+  \coordinate (A) at (0,0); \coordinate (C) at (0,4);
+  \coordinate (B) at (55:3.27661); \coordinate (D) at (125:3.27661);
+  \coordinate (F) at (55:1.12067); \coordinate (M) at (0,1.36808);
+  \fill[hell] (A)--(B)--(C)--(D)--cycle;
+  \fill[lwmbblau!45] (D)--(M)--(C)--cycle;
+  \def\sektor#1#2#3#4#5{\path[draw,fill=#1] (#2)--+(#3:#5) arc[start angle=#3,end angle=#4,radius=#5]--cycle;}
+  \sektor{white}{A}{55}{90}{.62}
+  \sektor{white}{A}{90}{125}{.62}
+  \sektor{lwmbrot!14}{M}{270}{325}{.42}
+  \sektor{lwmbrot!14}{M}{90}{145}{1.03}
+  \sektor{lwmbrot!14}{C}{215}{270}{1.03}
+  \node[wert] at ($(A)+(72.5:.44)$) {$\alpha$};
+  \node[wert] at ($(A)+(107.5:.44)$) {$\alpha$};
+  \node[wert,inner sep=2pt,anchor=west] (w) at (1.0,.2) {$90^\circ{-}\alpha$};
+  \draw[thin] (w.west)--($(M)+(297.5:.27)$);
+  \node[wert] at ($(M)+(-.4,.66)$) {$90^\circ{-}\alpha$};
+  \node[wert] at ($(C)+(-.4,-.66)$) {$90^\circ{-}\alpha$};
+  \draw ($(D)+(35:0.16)$)--++(-55:0.16)--($(D)+(-55:0.16)$);
+  \draw ($(F)+(145:0.13)$)--++(235:0.13)--($(F)+(235:0.13)$);
+  \draw[lwmbblau,thick,dashed] (A)--(C) (D)--(F);
+  \draw[thick] (A)--(B)--(C)--(D)--cycle;
+  \foreach \p/\a in {A/-90,B/0,C/90,D/180}
+    \node[anchor=\a+180,inner sep=4pt] at (\p) {$\p$};
+  \node[anchor=west,inner sep=5pt] at (F) {$F$};
+  \node[anchor=west,inner sep=5pt] at ($(M)+(0,.08)$) {$M$};
+  \foreach \p in {A,B,C,D,F,M} \node[punkt] at (\p) {};
+\end{tikzpicture}

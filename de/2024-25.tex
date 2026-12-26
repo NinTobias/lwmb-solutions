@@ -1,6 +1,109 @@
 \contest{2024/25}
 
 % ---------------------------------------------------------------
+\begin{problem}{1}{Die drei kleinsten und die drei größten Zahlen}
+Alma hat mehrere natürliche Zahlen an die Tafel geschrieben, die alle verschieden sind. Die drei
+kleinsten ergeben multipliziert $12$, die drei größten $120$.
+
+Welche Zahlen können an der Tafel stehen? Gib alle Möglichkeiten an.
+\end{problem}
+
+\begin{solution}
+Seien $a<b<c$ die drei größten Zahlen, die Alma geschrieben hat. Wären es insgesamt nur drei Zahlen,
+so wären die drei kleinsten auch die drei größten, was wegen $12\ne120$ nicht geht. Unter $a,b,c$ sind
+also höchstens zwei der drei kleinsten Zahlen. Da $12=1\cdot2^2\cdot3$ und alle Zahlen verschieden sind,
+gibt es für die drei kleinsten nur zwei Möglichkeiten:
+
+\casehead{Fall 1:} $12=1\cdot2\cdot6$.
+\begin{itemize}
+  \item $a,b,c>6$: Damit ist $abc\ge7\cdot8\cdot9>120$.~\bad
+  \item $a=6$ und $b,c>6$: Damit ist $abc\ge6\cdot7\cdot8>120$.~\bad
+  \item $a=2$ und $b=6$: Aus $12c=120$ folgt $c=10$, also $\{1,2,6,10\}$.~\good
+\end{itemize}
+
+\casehead{Fall 2:} $12=1\cdot3\cdot4$.
+\begin{itemize}
+  \item $a,b,c>4$: Damit ist $abc\ge5\cdot6\cdot7>120$.~\bad
+  \item $a=4$ und $b,c>4$: Aus $4bc=120$ folgt $bc=30$. Wegen $4<b<c$ geht nur $b=5$ und $c=6$, also
+    $\{1,3,4,5,6\}$.~\good
+  \item $a=3$ und $b=4$: Aus $12c=120$ folgt $c=10$, also $\{1,3,4,10\}$.~\good
+\end{itemize}
+
+Alma kann somit nur $\boxed{\{1,2,6,10\}}$, $\boxed{\{1,3,4,5,6\}}$ oder $\boxed{\{1,3,4,10\}}$ an die
+Tafel geschrieben haben.
+\end{solution}
+
+% ---------------------------------------------------------------
+\begin{problem}{2}{Gefaltetes Drachenviereck}
+Ein Drachenviereck $ABCD$ aus Papier hat bei $B$ und $D$ rechte Winkel und bei $A$ einen spitzen Winkel,
+der größer als $60^\circ$ ist. Miriam faltet es zuerst so, dass $B$ auf $D$ liegt, und klappt es wieder
+auf. Danach faltet sie es so, dass die Faltkante durch $D$ geht und $A$ auf der Strecke $[AB]$ landet.
+Zeige, dass die beiden Faltkanten zusammen mit der Seite $[CD]$ ein gleichschenkliges Dreieck bilden.
+
+\begin{center}
+\figur{2024-25-p2-1}
+\end{center}
+\end{problem}
+
+\begin{solution}
+Sei $F$ der Schnittpunkt der Seite $[AB]$ und der zweiten Faltkante und $M$ der Schnittpunkt beider
+Faltkanten.
+
+\begin{center}
+\figur{2024-25-p2-2}
+\end{center}
+
+Da $B$ beim ersten Falten auf $D$ liegt, ist die erste Faltkante die Symmetrieachse $[AC]$ von $ABCD$.
+Mit $\sphericalangle CAD=\alpha$ gilt also auch $\sphericalangle BAC=\alpha$. Beim zweiten Falten landet
+$A$ wieder auf $[AB]$. Die Faltkante steht deshalb senkrecht auf $[AB]$, also ist
+$\sphericalangle MFA=90^\circ$.
+
+Nach der Innenwinkelsumme im Dreieck $AFM$ ist $\sphericalangle AMF=90^\circ-\alpha$. Als Scheitelwinkel
+ist damit auch $\sphericalangle CMD=90^\circ-\alpha$. Wegen der Innenwinkelsumme im Dreieck $ACD$ mit dem
+rechten Winkel bei $D$ ist außerdem $\sphericalangle DCM=\sphericalangle DCA=90^\circ-\alpha$.
+
+Da $\sphericalangle DCM=\sphericalangle CMD$ ist, ist das Dreieck $DCM$ nach dem Basiswinkelsatz
+gleichschenklig mit $\overline{DC}=\overline{DM}$.
+\end{solution}
+
+% ---------------------------------------------------------------
+\begin{problem}{3}{n-Eck-Ring}
+Für jedes $n\ge7$ lassen sich $n$ kongruente gleichschenklige Dreiecke zu einem Ring zusammenlegen, der
+außen und innen von einem regelmäßigen $n$-Eck begrenzt wird. Die Abbildung zeigt den Ring für $n=7$.
+
+\begin{center}
+\figur{2024-25-p3-1}
+\end{center}
+
+Für welche $n\ge7$ sind die Dreiecke stumpfwinklig?
+\end{problem}
+
+\begin{solution}
+Seien in jedem der kongruenten Dreiecke die Basiswinkel $\alpha$. Damit ist der Winkel an der Spitze
+$180^\circ-2\alpha$.
+
+\begin{center}
+\figur{2024-25-p3-2}
+\end{center}
+
+An jeder Ecke des äußeren $n$-Ecks treffen sich die Spitze eines Dreiecks und ein Basiswinkel des
+Nachbardreiecks. Somit ist jeder Innenwinkel des regelmäßigen $n$-Ecks
+$180^\circ-2\alpha+\alpha=180^\circ-\alpha$.
+
+Die Innenwinkelsumme eines $n$-Ecks ist $(n-2)\cdot180^\circ$, und damit ist jeder Innenwinkel in einem
+regelmäßigen $n$-Eck $\frac{(n-2)\cdot180^\circ}n=180^\circ-\frac{360^\circ}n$. Somit gilt
+\[
+  180^\circ-\alpha=180^\circ-\frac{360^\circ}n\iff\alpha=\frac{360^\circ}n.
+\]
+Damit ein Dreieck stumpfwinklig ist, muss genau ein Winkel größer als $90^\circ$ sein, in einem
+gleichschenkligen Dreieck also der Winkel an der Spitze. Somit gilt
+\[
+  180^\circ-2\alpha>90^\circ\iff\alpha<45^\circ\iff\frac{360^\circ}n<45^\circ\iff n>8.
+\]
+Die Dreiecke sind also genau für $\boxed{n\ge9}$ stumpfwinklig.
+\end{solution}
+
+% ---------------------------------------------------------------
 \begin{problem}{3 (2. Runde)}{Periodische Partner}
 Zwei positive ganze Zahlen $a$ und $b$ nennen wir \emph{periodische Partner}, wenn die
 beiden Brüche $\frac1a$ und $\frac1b$ eine reinperiodische Dezimalbruchdarstellung haben und
