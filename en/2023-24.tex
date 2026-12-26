@@ -127,3 +127,46 @@ Finally, we add the three adjacent angles at the vertex $E$:
 \end{align*}
 Since $\sphericalangle DEF=180^\circ$ is a straight angle, the points $D$, $E$ and $F$ lie on a single straight line.
 \end{solution}
+
+% ---------------------------------------------------------------
+\begin{problem}{6}{Path of a Circumcentre}
+A point $S$ moves along the side $DC$ of a square $ABCD$. Along which path does the
+circumcentre of the triangle $ABS$ travel? Justify your answer.
+
+\begin{center}
+\figur{2023-24-p6-1}
+\end{center}
+\end{problem}
+
+\begin{solution}
+We place the square in a coordinate system with origin $A$ and $\overline{AB}=\overline{AD}=a$. Then
+$S(t\,|\,a)$ with $0\le t\le a$. The circumcentre $U$ is the intersection of the perpendicular
+bisectors $M_{AS}$ and $M_{BS}$.
+
+\begin{center}
+\figur{2023-24-p6-2}
+\end{center}
+
+$M_{AS}$ passes through $\bigl(\frac t2\,\big|\,\frac a2\bigr)$ with slope $-\frac ta$ and $M_{BS}$
+through $\bigl(\frac{a+t}2\,\big|\,\frac a2\bigr)$ with slope $\frac{a-t}a$, so
+\[
+  M_{AS}\colon\ y=-\frac ta\,x+\frac{t^2}{2a}+\frac a2,\qquad
+  M_{BS}\colon\ y=\frac{a-t}a\,x+\frac{t^2}{2a}.
+\]
+Equating the two gives
+\[
+  -\frac ta\,x_U+\frac{t^2}{2a}+\frac a2=\frac{a-t}a\,x_U+\frac{t^2}{2a}
+  \quad\Longrightarrow\quad x_U=\frac a2.
+\]
+Substituting $x_U=\frac a2$ into $M_{BS}$ yields
+\[
+  y_U=\frac{a-t}a\cdot\frac a2+\frac{t^2}{2a}=\frac{a-t}2+\frac{t^2}{2a}=\frac{a^2-at+t^2}{2a}
+  =\frac1{2a}\Bigl(t-\frac a2\Bigr)^2+\frac38\,a.
+\]
+The $y$-coordinate of $U$ is therefore a quadratic function of $t$. Its graph is a parabola opening
+upwards with its vertex at $t=\frac a2$ and $y_U=\frac38a$. At the ends $t=0$ and $t=a$ we have
+$y_U=\frac a2$.
+
+Thus, for $0\le t\le a$, $U$ moves on the vertical line $x=\frac a2$ between $y=\frac38a$ and $y=\frac a2$. As $S$ travels from $D$ to
+$C$, $U$ starts at the centre of the square, moves down to $y=\frac38a$ and back.
+\end{solution}
