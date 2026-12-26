@@ -41,6 +41,48 @@ Alle diese Ziffern erfüllen (I), (II) und (III), Florians Zahl kann also jede d
 \end{solution}
 
 % ---------------------------------------------------------------
+\begin{problem}{2}{Drachenvierecke im Gitter}
+Hannes hat ein kariertes Blatt, das 8 Kästchen lang und 6 Kästchen breit ist. Er verbindet vier
+Gitterpunkte zu einem konvexen Drachenviereck, dessen Diagonalen auf Gitterlinien liegen. Der
+Flächeninhalt des Drachenvierecks soll ein Viertel des Flächeninhalts des Blatts betragen.
+
+Wie viele verschiedene, also nicht kongruente Drachenvierecke sind möglich?
+\end{problem}
+
+\begin{solution}
+\emph{Beobachtung:} Jedes Drachenviereck kann so zerlegt werden, dass es zu einem Rechteck
+zusammengesetzt werden kann, dessen Seitenlängen die Symmetrieachse und die Hälfte der anderen
+Diagonale des Drachenvierecks sind.
+
+\begin{center}
+\figur{2023-24-p2-1}
+\end{center}
+
+Da die Diagonalen des Drachenvierecks auf den Gitterlinien liegen, ist auch ihr gemeinsamer
+Schnittpunkt ein Gitterpunkt. Damit sind die Seitenlängen des Rechtecks ganzzahlig. Der
+Flächeninhalt soll ein Viertel des Blatts betragen, also $\frac{6\cdot8}{4}=12$. Wegen
+$12=1\cdot12=2\cdot6=3\cdot4$ gibt es drei mögliche Rechtecke. Beim Rechteck mit den Seiten $1$ und
+$12$ wäre eine Diagonale mindestens $12$ lang, und das Drachenviereck würde nicht auf das Blatt
+passen. Es bleiben also nur zwei Fälle:
+
+\casehead{Fall 1:} Das Rechteck hat die Seitenlängen $3$ und $4$.
+\begin{center}
+\figur{2023-24-p2-2}
+\end{center}
+
+\casehead{Fall 2:} Das Rechteck hat die Seitenlängen $2$ und $6$.
+\begin{center}
+\figur{2023-24-p2-3}
+\end{center}
+
+Alle anderen Aufteilungen sind zu einer von diesen kongruent. \textcircled{\footnotesize 1} und
+\textcircled{\footnotesize 6} beschreiben dieselbe Raute, und \textcircled{\footnotesize 7} scheidet
+aus, da eine Diagonale die Länge $12$ hätte. Die übrigen passen mit den Diagonalen $4$ und $6$ bzw.\
+$3$ und $8$ (\textcircled{\footnotesize 3}) auf das Blatt und sind paarweise nicht kongruent. Damit
+gibt es $\boxed{5}$ verschiedene Drachenvierecke.
+\end{solution}
+
+% ---------------------------------------------------------------
 \begin{problem}{4}{Drei regelmäßige Vielecke}
 Ein gleichseitiges Dreieck, ein Quadrat und ein regelmäßiges Sechseck haben dieselbe
 Seitenlänge. Das Quadrat hat mit dem Dreieck und mit dem Sechseck je eine Ecke gemeinsam.

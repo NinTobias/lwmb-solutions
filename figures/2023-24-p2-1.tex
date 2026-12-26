@@ -1,0 +1,20 @@
+\begin{tikzpicture}[scale=.58,line join=round]
+  % The kite: axis 5 = 1 + 4, other diagonal 4
+  \fill[hell] (0,0)--(1,2)--(5,0)--cycle;
+  \draw[dashed] (0,0)--(5,0) (1,-2)--(1,2);
+  \draw[very thick,lwmblila] (1,2)--(0,0)--(1,-2);
+  \draw[very thick,lwmbgruen] (1,2)--(5,0)--(1,-2);
+  \draw[->,thick] (6,0)--(7.4,0);
+  % The rectangle: the lower half fills the two corners
+  \begin{scope}[shift={(8.4,-1)}]
+    \fill[hell] (0,0)--(1,2)--(5,0)--cycle;
+    \draw[dashed] (0,0) rectangle (5,2) (1,0)--(1,2);
+    \draw[very thick,lwmblila] (0,0)--(1,2);
+    \draw[very thick,lwmbgruen] (1,2)--(5,0);
+    \draw[decorate,decoration={brace,mirror,amplitude=4pt}] (0,-.15)--(5,-.15)
+      node[midway,below=5pt,font=\footnotesize] {\lang{Symmetrieachse}{axis of symmetry}};
+    \draw[decorate,decoration={brace,mirror,amplitude=4pt}] (5.15,0)--(5.15,2)
+      node[midway,right=5pt,font=\footnotesize,align=left]
+      {\lang{Hälfte der\\anderen Diagonale}{half of the\\other diagonal}};
+  \end{scope}
+\end{tikzpicture}

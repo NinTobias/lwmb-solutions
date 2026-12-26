@@ -41,6 +41,46 @@ All of these digits satisfy (I), (II) and (III), so Florian's number can be any 
 \end{solution}
 
 % ---------------------------------------------------------------
+\begin{problem}{2}{Kites on a Grid}
+Hannes has a sheet of squared paper that is 8 squares long and 6 squares wide. He connects four
+grid points to form a convex kite whose diagonals lie on grid lines. The area of the kite is to be
+one quarter of the area of the sheet.
+
+How many different, i.e.\ non-congruent, kites are possible?
+\end{problem}
+
+\begin{solution}
+\emph{Observation:} Every kite can be cut up and reassembled into a rectangle whose side lengths are
+the axis of symmetry and half of the other diagonal of the kite.
+
+\begin{center}
+\figur{2023-24-p2-1}
+\end{center}
+
+Since the diagonals of the kite lie on grid lines, their common point of intersection is a grid
+point as well. Hence the side lengths of the rectangle are integers. The area is to be one quarter
+of the sheet, i.e.\ $\frac{6\cdot8}{4}=12$. Because $12=1\cdot12=2\cdot6=3\cdot4$, there are three
+possible rectangles. For the rectangle with sides $1$ and $12$, one diagonal would have length at
+least $12$, and the kite would not fit on the sheet. This leaves only two cases:
+
+\casehead{Case 1:} The rectangle has side lengths $3$ and $4$.
+\begin{center}
+\figur{2023-24-p2-2}
+\end{center}
+
+\casehead{Case 2:} The rectangle has side lengths $2$ and $6$.
+\begin{center}
+\figur{2023-24-p2-3}
+\end{center}
+
+All other divisions are congruent to one of these. \textcircled{\footnotesize 1} and
+\textcircled{\footnotesize 6} describe the same rhombus, and \textcircled{\footnotesize 7} is ruled
+out because one diagonal would have length $12$. The remaining kites, with diagonals $4$ and $6$ or
+$3$ and $8$ (\textcircled{\footnotesize 3}), fit on the sheet, and no two of them are congruent.
+Hence there are $\boxed{5}$ different kites.
+\end{solution}
+
+% ---------------------------------------------------------------
 \begin{problem}{4}{Three Regular Polygons}
 An equilateral triangle, a square and a regular hexagon have the same side length. The
 square shares one vertex with the triangle and one with the hexagon. As shown in the figure,

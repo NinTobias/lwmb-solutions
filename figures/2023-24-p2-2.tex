@@ -1,0 +1,35 @@
+\begin{tikzpicture}[scale=.58,line join=round,
+    gitter/.style={gray!45,very thin},
+    mass/.style={font=\footnotesize,inner sep=2.5pt},
+    nr/.style={circle,draw,inner sep=1.3pt,font=\footnotesize}]
+  \begin{scope}[shift={(0,0)}]
+    \fill[lwmbrot!14] (0,3)--(2,0)--(4,3)--cycle;
+    \draw[gitter] (0,0) grid (4,3);
+    \draw[lwmbrot] (0,0) rectangle (4,3) (2,0)--(2,3);
+    \draw[very thick,lwmbrot] (0,3)--(2,0)--(4,3);
+    \node[mass,above] at (1.0,3) {$2$};
+    \node[mass,above] at (3.0,3) {$2$};
+    \node[mass,left] at (0,1.5) {$3$};
+    \node[nr,anchor=west] at (4.3,1.5) {1};
+  \end{scope}
+  \begin{scope}[shift={(7.6,0)}]
+    \fill[lwmbrot!14] (0,3)--(1,0)--(4,3)--cycle;
+    \draw[gitter] (0,0) grid (4,3);
+    \draw[lwmbrot] (0,0) rectangle (4,3) (1,0)--(1,3);
+    \draw[very thick,lwmbrot] (0,3)--(1,0)--(4,3);
+    \node[mass,above] at (0.5,3) {$1$};
+    \node[mass,above] at (2.5,3) {$3$};
+    \node[mass,left] at (0,1.5) {$3$};
+    \node[nr,anchor=west] at (4.3,1.5) {2};
+  \end{scope}
+  \begin{scope}[shift={(15.2,0)}]
+    \fill[lwmbrot!14] (4,0)--(0,2)--(4,3)--cycle;
+    \draw[gitter] (0,0) grid (4,3);
+    \draw[lwmbrot] (0,0) rectangle (4,3) (0,2)--(4,2);
+    \draw[very thick,lwmbrot] (4,0)--(0,2)--(4,3);
+    \node[mass,right] at (4,1.0) {$2$};
+    \node[mass,right] at (4,2.5) {$1$};
+    \node[mass,above] at (2.0,3) {$4$};
+    \node[nr,anchor=west] at (4.95,1.5) {3};
+  \end{scope}
+\end{tikzpicture}

@@ -1,0 +1,45 @@
+\begin{tikzpicture}[scale=.58,line join=round,
+    gitter/.style={gray!45,very thin},
+    mass/.style={font=\footnotesize,inner sep=2.5pt},
+    nr/.style={circle,draw,inner sep=1.3pt,font=\footnotesize}]
+  \begin{scope}[shift={(0,3.3)}]
+    \fill[lwmbgruen!14] (0,2)--(1,0)--(6,2)--cycle;
+    \draw[gitter] (0,0) grid (6,2);
+    \draw[lwmbgruen] (0,0) rectangle (6,2) (1,0)--(1,2);
+    \draw[very thick,lwmbgruen] (0,2)--(1,0)--(6,2);
+    \node[mass,above] at (0.5,2) {$1$};
+    \node[mass,above] at (3.5,2) {$5$};
+    \node[mass,left] at (0,1.0) {$2$};
+    \node[nr,anchor=west] at (6.3,1.0) {4};
+  \end{scope}
+  \begin{scope}[shift={(10,3.3)}]
+    \fill[lwmbgruen!14] (0,2)--(2,0)--(6,2)--cycle;
+    \draw[gitter] (0,0) grid (6,2);
+    \draw[lwmbgruen] (0,0) rectangle (6,2) (2,0)--(2,2);
+    \draw[very thick,lwmbgruen] (0,2)--(2,0)--(6,2);
+    \node[mass,above] at (1.0,2) {$2$};
+    \node[mass,above] at (4.0,2) {$4$};
+    \node[mass,left] at (0,1.0) {$2$};
+    \node[nr,anchor=west] at (6.3,1.0) {5};
+  \end{scope}
+  \begin{scope}[shift={(0,0)}]
+    \fill[lwmbgruen!14] (0,2)--(3,0)--(6,2)--cycle;
+    \draw[gitter] (0,0) grid (6,2);
+    \draw[lwmbgruen] (0,0) rectangle (6,2) (3,0)--(3,2);
+    \draw[very thick,lwmbgruen] (0,2)--(3,0)--(6,2);
+    \node[mass,above] at (1.5,2) {$3$};
+    \node[mass,above] at (4.5,2) {$3$};
+    \node[mass,left] at (0,1.0) {$2$};
+    \node[nr,anchor=west] at (6.3,1.0) {6};
+  \end{scope}
+  \begin{scope}[shift={(10,0)}]
+    \fill[lwmbgruen!14] (0,0)--(6,1)--(0,2)--cycle;
+    \draw[gitter] (0,0) grid (6,2);
+    \draw[lwmbgruen] (0,0) rectangle (6,2) (0,1)--(6,1);
+    \draw[very thick,lwmbgruen] (0,0)--(6,1)--(0,2);
+    \node[mass,left] at (0,0.5) {$1$};
+    \node[mass,left] at (0,1.5) {$1$};
+    \node[mass,above] at (3.0,2) {$6$};
+    \node[nr,anchor=west] at (6.3,1.0) {7};
+  \end{scope}
+\end{tikzpicture}
