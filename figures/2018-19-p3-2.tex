@@ -1,0 +1,37 @@
+\begin{tikzpicture}[scale=1.68,wert/.style={inner sep=1pt,font=\footnotesize}]
+  \coordinate (A) at (-1,0); \coordinate (B) at (1,0); \coordinate (M) at (0,0);
+  \coordinate (C) at (0,1.73205); \coordinate (D) at (0,3.73205);
+  \def\sektor#1#2#3#4#5{\path[draw,fill=#1] (#2)--+(#3:#5) arc[start angle=#3,end angle=#4,radius=#5]--cycle;}
+  \foreach \i in {1,...,7} \coordinate (S\i) at ({210-30*\i}:1);
+  \sektor{hell!45}{M}{0}{30}{.5}
+  \node[wert] at (15:.7) {$30^\circ$};
+  \sektor{hell}{M}{30}{60}{.5}
+  \node[wert] at (45:.7) {$30^\circ$};
+  \sektor{hell!45}{M}{60}{90}{.5}
+  \node[wert] at (75:.7) {$30^\circ$};
+  \sektor{hell}{M}{90}{120}{.5}
+  \node[wert] at (105:.7) {$30^\circ$};
+  \sektor{hell!45}{M}{120}{150}{.5}
+  \node[wert] at (135:.7) {$30^\circ$};
+  \sektor{hell}{M}{150}{180}{.5}
+  \node[wert] at (165:.7) {$30^\circ$};
+  \sektor{lwmbrot!14}{A}{60}{75}{.8}
+  \sektor{lwmbrot!14}{D}{255}{270}{.8}
+  \sektor{lwmbrot!14}{C}{90}{240}{.17}
+  \sektor{lwmbgruen!25}{B}{165}{180}{.8}
+  \draw (A)--(D)--(B) (A)--(C)--(B) (D)--(M);
+  \draw (S3)--(M)--(S5) (S2)--(M)--(S6);
+  \draw[lwmbgruen,thick] (B)--(S2);
+  \draw[thick] (A)--(B);
+  \draw[lwmbblau,very thick] (B) arc[start angle=0,end angle=180,radius=1];
+  \draw ($(S2)+(-15:.1)$)--++(-105:.1)--($(S2)+(-105:.1)$);
+  \node[wert,anchor=east] (a) at (-1.15,.75) {$15^\circ$}; \draw[thin] (a.east)--($(A)+(67.5:.68)$);
+  \node[wert,anchor=east] (d) at (-.5,3.1) {$15^\circ$}; \draw[thin] (d.east)--($(D)+(262.5:.68)$);
+  \node[wert,anchor=north] (b) at (.55,-.13) {$15^\circ$}; \draw[thin] (b.north)--($(B)+(172.5:.6)$);
+  \node[wert,anchor=east] (c) at (-.75,1.95) {$150^\circ$}; \draw[thin] (c.east)--($(C)+(165:.1)$);
+  \foreach \p in {A,B,C,D,M,S2,S3,S4,S5,S6} \node[punkt] at (\p) {};
+  \node[below left=0pt] at (A) {$A=S_1$}; \node[below right=0pt] at (B) {$B=S_7$}; \node[below=2pt] at (M) {$M$};
+  \node[right=2pt] at (C) {$C$}; \node[above] at (D) {$D$};
+  \node[left=2pt] at (S2) {$S_2$}; \node at (-.6,1) {$S_3$}; \node[above right=0pt] at (S4) {$S_4$};
+  \node at (.6,1) {$S_5$}; \node[right=2pt] at (S6) {$S_6$};
+\end{tikzpicture}

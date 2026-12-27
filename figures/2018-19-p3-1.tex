@@ -1,0 +1,11 @@
+\begin{tikzpicture}[scale=.8]
+  \coordinate (A) at (-1,0); \coordinate (B) at (1,0); \coordinate (M) at (0,0);
+  \coordinate (C) at (0,1.73205); \coordinate (D) at (0,3.73205);
+  \draw[gray] (C) circle[radius=2];
+  \draw (D)--(M) (A)--(D)--(B) (A)--(C)--(B); \draw[thick] (A)--(B);
+  \draw[lwmbblau,very thick] (B) arc[start angle=0,end angle=180,radius=1];
+  \foreach \a in {30,60,90,120,150} \node[punkt] at (\a:1) {};
+  \foreach \p in {A,B,C,D} \node[punkt] at (\p) {};
+  \node[below left=0pt] at (A) {$A$}; \node[below right=0pt] at (B) {$B$};
+  \node[right=0pt,font=\footnotesize] at (C) {$C$}; \node[above] at (D) {$D$};
+\end{tikzpicture}

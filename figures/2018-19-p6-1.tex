@@ -1,0 +1,43 @@
+\begin{tikzpicture}[scale=3.3,line join=round,wert/.style={inner sep=0pt,font=\footnotesize}]
+  \def\sektor#1#2#3#4#5{\path[draw,fill=#1] (#2)--+(#3:#5) arc[start angle=#3,end angle=#4,radius=#5]--cycle;}
+  \coordinate (A) at (-0.83516,0.55000);
+  \coordinate (B) at (0.83516,0.55000);
+  \coordinate (E) at (0.83516,-0.55000);
+  \coordinate (C) at (0.20000,-0.97980);
+  \coordinate (D) at (0.20000,0.97980);
+  \coordinate (F) at (-0.43516,0.55000);
+  \coordinate (M) at (0.00000,0.00000);
+  \coordinate (S) at (0.20000,0.55000);
+  \draw (M) circle[radius=1];
+  \fill[hell] (C)--(E)--(D)--(F)--cycle;
+  \draw[gray] (A)--(E) (A)--(B) (B)--(C);
+  \sektor{lwmbrot!25}{B}{145.915}{247.452}{0.19}
+  \node[wert] at ($(B)+(196.684:0.115)$) {$\alpha$};
+  \sektor{lwmbrot!25}{E}{112.548}{214.085}{0.19}
+  \node[wert] at ($(E)+(163.316:0.115)$) {$\alpha$};
+  \sektor{lwmbrot!25}{F}{292.548}{394.085}{0.19}
+  \node[wert] at ($(F)+(343.316:0.115)$) {$\alpha$};
+  \sektor{lwmbgruen!25}{D}{-67.452}{-34.085}{0.26}
+  \node[wert] at ($(D)+(-50.768:0.17)$) {$\beta$};
+  \sektor{lwmbgruen!25}{C}{34.085}{67.452}{0.26}
+  \node[wert] at ($(C)+(50.768:0.17)$) {$\beta$};
+  \sektor{orange!35}{D}{-90.000}{-67.452}{0.37}
+  \node[wert] at ($(D)+(-78.726:0.28)$) {$\gamma$};
+  \sektor{orange!35}{B}{-112.548}{-90.000}{0.42}
+  \node[wert] at ($(B)+(-101.274:0.33)$) {$\gamma$};
+  \sektor{lwmblila!25}{C}{427.452}{450.000}{0.42}
+  \node[wert] at ($(C)+(438.726:0.33)$) {$\delta$};
+  \sektor{lwmblila!25}{C}{90.000}{112.548}{0.42}
+  \node[wert] at ($(C)+(101.274:0.33)$) {$\delta$};
+  \sektor{lwmblila!25}{E}{90.000}{112.548}{0.42}
+  \node[wert] at ($(E)+(101.274:0.33)$) {$\delta$};
+  \sektor{white}{D}{-145.915}{-90.000}{0.35}
+  \node[wert] at ($(D)+(-117.958:0.235)$) {$\beta{+}\gamma$};
+  \draw (S)++(-.08,0)--++(0,-.08)--++(.08,0);
+  \draw[thick] (C)--(D) (B)--(E) (D)--(B);
+  \draw[lwmbblau,very thick] (C)--(E)--(D)--(F)--cycle;
+  \foreach \p in {A,B,C,D,E,F,M,S} \node[punkt] at (\p) {};
+  \node[left=2pt] at (A) {$A$}; \node[right=2pt] at (B) {$B$}; \node[below right=0pt] at (C) {$C$};
+  \node[above right=0pt] at (D) {$D$}; \node[right=2pt] at (E) {$E$}; \node[above left=1pt] at (F) {$F$};
+  \node[above right=0pt] at (M) {$M$}; \node[below right=1pt] at (S) {$S$};
+\end{tikzpicture}

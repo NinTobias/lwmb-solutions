@@ -1,0 +1,215 @@
+\contest{2018/19}
+
+% ---------------------------------------------------------------
+\begin{problem}{1}{Three Views of a Die}
+An ordinary die lies on a table around which Anna, Britta and Carla are sitting. Each of them sees three faces.
+In total, Anna sees $9$ pips, Britta $14$ and Carla $15$.
+
+Can one conclude uniquely from this which number of pips is on the bottom?
+\end{problem}
+
+\begin{solution}
+On a die, the numbers on opposite faces add up to $7$. Of two opposite faces, one can always see at most one. So
+anyone who sees three faces sees exactly one of each opposite pair, and since the bottom cannot be seen, all
+three of them see the top.
+\begin{itemize}
+  \item Carla sees $15$ pips, so she must see the faces with $4$, $5$ and $6$ pips.
+  \item Britta sees $14$ pips, so she must see $3$, $5$ and $6$.
+  \item Anna sees $9=1+2+6=1+3+5=2+3+4$ pips. Since $1$ and $6$ as well as $3$ and $4$ are opposite each other,
+    she sees $1$, $3$ and $5$.
+\end{itemize}
+
+\begin{center}
+\figur{2018-19-p1-1}
+\end{center}
+
+The only number that all three of them see is the $5$. So it is on top, and the number on the bottom is
+uniquely determined: it is $\boxed{2}$.
+\end{solution}
+
+% ---------------------------------------------------------------
+\begin{problem}{2}{Four Coloured Rectangles}
+Around a rectangle with side lengths $20$\,cm and $16$\,cm there are four coloured rectangles as in the sketch.
+They all have the same area, but not necessarily the same shape. Their side lengths in cm are integers, and the
+whole figure has point symmetry.
+
+\begin{center}
+\figur{2018-19-p2-1}
+\end{center}
+
+What is the least possible area of a coloured rectangle?
+\end{problem}
+
+\begin{solution}
+Because of the point symmetry, opposite coloured rectangles are congruent. Let $x$ and $y$ be their widths in
+cm.
+
+\begin{center}
+\figur{2018-19-p2-2}
+\end{center}
+
+Since the areas are equal, we have
+\[
+  (16+y)\,x=(20+x)\,y\iff16x=20y\iff4x=5y\iff x=\tfrac54y.
+\]
+Since $x$ is a natural number, $y$ must be divisible by $4$. So the smallest value is $y=4$, which gives $x=5$.
+As $x$ and the area grow with $y$, the least possible area of a coloured rectangle is $(16+4)\cdot5=100$, i.e.\
+$\boxed{100\,\text{cm}^2}$.
+\end{solution}
+
+% ---------------------------------------------------------------
+\begin{problem}{3}{Six Equal Arcs}
+Let $ABC$ be an equilateral triangle. The perpendicular bisector of $[AB]$ meets the circle with centre $C$
+that passes through $A$ at the point $D$. Show that the segments drawn divide the semicircle over $[AB]$ into six
+arcs of equal length.
+
+\begin{center}
+\figur{2018-19-p3-1}
+\end{center}
+\end{problem}
+
+\begin{solution}
+Let $M$ be the midpoint of $[AB]$. Let the intersection points on the semicircle be $S_1,S_2,\dots,S_7$ in
+order, with $A=S_1$ and $B=S_7$. The arcs have equal length exactly when all angles
+$\sphericalangle S_{i+1}MS_i$ are equal, i.e.\ when they are $\frac{180^\circ}6=30^\circ$.
+
+\begin{center}
+\figur{2018-19-p3-2}
+\end{center}
+
+\begin{itemize}
+  \item Since $\overline{AM}=\overline{S_3M}$ (both are radii), the base angle theorem gives
+    $\sphericalangle AS_3M=\sphericalangle MAS_3=60^\circ$, because the triangle $ABC$ is equilateral. Hence
+    $\sphericalangle S_3MA=60^\circ$ as well. Since $[AB]\perp[MC]$, we have
+    $\sphericalangle S_4MS_3=90^\circ-60^\circ=30^\circ$.
+  \item Since $\overline{DC}=\overline{AC}$ (both are radii), we have
+    $\sphericalangle ADC=\sphericalangle CAD$. As $\sphericalangle ACM=30^\circ$, we get
+    $\sphericalangle DCA=150^\circ$, so $\sphericalangle CAD=\sphericalangle ADC=15^\circ$. Hence
+    $\sphericalangle BAS_2=60^\circ+15^\circ=75^\circ$. Since $\sphericalangle BS_2A=90^\circ$ (Thales' circle
+    over $[AB]$), the angle sum gives $\sphericalangle S_2BA=15^\circ$. By the inscribed angle theorem,
+    $\sphericalangle S_2MS_1=2\cdot\sphericalangle S_2BS_1=30^\circ$. Since
+    $\sphericalangle S_4MS_1=90^\circ$, what remains is
+    $\sphericalangle S_3MS_2=90^\circ-30^\circ-30^\circ=30^\circ$.
+\end{itemize}
+
+Since the figure is symmetric about $MD$, the angles $\sphericalangle S_5MS_4$, $\sphericalangle S_6MS_5$ and
+$\sphericalangle S_7MS_6$ are also $30^\circ$. So all arcs from $S_i$ to $S_{i+1}$ have equal length.
+\end{solution}
+
+% ---------------------------------------------------------------
+\begin{problem}{4}{Five Boxes with Sum 78}
+Florian wants to write a positive integer into each box so that the calculation is correct:
+\[
+  \square+\square+\square+\square+\square=78
+\]
+All five numbers are to be different. Moreover, every number except the first is to be an integer multiple of
+the number to its left.
+
+Which numbers can he enter?
+\end{problem}
+
+\begin{solution}
+Let $n$ be the leftmost number. Every further number is obtained from the previous one by multiplying it by a
+factor $\alpha_i$. Since the numbers are different, $\alpha_i\ge2$. This gives
+\begin{align*}
+  78&=n+\alpha_1n+\alpha_1\alpha_2n+\alpha_1\alpha_2\alpha_3n+\alpha_1\alpha_2\alpha_3\alpha_4n\\
+  &=n\,\bigl(1+\underbrace{\alpha_1}_{\ge2}+\underbrace{\alpha_1\alpha_2}_{\ge4}
+    +\underbrace{\alpha_1\alpha_2\alpha_3}_{\ge8}+\underbrace{\alpha_1\alpha_2\alpha_3\alpha_4}_{\ge16}\bigr)
+    \ge31n.
+\end{align*}
+Hence $n\le\frac{78}{31}<3$, and $n$ can only be $1$ or $2$.
+
+\casehead{Case $n=1$:} Then
+\[
+  77=7\cdot11=\alpha_1\,(1+\alpha_2+\alpha_2\alpha_3+\alpha_2\alpha_3\alpha_4).
+\]
+The bracket is at least $1+2+4+8=15$. The only divisor of $77$ that is this large is $77$ itself. But then
+$\alpha_1=1$, so this is impossible.
+
+\casehead{Case $n=2$:} Then
+\[
+  38=2\cdot19=\alpha_1\,(1+\alpha_2+\alpha_2\alpha_3+\alpha_2\alpha_3\alpha_4).
+\]
+Again the bracket is at least $15$, so it is $19$ or $38$. Since $\alpha_1\ge2$, only $\alpha_1=2$ with the
+bracket $19$ is possible. Hence $\alpha_2\,(1+\alpha_3+\alpha_3\alpha_4)=18$. Here the bracket is at least
+$1+2+4=7$, so it is $9$ or $18$, and since $\alpha_2\ge2$, only $\alpha_2=2$ with the bracket $9$ is possible.
+Hence $\alpha_3\,(1+\alpha_4)=8$. Since $\alpha_3\ge2$ and $1+\alpha_4\ge3$, only $\alpha_3=2$ and $\alpha_4=3$
+is possible.
+
+So Florian can only enter the numbers $\boxed{2,\ 4,\ 8,\ 16,\ 48}$ in this order, and indeed
+$2+4+8+16+48=78$.
+\end{solution}
+
+% ---------------------------------------------------------------
+\begin{problem}{5}{Prime Number Game}
+Isabelle and Paulina take turns writing a one-digit prime number on the board, with Isabelle going first. As
+soon as the product of all numbers on the board is greater than $2018$, the game is over. Whoever wrote the last
+number wins.
+
+One of the two can force a win. Who is it, and how does she do it?
+\end{problem}
+
+\begin{solution}
+The available primes are $2$, $3$, $5$ and $7$. Paulina can force a win by answering each of Isabelle's numbers
+as follows:
+\begin{center}
+\begin{tabular}{l|cccc}
+  Isabelle takes & $2$ & $3$ & $5$ & $7$\\
+  Paulina takes & $7$ & $5$ & $3$ & $2$\\\hline
+  Product & $14$ & $15$ & $15$ & $14$
+\end{tabular}
+\end{center}
+So after each of Paulina's moves the product has been multiplied by $14$ or $15$.
+\begin{itemize}
+  \item After four moves the product is at most $15^2=225$. After Isabelle's third move, the fifth in total, it
+    is therefore at most $7\cdot15^2=1575<2018$. So Isabelle cannot have won by then, and neither can Paulina.
+  \item After Paulina's third move, the sixth in total, one of the products $14^3$, $14^2\cdot15$,
+    $14\cdot15^2$ or $15^3$ is on the board. They are all at least $14^3=2744>2018$.
+\end{itemize}
+
+So the game always ends exactly with Paulina's third move. Hence $\boxed{\text{Paulina}}$ can force a win.
+\end{solution}
+
+% ---------------------------------------------------------------
+\begin{problem}{6}{Parallelogram in a Circle}
+In a circle with centre $M$, two chords $[AB]$ and $[CD]$ intersect and are perpendicular to each other.
+Reflecting $A$ in the point $M$ gives $E$. Reflecting $B$ in the line $CD$ gives $F$.
+
+Show that $C$, $E$, $D$ and $F$ are the vertices of a parallelogram.
+\end{problem}
+
+\begin{solution}
+Let $S$ be the intersection of the chords. Since $B$ is reflected in $CD$, we have $[BF]\perp[CD]$ and
+$\overline{FS}=\overline{BS}$. Hence $CFDB$ is a kite with diagonals $[BF]$ and $[CD]$.
+
+If $[AB]$ is a diameter, then $E=B$, and $S$ also bisects $[CD]$. Then the diagonals of $CEDF$ bisect each other
+and we are done. Otherwise we may assume that $B$ is closer to $D$ than to $C$, since $C$ and $D$ are
+interchangeable.
+
+\begin{center}
+\figur{2018-19-p6-1}
+\end{center}
+
+Since $[AE]$ passes through $M$, the triangle $AEB$ is right-angled by Thales' theorem, with $[AB]\perp[BE]$.
+Because $[AB]\perp[CD]$, it follows that $[CD]\parallel[BE]$. By the inscribed angle theorem we now have:
+\begin{itemize}
+  \item $\alpha=\sphericalangle DBC=\sphericalangle DEC$ (over $[CD]$), and in the kite $CFDB$ also
+    $\sphericalangle CFD=\alpha$
+  \item $\beta=\sphericalangle EDB=\sphericalangle ECB$ (over $[BE]$)
+  \item $\gamma=\sphericalangle CBE=\sphericalangle CDE$ (over $[CE]$)
+  \item $\delta=\sphericalangle BED=\sphericalangle BCD$ (over $[BD]$), and in the kite $CFDB$ also
+    $\sphericalangle DCF=\delta$
+\end{itemize}
+
+By the angle sum in the triangles $CBD$ and $CFD$ we have
+\[
+  \alpha+(\beta+\gamma)+\delta=\alpha+\sphericalangle CDF+\delta\iff\sphericalangle CDF=\beta+\gamma.
+\]
+Since $[CD]\parallel[BE]$, we have $\gamma=\sphericalangle CDE=\sphericalangle BED=\delta$ (alternate angles).
+Hence
+\[
+  \sphericalangle FDE=\beta+2\gamma=\beta+2\delta=\sphericalangle ECF
+  \qquad\text{and}\qquad \sphericalangle DEC=\alpha=\sphericalangle CFD.
+\]
+So opposite angles in $CEDF$ are equal, and therefore $CEDF$ is a parallelogram.
+\end{solution}

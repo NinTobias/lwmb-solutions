@@ -1,0 +1,217 @@
+\contest{2018/19}
+
+% ---------------------------------------------------------------
+\begin{problem}{1}{Drei Blicke auf einen Würfel}
+Ein gewöhnlicher Spielwürfel liegt auf einem Tisch, um den Anna, Britta und Carla sitzen. Jede von ihnen
+sieht drei Seitenflächen. Zusammengezählt sieht Anna $9$ Augen, Britta $14$ und Carla $15$.
+
+Kann man daraus eindeutig schließen, welche Augenzahl unten liegt?
+\end{problem}
+
+\begin{solution}
+Bei einem Spielwürfel ergeben gegenüberliegende Augenzahlen zusammen $7$. Von zwei gegenüberliegenden Flächen
+sieht man immer höchstens eine. Wer drei Flächen sieht, sieht also von jedem gegenüberliegenden Paar genau
+eine, und da die Unterseite nicht zu sehen ist, sehen alle drei die Oberseite.
+\begin{itemize}
+  \item Carla sieht $15$ Augen, also muss sie die Flächen mit $4$, $5$ und $6$ Augen sehen.
+  \item Britta sieht $14$ Augen, also muss sie $3$, $5$ und $6$ sehen.
+  \item Anna sieht $9=1+2+6=1+3+5=2+3+4$ Augen. Da $1$ und $6$ sowie $3$ und $4$ gegenüberliegen, sieht sie
+    $1$, $3$ und $5$.
+\end{itemize}
+
+\begin{center}
+\figur{2018-19-p1-1}
+\end{center}
+
+Die einzige Zahl, die alle drei sehen, ist die $5$. Sie liegt somit oben, und auf der Unterseite liegt
+eindeutig die $\boxed{2}$.
+\end{solution}
+
+% ---------------------------------------------------------------
+\begin{problem}{2}{Vier gefärbte Rechtecke}
+Um ein Rechteck mit den Seitenlängen $20$\,cm und $16$\,cm liegen vier gefärbte Rechtecke wie in der Skizze.
+Sie haben alle den gleichen Flächeninhalt, aber nicht unbedingt die gleiche Form. Ihre Seitenlängen in cm sind
+ganze Zahlen, und die ganze Figur ist punktsymmetrisch.
+
+\begin{center}
+\figur{2018-19-p2-1}
+\end{center}
+
+Wie groß ist der Flächeninhalt eines gefärbten Rechtecks mindestens?
+\end{problem}
+
+\begin{solution}
+Wegen der Punktsymmetrie sind gegenüberliegende gefärbte Rechtecke kongruent. Seien $x$ und $y$ ihre
+Breiten in cm.
+
+\begin{center}
+\figur{2018-19-p2-2}
+\end{center}
+
+Da die Flächeninhalte gleich sind, haben wir
+\[
+  (16+y)\,x=(20+x)\,y\iff16x=20y\iff4x=5y\iff x=\tfrac54y.
+\]
+Da $x$ eine natürliche Zahl ist, muss $y$ durch $4$ teilbar sein. Der kleinste Wert ist also $y=4$, und damit
+ist $x=5$. Da mit $y$ auch $x$ und der Flächeninhalt wachsen, ist der kleinstmögliche Flächeninhalt eines
+gefärbten Rechtecks $(16+4)\cdot5=100$, also $\boxed{100\,\text{cm}^2}$.
+\end{solution}
+
+% ---------------------------------------------------------------
+\begin{problem}{3}{Sechs gleich lange Bögen}
+Gegeben ist ein gleichseitiges Dreieck $ABC$. Die Mittelsenkrechte von $[AB]$ schneidet den Kreis um $C$, der
+durch $A$ geht, im Punkt $D$. Zeige, dass die eingezeichneten Strecken den Halbkreis über $[AB]$ in sechs
+gleich lange Bögen teilen.
+
+\begin{center}
+\figur{2018-19-p3-1}
+\end{center}
+\end{problem}
+
+\begin{solution}
+Sei $M$ der Mittelpunkt von $[AB]$. Die Schnittpunkte auf dem Halbkreis seien der Reihe nach
+$S_1,S_2,\dots,S_7$ mit $A=S_1$ und $B=S_7$. Die Bögen sind genau dann gleich lang, wenn alle Winkel
+$\sphericalangle S_{i+1}MS_i$ gleich groß sind, also $\frac{180^\circ}6=30^\circ$ betragen.
+
+\begin{center}
+\figur{2018-19-p3-2}
+\end{center}
+
+\begin{itemize}
+  \item Da $\overline{AM}=\overline{S_3M}$ ist (beides Radien), gilt nach dem Basiswinkelsatz
+    $\sphericalangle AS_3M=\sphericalangle MAS_3=60^\circ$, denn das Dreieck $ABC$ ist gleichseitig. Also ist
+    auch $\sphericalangle S_3MA=60^\circ$. Wegen $[AB]\perp[MC]$ gilt
+    $\sphericalangle S_4MS_3=90^\circ-60^\circ=30^\circ$.
+  \item Da $\overline{DC}=\overline{AC}$ ist (beides Radien), gilt
+    $\sphericalangle ADC=\sphericalangle CAD$. Wegen $\sphericalangle ACM=30^\circ$ ist
+    $\sphericalangle DCA=150^\circ$, also $\sphericalangle CAD=\sphericalangle ADC=15^\circ$. Damit ist
+    $\sphericalangle BAS_2=60^\circ+15^\circ=75^\circ$. Da $\sphericalangle BS_2A=90^\circ$ ist (Thaleskreis
+    über $[AB]$), ist nach der Innenwinkelsumme $\sphericalangle S_2BA=15^\circ$. Nach dem Umkreiswinkelsatz
+    gilt $\sphericalangle S_2MS_1=2\cdot\sphericalangle S_2BS_1=30^\circ$. Da
+    $\sphericalangle S_4MS_1=90^\circ$ ist, bleibt
+    $\sphericalangle S_3MS_2=90^\circ-30^\circ-30^\circ=30^\circ$.
+\end{itemize}
+
+Da die Figur zu $MD$ symmetrisch ist, sind auch die Winkel $\sphericalangle S_5MS_4$,
+$\sphericalangle S_6MS_5$ und $\sphericalangle S_7MS_6$ gleich $30^\circ$. Alle Bögen von $S_i$ nach $S_{i+1}$
+sind also gleich lang.
+\end{solution}
+
+% ---------------------------------------------------------------
+\begin{problem}{4}{Fünf Kästchen mit Summe 78}
+Florian will in jedes Kästchen eine positive ganze Zahl schreiben, sodass die Rechnung stimmt:
+\[
+  \square+\square+\square+\square+\square=78
+\]
+Alle fünf Zahlen sollen verschieden sein. Außerdem soll jede Zahl ein ganzzahliges Vielfaches der Zahl links
+neben ihr sein, abgesehen von der ersten.
+
+Welche Zahlen kann er eintragen?
+\end{problem}
+
+\begin{solution}
+Sei $n$ die Zahl ganz links. Jede weitere Zahl entsteht aus der vorigen durch Multiplikation mit einem Faktor
+$\alpha_i$. Da die Zahlen verschieden sind, ist $\alpha_i\ge2$. Damit ergibt sich
+\begin{align*}
+  78&=n+\alpha_1n+\alpha_1\alpha_2n+\alpha_1\alpha_2\alpha_3n+\alpha_1\alpha_2\alpha_3\alpha_4n\\
+  &=n\,\bigl(1+\underbrace{\alpha_1}_{\ge2}+\underbrace{\alpha_1\alpha_2}_{\ge4}
+    +\underbrace{\alpha_1\alpha_2\alpha_3}_{\ge8}+\underbrace{\alpha_1\alpha_2\alpha_3\alpha_4}_{\ge16}\bigr)
+    \ge31n.
+\end{align*}
+Also ist $n\le\frac{78}{31}<3$, und $n$ kann nur $1$ oder $2$ sein.
+
+\casehead{Fall $n=1$:} Dann ist
+\[
+  77=7\cdot11=\alpha_1\,(1+\alpha_2+\alpha_2\alpha_3+\alpha_2\alpha_3\alpha_4).
+\]
+Die Klammer ist mindestens $1+2+4+8=15$. Der einzige Teiler von $77$, der so groß ist, ist $77$ selbst. Dann
+wäre aber $\alpha_1=1$, also ist dies unmöglich.
+
+\casehead{Fall $n=2$:} Dann ist
+\[
+  38=2\cdot19=\alpha_1\,(1+\alpha_2+\alpha_2\alpha_3+\alpha_2\alpha_3\alpha_4).
+\]
+Die Klammer ist wieder mindestens $15$, also $19$ oder $38$. Wegen $\alpha_1\ge2$ geht nur $\alpha_1=2$ mit
+der Klammer $19$. Somit ist $\alpha_2\,(1+\alpha_3+\alpha_3\alpha_4)=18$. Hier ist die Klammer mindestens
+$1+2+4=7$, also $9$ oder $18$, und wegen $\alpha_2\ge2$ geht nur $\alpha_2=2$ mit der Klammer $9$. Somit ist
+$\alpha_3\,(1+\alpha_4)=8$. Wegen $\alpha_3\ge2$ und $1+\alpha_4\ge3$ geht nur $\alpha_3=2$ und $\alpha_4=3$.
+
+Florian kann also nur die Zahlen $\boxed{2,\ 4,\ 8,\ 16,\ 48}$ in dieser Reihenfolge eintragen, und
+tatsächlich ist $2+4+8+16+48=78$.
+\end{solution}
+
+% ---------------------------------------------------------------
+\begin{problem}{5}{Primzahlspiel}
+Isabelle und Paulina schreiben abwechselnd eine einstellige Primzahl an die Tafel, Isabelle fängt an. Sobald
+das Produkt aller Zahlen an der Tafel größer als $2018$ ist, ist das Spiel vorbei. Wer die letzte Zahl
+geschrieben hat, gewinnt.
+
+Eine der beiden kann den Sieg erzwingen. Wer ist es, und wie gelingt es ihr?
+\end{problem}
+
+\begin{solution}
+Zur Wahl stehen die Primzahlen $2$, $3$, $5$ und $7$. Paulina kann den Sieg erzwingen, wenn sie auf jede Zahl
+von Isabelle so antwortet:
+\begin{center}
+\begin{tabular}{l|cccc}
+  Isabelle nimmt & $2$ & $3$ & $5$ & $7$\\
+  Paulina nimmt & $7$ & $5$ & $3$ & $2$\\\hline
+  Produkt & $14$ & $15$ & $15$ & $14$
+\end{tabular}
+\end{center}
+Nach jedem Zug von Paulina ist das Produkt also mit $14$ oder $15$ multipliziert worden.
+\begin{itemize}
+  \item Nach vier Zügen ist das Produkt höchstens $15^2=225$. Nach Isabelles drittem Zug, dem fünften
+    insgesamt, ist es somit höchstens $7\cdot15^2=1575<2018$. Isabelle kann bis dahin also nicht gewonnen
+    haben, und Paulina auch nicht.
+  \item Nach Paulinas drittem Zug, dem sechsten insgesamt, steht eines der Produkte $14^3$, $14^2\cdot15$,
+    $14\cdot15^2$ oder $15^3$ an der Tafel. Sie sind alle mindestens $14^3=2744>2018$.
+\end{itemize}
+
+Das Spiel endet also immer genau mit Paulinas drittem Zug. Damit kann $\boxed{\text{Paulina}}$ den Sieg
+erzwingen.
+\end{solution}
+
+% ---------------------------------------------------------------
+\begin{problem}{6}{Parallelogramm im Kreis}
+In einem Kreis mit Mittelpunkt $M$ stehen zwei Sehnen $[AB]$ und $[CD]$, die sich schneiden, senkrecht
+aufeinander. Spiegelt man $A$ am Punkt $M$, so erhält man $E$. Spiegelt man $B$ an der Geraden $CD$, so erhält
+man $F$.
+
+Zeige, dass $C$, $E$, $D$ und $F$ die Ecken eines Parallelogramms sind.
+\end{problem}
+
+\begin{solution}
+Sei $S$ der Schnittpunkt der Sehnen. Da $B$ an $CD$ gespiegelt wird, ist $[BF]\perp[CD]$ mit
+$\overline{FS}=\overline{BS}$. Damit ist $CFDB$ ein Drachenviereck mit den Diagonalen $[BF]$ und $[CD]$.
+
+Ist $[AB]$ ein Durchmesser, so ist $E=B$, und $S$ halbiert auch $[CD]$. Dann halbieren sich die Diagonalen von
+$CEDF$, und wir sind fertig. Sonst dürfen wir annehmen, dass $B$ näher an $D$ als an $C$ liegt, denn $C$ und
+$D$ sind vertauschbar.
+
+\begin{center}
+\figur{2018-19-p6-1}
+\end{center}
+
+Da $[AE]$ durch $M$ verläuft, ist das Dreieck $AEB$ nach dem Satz des Thales rechtwinklig mit $[AB]\perp[BE]$.
+Wegen $[AB]\perp[CD]$ folgt $[CD]\parallel[BE]$. Aufgrund des Umfangswinkelsatzes gilt nun:
+\begin{itemize}
+  \item $\alpha=\sphericalangle DBC=\sphericalangle DEC$ (über $[CD]$), und im Drachenviereck $CFDB$ auch
+    $\sphericalangle CFD=\alpha$
+  \item $\beta=\sphericalangle EDB=\sphericalangle ECB$ (über $[BE]$)
+  \item $\gamma=\sphericalangle CBE=\sphericalangle CDE$ (über $[CE]$)
+  \item $\delta=\sphericalangle BED=\sphericalangle BCD$ (über $[BD]$), und im Drachenviereck $CFDB$ auch
+    $\sphericalangle DCF=\delta$
+\end{itemize}
+
+Wegen der Innenwinkelsumme in den Dreiecken $CBD$ und $CFD$ gilt
+\[
+  \alpha+(\beta+\gamma)+\delta=\alpha+\sphericalangle CDF+\delta\iff\sphericalangle CDF=\beta+\gamma.
+\]
+Wegen $[CD]\parallel[BE]$ ist $\gamma=\sphericalangle CDE=\sphericalangle BED=\delta$ (Wechselwinkel). Damit ist
+\[
+  \sphericalangle FDE=\beta+2\gamma=\beta+2\delta=\sphericalangle ECF
+  \qquad\text{und}\qquad \sphericalangle DEC=\alpha=\sphericalangle CFD.
+\]
+Somit sind gegenüberliegende Winkel in $CEDF$ gleich groß, also ist $CEDF$ ein Parallelogramm.
+\end{solution}
