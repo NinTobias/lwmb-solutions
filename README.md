@@ -2,7 +2,7 @@
 
 *[Deutsche Version](README.de.md)*
 
-My solutions to <!--count-->75<!--/count--> problems of the
+My solutions to <!--count-->79<!--/count--> problems of the
 [Landeswettbewerb Mathematik Bayern](https://www.lwmb.de) (LWMB), the state mathematics
 competition of Bavaria, from <!--first-->1998/99<!--/first--> to <!--last-->2026/27<!--/last-->. Typeset in LaTeX and available in two
 languages with the same content:
@@ -34,6 +34,7 @@ Each year in the table links to a PDF with just that year.
 | [2017/18](pdf/en/2017-18.pdf) | **1.**&ensp;Numbers in Nine Circles<br>**2.**&ensp;Seven Straws<br>**3.**&ensp;Three Circles and a Tangent<br>**5.**&ensp;Crossing Out Consecutive Numbers<br>**6.**&ensp;Divided Isosceles Triangle |
 | [2018/19](pdf/en/2018-19.pdf) | **1.**&ensp;Three Views of a Die<br>**2.**&ensp;Four Coloured Rectangles<br>**3.**&ensp;Six Equal Arcs<br>**4.**&ensp;Five Boxes with Sum 78<br>**5.**&ensp;Prime Number Game<br>**6.**&ensp;Parallelogram in a Circle |
 | [2019/20](pdf/en/2019-20.pdf) | **2.**&ensp;Three Rods of Equal Length<br>**3.**&ensp;Paul's Curious Number<br>**4.**&ensp;Twice as Long<br>**5.**&ensp;Arcs Between a 19-gon and a 20-gon<br>**6.**&ensp;Writing Numbers One After the Other |
+| [2020/21](pdf/en/2020-21.pdf) | **1.**&ensp;Five Numbers with Average 5<br>**2.**&ensp;Bisected Angle HCM<br>**3.**&ensp;Eleven Boxes<br>**4.**&ensp;Right Triangle in a Square |
 | [2023/24](pdf/en/2023-24.pdf) | **1.**&ensp;Swapped Digits<br>**2.**&ensp;Kites on a Grid<br>**4.**&ensp;Three Regular Polygons<br>**6.**&ensp;Path of a Circumcentre |
 | [2024/25](pdf/en/2024-25.pdf) | **1.**&ensp;Three Smallest and Three Largest Numbers<br>**2.**&ensp;Folded Kite<br>**3.**&ensp;n-gon Ring<br>**4.**&ensp;2024 Numbers with Mean 2024<br>**5.**&ensp;All Distances Different<br>**3 (Round 2).**&ensp;Periodic Partners<br>**4 (Round 2).**&ensp;Tangents to a Circumcircle |
 | [2025/26](pdf/en/2025-26.pdf) | **1.**&ensp;Piece on a Ring<br>**2.**&ensp;An Angle between Angle Bisectors<br>**3.**&ensp;Six Billiard Balls<br>**4.**&ensp;A Length in the Semicircle<br>**5.**&ensp;Ants on a Chain of Discs<br>**6.**&ensp;27 Students on a Board |
