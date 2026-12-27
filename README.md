@@ -2,7 +2,7 @@
 
 *[Deutsche Version](README.de.md)*
 
-My solutions to <!--count-->64<!--/count--> problems of the
+My solutions to <!--count-->67<!--/count--> problems of the
 [Landeswettbewerb Mathematik Bayern](https://www.lwmb.de) (LWMB), the state mathematics
 competition of Bavaria, from <!--first-->1998/99<!--/first--> to <!--last-->2026/27<!--/last-->. Typeset in LaTeX and available in two
 languages with the same content:
@@ -31,6 +31,7 @@ Each year in the table links to a PDF with just that year.
 | [2014/15](pdf/en/2014-15.pdf) | **2.**&ensp;Framed Polygons<br>**3.**&ensp;Four Primes<br>**4.**&ensp;Triangle in the Coordinate System<br>**5.**&ensp;Plus or Minus |
 | [2015/16](pdf/en/2015-16.pdf) | **1.**&ensp;Paul's PIN<br>**2.**&ensp;An Angle at the Semicircle<br>**4.**&ensp;Intersection of Two Circles in a Square<br>**5.**&ensp;Three Bowls of Marbles |
 | [2016/17](pdf/en/2016-17.pdf) | **1.**&ensp;A Rectangle Made of Twelve Squares<br>**4.**&ensp;A Necklace of Beads<br>**5.**&ensp;Years and Powers of Two |
+| [2017/18](pdf/en/2017-18.pdf) | **1.**&ensp;Numbers in Nine Circles<br>**2.**&ensp;Seven Straws<br>**3.**&ensp;Three Circles and a Tangent |
 | [2019/20](pdf/en/2019-20.pdf) | **2.**&ensp;Three Rods of Equal Length<br>**3.**&ensp;Paul's Curious Number<br>**4.**&ensp;Twice as Long<br>**5.**&ensp;Arcs Between a 19-gon and a 20-gon<br>**6.**&ensp;Writing Numbers One After the Other |
 | [2023/24](pdf/en/2023-24.pdf) | **1.**&ensp;Swapped Digits<br>**2.**&ensp;Kites on a Grid<br>**4.**&ensp;Three Regular Polygons<br>**6.**&ensp;Path of a Circumcentre |
 | [2024/25](pdf/en/2024-25.pdf) | **1.**&ensp;Three Smallest and Three Largest Numbers<br>**2.**&ensp;Folded Kite<br>**3.**&ensp;n-gon Ring<br>**4.**&ensp;2024 Numbers with Mean 2024<br>**5.**&ensp;All Distances Different<br>**3 (Round 2).**&ensp;Periodic Partners<br>**4 (Round 2).**&ensp;Tangents to a Circumcircle |
