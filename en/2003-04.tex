@@ -1,0 +1,83 @@
+\contest{2003/04}
+
+% ---------------------------------------------------------------
+\begin{problem}{1}{Product of Nine Differences}
+Florian writes the numbers from $1$ to $9$ next to each other. Below them he writes the same nine numbers in any
+other order. In each column he subtracts the lower number from the upper one, and he multiplies the nine results.
+He claims that this always gives an even number.
+
+Is that true?
+\end{problem}
+
+\begin{solution}
+Yes. For the difference of two numbers to be odd, exactly one of the two numbers must be odd and the other one
+even.
+
+If all nine differences were odd, there would have to be an even number below each of the five odd numbers
+$1,3,5,7,9$ in the upper row. So five even ``partners'' would be needed. But the lower row only contains the four
+even numbers $2,4,6,8$. Therefore, in at least one column there must be an odd number below an odd number, and the
+difference there is even.
+
+If one factor is even, then so is the whole product. So Florian is right.
+\end{solution}
+
+% ---------------------------------------------------------------
+\begin{problem}{2}{Angles at Parallel Lines}
+The lines $g$ and $h$ are parallel. Angles with the same label are equal.
+
+\begin{center}
+\figur{2003-04-p2-1}
+\end{center}
+
+The angle $\alpha$ is increased by $\varepsilon$, where $\alpha+\varepsilon<180^\circ$. How does $\gamma$ change?
+\end{problem}
+
+\begin{solution}
+We express $\gamma$ in terms of $\alpha$.
+
+\begin{center}
+\figur{2003-04-p2-2}
+\end{center}
+
+Since $g$ and $h$ are parallel, $\sphericalangle BCA=\sphericalangle CBD=\beta$ (alternate angles). So the
+triangle $ABC$ is isosceles with base angles $\beta$, and by the angle sum
+$\beta=\frac{180^\circ-\alpha}2=90^\circ-\frac\alpha2$.
+
+Similarly, the angle $\sphericalangle BDC$ equals the angle $\gamma$ between $CD$ and $g$ (alternate angles). So
+in the triangle $BCD$ we have $\sphericalangle DCB=\sphericalangle BDC=\gamma$, and hence
+\[
+  \gamma=90^\circ-\frac\beta2=90^\circ-\frac12\Bigl(90^\circ-\frac\alpha2\Bigr)=45^\circ+\frac\alpha4.
+\]
+If $\alpha$ is increased by $\varepsilon$, the new angle is
+\[
+  45^\circ+\frac{\alpha+\varepsilon}4=\gamma+\frac\varepsilon4.
+\]
+So the angle $\gamma$ increases by $\boxed{\frac\varepsilon4}$.
+\end{solution}
+
+% ---------------------------------------------------------------
+\begin{problem}{3}{Sum of Three Reciprocals}
+Determine all natural numbers $a\le b\le c$ with
+\[
+  \frac1a+\frac1b+\frac1c=1
+\]
+\end{problem}
+
+\begin{solution}
+If $a=1$, we would have $0=\frac1b+\frac1c>0$, which is impossible. So $a\ge2$. If $a>3$, all three numbers would
+be at least $4$ and thus $\frac1a+\frac1b+\frac1c\le\frac14+\frac14+\frac14<1$. So $a\le3$, and we only have two
+cases:
+
+\casehead{Case $a=2$:} Then $\frac1b+\frac1c=\frac12$. If $b=2$, we would have $0=\frac1c>0$, which is impossible.
+If $b>4$, we would have $\frac1b+\frac1c\le\frac15+\frac15<\frac12$. So $b\in\{3,4\}$.
+\begin{itemize}
+  \item For $b=3$ we get $\frac1c=\frac12-\frac13=\frac16$, so $c=6$.~\good
+  \item For $b=4$ we get $\frac1c=\frac12-\frac14=\frac14$, so $c=4$.~\good
+\end{itemize}
+
+\casehead{Case $a=3$:} If $b>3$, we would have $\frac1a+\frac1b+\frac1c\le\frac13+\frac14+\frac14<1$. So $b=3$,
+and hence $\frac1c=1-\frac13-\frac13=\frac13$, so $c=3$.~\good
+
+So there are exactly three solutions for $(a,b,c)$, namely $\boxed{(2,3,6)}$, $\boxed{(2,4,4)}$ and
+$\boxed{(3,3,3)}$.
+\end{solution}

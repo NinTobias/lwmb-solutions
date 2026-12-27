@@ -1,0 +1,20 @@
+\begin{tikzpicture}[scale=1.75,wert/.style={inner sep=0pt,font=\small}]
+  \def\sektor#1#2#3#4#5{\path[draw,fill=#1] (#2)--+(#3:#5) arc[start angle=#3,end angle=#4,radius=#5]--cycle;}
+  \coordinate (A) at (0,0); \coordinate (B) at (0.71482,2.2); \coordinate (C) at (2.31322,0); \coordinate (D) at (3.43417,2.2);
+  \sektor{hell}{A}{0}{72}{0.42} \node[wert] at ($(A)+(36.0:0.27)$) {$\alpha$};
+  \sektor{lwmbrot!18}{B}{252}{306.0}{0.42} \node[wert] at ($(B)+(279.0:0.27)$) {$\beta$};
+  \sektor{lwmbrot!18}{B}{306.0}{360}{0.42} \node[wert] at ($(B)+(333.0:0.27)$) {$\beta$};
+  \sektor{lwmbgruen!25}{C}{63.0}{126.0}{0.42} \node[wert] at ($(C)+(94.5:0.27)$) {$\gamma$};
+  \sektor{lwmbgruen!25}{C}{0}{63.0}{0.42} \node[wert] at ($(C)+(31.5:0.27)$) {$\gamma$};
+  \sektor{lwmbrot!18}{C}{126.0}{180}{0.42} \node[wert] at ($(C)+(153.0:0.27)$) {$\beta$};
+  \sektor{lwmbgruen!25}{D}{180}{243.0}{0.42} \node[wert] at ($(D)+(211.5:0.27)$) {$\gamma$};
+  \draw[thick] (-.7,0) node[left] {$g$}--(3.934,0) (-.7,2.2) node[left] {$h$}--(4.134,2.2);
+  \draw ($(A)!-.14!(B)$)--($(A)!1.14!(B)$);
+  \draw ($(B)!-.14!(C)$)--($(B)!1.14!(C)$);
+  \draw ($(C)!-.14!(D)$)--($(C)!1.14!(D)$);
+  \draw[lwmbrot,very thick] (B)--(A)--(C);
+  \draw[lwmbgruen,very thick] (C)--(B)--(D);
+  \foreach \p in {A,B,C,D} \node[punkt] at (\p) {};
+  \node at ($(A)+(.17,-.2)$) {$A$}; \node at ($(B)+(-.36,.17)$) {$B$};
+  \node at ($(C)+(-.34,-.18)$) {$C$}; \node at ($(D)+(-.15,.2)$) {$D$};
+\end{tikzpicture}
