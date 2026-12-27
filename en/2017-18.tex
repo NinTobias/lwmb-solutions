@@ -90,3 +90,82 @@ From $CB\perp M_1A$ and $M_1A\parallel BM_2$ it follows that $CB\perp BM_2$, i.e
 $\sphericalangle M_2BC=90^\circ$. So the line $BC$ passes through the point $B$ of $k_2$ and is perpendicular
 to the radius $[M_2B]$ there. Hence $BC$ is a tangent to $k_2$.
 \end{solution}
+
+% ---------------------------------------------------------------
+\begin{problem}{5}{Crossing Out Consecutive Numbers}
+Pauline picks a natural number $n$ and writes the numbers $1,2,3,\dots,2n$ on a board in order. Luisa wants
+to cross out $n$ consecutive numbers of these so that the remaining numbers add up to $135$.
+
+For which $n$ is this possible? State all of them.
+\end{problem}
+
+\begin{solution}
+The numbers on the board are $1,2,3,\dots,n,n+1,\dots,2n$, and $n$ of them remain. Their sum is at least the
+sum of the $n$ smallest numbers. So we must have
+\[
+  1+2+\dots+n=\frac{n(n+1)}2\le135\quad\Longrightarrow\quad n\le15,
+\]
+because for $n=16$ the sum is already $136$. Moreover, it is at most the sum of the $n$ largest numbers:
+\[
+  (n+1)+(n+2)+\dots+2n=\frac{n(n+1)}2+n^2\ge135\quad\Longrightarrow\quad n\ge10,
+\]
+because for $n=9$ this sum is only $126$. Hence $10\le n\le15$.
+
+Now let $k$ be the smallest number that is crossed out. Since $k+n-1\le2n$, we have $1\le k\le n+1$. We want
+$n$ and $k$ with
+\begin{align*}
+  &&\bigl(1+2+\dots+2n\bigr)-\bigl(k+(k+1)+\dots+(k+n-1)\bigr)&=135\\
+  &\iff&\frac{2n(2n+1)}2-\Bigl(nk+\frac{n(n-1)}2\Bigr)&=135\\
+  &\iff& k=\frac{3n^2+3n-270}{2n}&=\frac12\Bigl(3n+3-\frac{270}n\Bigr).
+\end{align*}
+Since $k$ is a natural number, $n$ must be a divisor of $270=2\cdot3^3\cdot5$. For $10\le n\le15$ this is only
+true for $n=10$ and $n=15$. Both are indeed possible:
+\begin{align*}
+  n=10,\ k=3\colon&\quad 1+2+13+14+\dots+20=135,\\
+  n=15,\ k=15\colon&\quad 1+2+3+\dots+14+30=135.
+\end{align*}
+So it is possible exactly for $\boxed{n=10}$ and $\boxed{n=15}$.
+\end{solution}
+
+% ---------------------------------------------------------------
+\begin{problem}{6}{Divided Isosceles Triangle}
+The angle bisector $w_\alpha$ divides an isosceles triangle $ABC$ into two smaller triangles. Which interior
+angles $\alpha,\beta,\gamma$ can the triangle $ABC$ have if at least one of the two smaller triangles is
+isosceles as well?
+\end{problem}
+
+\begin{solution}
+We distinguish whether $\alpha$ is the apex angle or a base angle.
+\begin{center}
+\figur{2017-18-p6-1}
+\end{center}
+\casehead{Case 1:} $\alpha$ is the apex angle. Here $w_\alpha$ is the axis of symmetry, so the smaller triangles are right-angled. For them to be isosceles,
+we must have $\frac\alpha2=\beta=\gamma$. But by the angle sum we also have
+$\beta=\gamma=90^\circ-\frac\alpha2$. Hence $\beta=\gamma=45^\circ$ and $\alpha=90^\circ$.
+
+\casehead{Case 2:} $\alpha$ is a base angle. First let $\alpha$ and $\beta$ be the base angles, so
+$\alpha=\beta<90^\circ$ and $\gamma=180^\circ-2\alpha$. Let $D$ be the intersection of $w_\alpha$ and $[BC]$.
+
+In the triangle $ABD$ we have $\frac\alpha2\ne\beta$. From $\frac\alpha2=180^\circ-\beta-\frac\alpha2$ it would
+follow that $\alpha+\beta=180^\circ$, which is impossible. This only leaves
+\[
+  \beta=180^\circ-\beta-\frac\alpha2\iff\alpha=180^\circ-\frac32\alpha\iff\alpha=72^\circ.
+\]
+Hence $\alpha=\beta=72^\circ$ and $\gamma=180^\circ-2\cdot72^\circ=36^\circ$.
+
+In the triangle $ADC$ we have $180^\circ-\gamma-\frac\alpha2=\frac32\alpha\ne\frac\alpha2$. From
+$\frac\alpha2=\gamma=180^\circ-2\alpha$ we again get $\alpha=72^\circ$. This leaves
+\[
+  \gamma=180^\circ-\gamma-\frac\alpha2\iff180^\circ-2\alpha=2\alpha-\frac\alpha2
+  \iff\frac72\alpha=180^\circ\iff\alpha=\frac{360^\circ}7.
+\]
+Hence $\alpha=\beta=\frac{360^\circ}7$ and $\gamma=180^\circ-2\cdot\frac{360^\circ}7=\frac{540^\circ}7$.
+
+If $\alpha$ and $\gamma$ are the base angles instead, we similarly get $\alpha=\gamma=72^\circ$,
+$\beta=36^\circ$ as well as $\alpha=\gamma=\frac{360^\circ}7$, $\beta=\frac{540^\circ}7$. Altogether we have
+\[
+  (\alpha,\beta,\gamma)\in\bigl\{(90^\circ,45^\circ,45^\circ),\ (72^\circ,72^\circ,36^\circ),\
+  (72^\circ,36^\circ,72^\circ),\ \bigl(\tfrac{360^\circ}7,\tfrac{360^\circ}7,\tfrac{540^\circ}7\bigr),\
+  \bigl(\tfrac{360^\circ}7,\tfrac{540^\circ}7,\tfrac{360^\circ}7\bigr)\bigr\}.\qedhere
+\]
+\end{solution}

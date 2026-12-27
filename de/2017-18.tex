@@ -92,3 +92,83 @@ Aus $CB\perp M_1A$ und $M_1A\parallel BM_2$ folgt $CB\perp BM_2$, also $\spheric
 Gerade $BC$ geht somit durch den Punkt $B$ von $k_2$ und steht dort senkrecht auf dem Radius $[M_2B]$. Also
 ist $BC$ eine Tangente an $k_2$.
 \end{solution}
+
+% ---------------------------------------------------------------
+\begin{problem}{5}{Aufeinanderfolgende Zahlen streichen}
+Pauline sucht sich eine natürliche Zahl $n$ aus und schreibt die Zahlen $1,2,3,\dots,2n$ der Reihe nach an
+eine Tafel. Luisa will davon $n$ aufeinanderfolgende Zahlen streichen, sodass die übrigen Zahlen zusammen
+$135$ ergeben.
+
+Für welche $n$ geht das? Gib alle an.
+\end{problem}
+
+\begin{solution}
+An der Tafel stehen die Zahlen $1,2,3,\dots,n,n+1,\dots,2n$, und $n$ davon bleiben übrig. Ihre Summe ist
+mindestens so groß wie die der $n$ kleinsten Zahlen. Also muss gelten:
+\[
+  1+2+\dots+n=\frac{n(n+1)}2\le135\quad\Longrightarrow\quad n\le15,
+\]
+denn für $n=16$ ist die Summe schon $136$. Außerdem ist sie höchstens so groß wie die der $n$ größten Zahlen:
+\[
+  (n+1)+(n+2)+\dots+2n=\frac{n(n+1)}2+n^2\ge135\quad\Longrightarrow\quad n\ge10,
+\]
+denn für $n=9$ ist diese Summe nur $126$. Somit ist $10\le n\le15$.
+
+Sei nun $k$ die kleinste gestrichene Zahl. Da $k+n-1\le2n$ sein muss, ist $1\le k\le n+1$. Wir suchen $n$ und
+$k$ mit
+\begin{align*}
+  &&\bigl(1+2+\dots+2n\bigr)-\bigl(k+(k+1)+\dots+(k+n-1)\bigr)&=135\\
+  &\iff&\frac{2n(2n+1)}2-\Bigl(nk+\frac{n(n-1)}2\Bigr)&=135\\
+  &\iff& k=\frac{3n^2+3n-270}{2n}&=\frac12\Bigl(3n+3-\frac{270}n\Bigr).
+\end{align*}
+Da $k$ eine natürliche Zahl ist, muss $n$ ein Teiler von $270=2\cdot3^3\cdot5$ sein. Für $10\le n\le15$ trifft
+das nur auf $n=10$ und $n=15$ zu. Beide sind tatsächlich möglich:
+\begin{align*}
+  n=10,\ k=3\colon&\quad 1+2+13+14+\dots+20=135,\\
+  n=15,\ k=15\colon&\quad 1+2+3+\dots+14+30=135.
+\end{align*}
+Es geht also genau für $\boxed{n=10}$ und $\boxed{n=15}$.
+\end{solution}
+
+% ---------------------------------------------------------------
+\begin{problem}{6}{Geteiltes gleichschenkliges Dreieck}
+Die Winkelhalbierende $w_\alpha$ teilt ein gleichschenkliges Dreieck $ABC$ in zwei Teildreiecke. Welche
+Innenwinkel $\alpha,\beta,\gamma$ kann das Dreieck $ABC$ haben, wenn mindestens eines der beiden
+Teildreiecke auch gleichschenklig ist?
+\end{problem}
+
+\begin{solution}
+Wir unterscheiden, ob $\alpha$ der Winkel an der Spitze oder ein Basiswinkel ist.
+\begin{center}
+\figur{2017-18-p6-1}
+\end{center}
+\casehead{Fall 1:} $\alpha$ ist der Winkel an der Spitze. Hier ist $w_\alpha$ die Symmetrieachse, die Teildreiecke sind also rechtwinklig. Damit sie gleichschenklig
+sind, muss $\frac\alpha2=\beta=\gamma$ gelten. Nach der Innenwinkelsumme ist aber auch
+$\beta=\gamma=90^\circ-\frac\alpha2$. Also ist $\beta=\gamma=45^\circ$ und $\alpha=90^\circ$.
+
+\casehead{Fall 2:} $\alpha$ ist ein Basiswinkel. Seien zunächst $\alpha$ und $\beta$ die Basiswinkel, also
+$\alpha=\beta<90^\circ$ und $\gamma=180^\circ-2\alpha$. Sei $D$ der Schnittpunkt von $w_\alpha$ mit $[BC]$.
+
+Im Dreieck $ABD$ ist $\frac\alpha2\ne\beta$. Aus $\frac\alpha2=180^\circ-\beta-\frac\alpha2$ würde
+$\alpha+\beta=180^\circ$ folgen, was nicht geht. Es bleibt nur
+\[
+  \beta=180^\circ-\beta-\frac\alpha2\iff\alpha=180^\circ-\frac32\alpha\iff\alpha=72^\circ.
+\]
+Damit ist $\alpha=\beta=72^\circ$ und $\gamma=180^\circ-2\cdot72^\circ=36^\circ$.
+
+Im Dreieck $ADC$ ist $180^\circ-\gamma-\frac\alpha2=\frac32\alpha\ne\frac\alpha2$. Aus $\frac\alpha2=\gamma=180^\circ-2\alpha$ folgt
+wieder $\alpha=72^\circ$. Es bleibt noch
+\[
+  \gamma=180^\circ-\gamma-\frac\alpha2\iff180^\circ-2\alpha=2\alpha-\frac\alpha2
+  \iff\frac72\alpha=180^\circ\iff\alpha=\frac{360^\circ}7.
+\]
+Damit ist $\alpha=\beta=\frac{360^\circ}7$ und $\gamma=180^\circ-2\cdot\frac{360^\circ}7=\frac{540^\circ}7$.
+
+Sind stattdessen $\alpha$ und $\gamma$ die Basiswinkel, so erhalten wir analog $\alpha=\gamma=72^\circ$,
+$\beta=36^\circ$ sowie $\alpha=\gamma=\frac{360^\circ}7$, $\beta=\frac{540^\circ}7$. Insgesamt gilt also
+\[
+  (\alpha,\beta,\gamma)\in\bigl\{(90^\circ,45^\circ,45^\circ),\ (72^\circ,72^\circ,36^\circ),\
+  (72^\circ,36^\circ,72^\circ),\ \bigl(\tfrac{360^\circ}7,\tfrac{360^\circ}7,\tfrac{540^\circ}7\bigr),\
+  \bigl(\tfrac{360^\circ}7,\tfrac{540^\circ}7,\tfrac{360^\circ}7\bigr)\bigr\}.\qedhere
+\]
+\end{solution}

@@ -1,0 +1,44 @@
+\begin{tikzpicture}[scale=4.4,line join=round,wert/.style={inner sep=0pt,font=\footnotesize}]
+  \def\sektor#1#2#3#4#5{\path[draw,fill=#1] (#2)--+(#3:#5) arc[start angle=#3,end angle=#4,radius=#5]--cycle;}
+  \begin{scope}
+  \coordinate (B) at (0,0); \coordinate (C) at (1,0); \coordinate (A) at (.5,0.80017); \coordinate (D) at (.5,0);
+  \fill[hell] (A)--(B)--(C)--cycle;
+  \sektor{lwmbrot!14}{A}{238}{270}{0.4}
+  \sektor{lwmbrot!14}{A}{270}{302}{0.4}
+  \node[wert] at ($(A)+(253:0.33)$) {$\alpha/2$};
+  \node[wert] at ($(A)+(287:0.33)$) {$\alpha/2$};
+  \sektor{white}{B}{0}{58}{0.17}
+  \sektor{white}{C}{122}{180}{0.17}
+  \node[wert] at ($(B)+(29:0.105)$) {$\beta$};
+  \node[wert] at ($(C)+(151:0.105)$) {$\gamma$};
+  \draw (D)++(0,.07)--++(.07,0)--++(0,-.07);
+  \draw[thick] (A)--(B)--(C)--cycle;
+  \draw[lwmbrot,thick,dashed] (A)--(D) node[pos=.72,left=1pt,wert] {$w_\alpha$};
+  \foreach \p in {A,B,C} \node[punkt] at (\p) {};
+  \node[above=2pt] at (A) {$A$}; \node[left=2pt] at (B) {$B$}; \node[right=2pt] at (C) {$C$};
+  \node[font=\small] at (0.5,-.2) {\lang{Fall 1}{Case 1}};
+  \end{scope}
+  \begin{scope}[shift={(1.55,0)}]
+  \coordinate (A) at (0,0); \coordinate (B) at (1,0); \coordinate (C) at (.5,1.02515); \coordinate (D) at (32:0.90374);
+  \fill[hell] (A)--(B)--(C)--cycle;
+  \sektor{lwmbrot!14}{A}{0}{32}{0.36}
+  \sektor{lwmbrot!14}{A}{32}{64}{0.36}
+  \node[wert] at ($(A)+(14.5:0.28)$) {$\alpha/2$};
+  \node[wert] at ($(A)+(48:0.262)$) {$\alpha/2$};
+  \sektor{white}{B}{116}{180}{0.15}
+  \node[wert] at ($(B)+(148:0.09)$) {$\beta$};
+  \sektor{white}{C}{244}{296}{0.19}
+  \node[wert] at ($(C)+(270:0.125)$) {$\gamma$};
+  \sektor{white}{D}{116}{212}{0.13}
+  \sektor{white}{D}{212}{296}{0.13}
+  \draw[thick] (A)--(B)--(C)--cycle;
+  \draw[lwmbrot,thick,dashed] (A)--(D) node[pos=.62,above left=1pt,wert] {$w_\alpha$};
+  \node[wert,inner sep=2pt,anchor=west] (x) at (.98,.72) {$180^\circ-\gamma-\alpha/2$};
+  \draw[thin] (x.west)--($(D)+(164:.075)$);
+  \node[wert,inner sep=2pt,anchor=west] (y) at (1.05,.3) {$180^\circ-\beta-\alpha/2$};
+  \draw[thin] (y.west)--($(D)+(254:.075)$);
+  \foreach \p in {A,B,C,D} \node[punkt] at (\p) {};
+  \node[left=2pt] at (A) {$A$}; \node[right=2pt] at (B) {$B$}; \node[above=2pt] at (C) {$C$}; \node[right=3pt] at (D) {$D$};
+  \node[font=\small] at (0.5,-.2) {\lang{Fall 2}{Case 2}};
+  \end{scope}
+\end{tikzpicture}
