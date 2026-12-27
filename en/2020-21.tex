@@ -1,0 +1,136 @@
+\contest{2020/21}
+
+% ---------------------------------------------------------------
+\begin{problem}{1}{Five Numbers with Average 5}
+On the board there are five different positive integers that Mathelda has written down. Their average is $5$.
+Without the smallest and the largest number, the average is only $4$.
+
+Which five numbers can these be? State all possibilities.
+\end{problem}
+
+\begin{solution}
+Let $a<b<c<d<e$ be the five numbers. Then we have
+\begin{align*}
+  \frac{a+b+c+d+e}5&=5\iff a+b+c+d+e=25\quad\text{and}\\[8pt]
+  \frac{b+c+d}3&=4\iff b+c+d=12.
+\end{align*}
+Hence $a+e=25-12=13$. Since $b>a\ge1$, we have $b\ge2$. Also, $b\le3$, because for $b\ge4$ we would have
+$b+c+d\ge4+5+6=15>12$. So there are two cases:
+
+\casehead{Case $b=3$:} Then $c+d=9$ with $3<c<d$, which forces $c=4$ and $d=5$. Since $a<b$, either $a=1$ and
+$e=12$ or $a=2$ and $e=11$.
+
+\casehead{Case $b=2$:} This forces $a=1$ and $e=12$. Moreover, $c+d=10$ with $2<c<d$, so either $c=3$ and $d=7$
+or $c=4$ and $d=6$.
+
+In all cases we also have $e>d$. So the solutions for $(a,b,c,d,e)$ are
+\[
+  \boxed{(1,3,4,5,12)},\quad\boxed{(2,3,4,5,11)},\quad\boxed{(1,2,3,7,12)},\quad\boxed{(1,2,4,6,12)}.\qedhere
+\]
+\end{solution}
+
+% ---------------------------------------------------------------
+\begin{problem}{2}{Bisected Angle HCM}
+The triangle $ABC$ in the figure has a right angle at $C$, which is bisected by the line $w$. $M$ is the midpoint
+of $[AB]$, and $H$ is the foot of the altitude through $C$.
+
+\begin{center}
+\figur{2020-21-p2-1}
+\end{center}
+
+Prove that $w$ also bisects the angle $HCM$.
+\end{problem}
+
+\begin{solution}
+Since the triangle $ABC$ is right-angled at $C$, the point $C$ lies on the Thales circle over $[AB]$ with centre
+$M$. Let $S$ be the intersection of $w$ and $[AB]$, and let $\beta=\sphericalangle CBA$, where
+$\beta<45^\circ$ as in the figure.
+
+\begin{center}
+\figur{2020-21-p2-2}
+\end{center}
+
+Since $\overline{CM}=\overline{BM}$ (both are radii), the base angle theorem gives
+$\sphericalangle MCB=\sphericalangle CBM=\beta$. By the angle sum in the triangle $ABC$ we have
+$\sphericalangle BAC=90^\circ-\beta$, and hence also $\sphericalangle ACH=\beta$ in the triangle $AHC$.
+
+Since $w$ bisects the right angle, $\sphericalangle ACS=\sphericalangle SCB=\frac{90^\circ}2=45^\circ$. Thus
+\[
+  \sphericalangle HCS=45^\circ-\beta=\sphericalangle SCM,
+\]
+so $w$ also bisects the angle $HCM$.
+\end{solution}
+
+% ---------------------------------------------------------------
+\begin{problem}{3}{Eleven Boxes}
+A positive integer is to be entered into each of the eleven empty boxes, and numbers may be repeated. Any four
+boxes directly next to each other are always to have the product $120$.
+
+\begin{center}
+\figur{2020-21-p3-1}
+\end{center}
+
+Which numbers can be in the coloured box? State all possibilities.
+\end{problem}
+
+\begin{solution}
+We denote the numbers by $a_1,a_2,\dots,a_{14}$ in order. We are looking for $a_9$.
+
+\begin{center}
+\figur{2020-21-p3-2}
+\end{center}
+
+From $a_3a_4a_5a_6=120$ with $a_3=2$ and $a_6=4$ we get $a_4a_5=15$. Then, since $a_4a_5a_6a_7=120$, we have
+$a_7=2$.
+\begin{itemize}
+  \item From $a_6a_7a_8a_9=120$ with $a_6=4$ and $a_7=2$ we get $a_8a_9=15$, so $a_9\in\{1,3,5,15\}$.
+  \item From $a_9a_{10}a_{11}a_{12}=120$ with $a_{12}=3$ we get $a_9a_{10}a_{11}=40$, so
+    $a_9\in\{1,2,4,5,8,10,20,40\}$.
+\end{itemize}
+Since $a_9$ has to satisfy both constraints, only $a_9\in\{1,5\}$ remains.
+
+\casehead{Case $a_9=1$:} This forces $a_8=15$, and from $a_8a_9a_{10}a_{11}=120$ we get $a_{10}a_{11}=8$. But this
+would make $a_9a_{10}a_{11}a_{12}=1\cdot8\cdot3=24\ne120$. So this case is impossible.
+
+\casehead{Case $a_9=5$:} This is indeed possible:
+
+\begin{center}
+\figur{2020-21-p3-3}
+\end{center}
+
+So only the number $\boxed{5}$ can be in the coloured box.
+\end{solution}
+
+% ---------------------------------------------------------------
+\begin{problem}{4}{Right Triangle in a Square}
+A point $E$ lies inside a square $ABCD$. The triangle $ABE$ has twice the area of the triangle $DAE$ and half the
+area of the triangle $BCE$.
+
+\begin{center}
+\figur{2020-21-p4-1}
+\end{center}
+
+Prove that the triangle $ABE$ is right-angled.
+\end{problem}
+
+\begin{solution}
+Let $a$ be the side length of the square. Let the altitudes of the three triangles through $E$ be $h=h_{ABE}$,
+$h_{BCE}$ and $h_{ADE}$, and let $F$ be the foot of $h$ on $[AB]$.
+
+\begin{center}
+\figur{2020-21-p4-2}
+\end{center}
+
+For the areas we have
+\begin{align*}
+  A_{BCE}&=2A_{ABE}\iff\tfrac12\,a\,h_{BCE}=2\cdot\tfrac12\,a\,h\iff h_{BCE}=2h,\\
+  A_{ADE}&=\tfrac12A_{ABE}\iff\tfrac12\,a\,h_{ADE}=\tfrac12\cdot\tfrac12\,a\,h\iff h_{ADE}=\tfrac12h.
+\end{align*}
+Since $[EF]$ is parallel to $[AD]$ and $[BC]$, the point $F$ divides the side $[AB]$ into the segments
+$\overline{AF}=h_{ADE}=\frac12h$ and $\overline{FB}=h_{BCE}=2h$. Therefore
+\[
+  \overline{AF}\cdot\overline{FB}=\tfrac12h\cdot2h=h^2=\overline{EF}^{\,2}.
+\]
+By the converse of the geometric mean theorem (Euclid's altitude theorem), the triangle $ABE$ is thus
+right-angled, with the right angle at $E$.
+\end{solution}

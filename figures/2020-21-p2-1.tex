@@ -1,0 +1,12 @@
+\begin{tikzpicture}[scale=2.4]
+  \coordinate (A) at (-1,0); \coordinate (B) at (1,0); \coordinate (M) at (0,0);
+  \coordinate (C) at (-0.38107,0.92455); \coordinate (H) at (-0.38107,0); \coordinate (S) at (-0.19801,0);
+  \draw (C)--(H) (C)--(M);
+  \draw[lwmbrot,thick] ($(C)!-.3!(S)$) node[left,inner sep=2pt] {$w$}--($(C)!1.22!(S)$);
+  \draw[thick] (A)--(B)--(C)--cycle;
+  \draw ($(C)+(236.2:0.11)$)--++(326.2:0.11)--($(C)+(326.2:0.11)$);
+  \draw ($(H)+(90:0.09)$)--++(180:0.09)--($(H)+(180:0.09)$);
+  \foreach \p in {A,B,C,H,M} \node[punkt] at (\p) {};
+  \node[below left=0pt] at (A) {$A$}; \node[below right=0pt] at (B) {$B$}; \node[above right=0pt] at (C) {$C$};
+  \node[below=2pt] at (H) {$H$}; \node[below=2pt] at (M) {$M$};
+\end{tikzpicture}

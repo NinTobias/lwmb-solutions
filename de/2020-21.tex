@@ -1,0 +1,136 @@
+\contest{2020/21}
+
+% ---------------------------------------------------------------
+\begin{problem}{1}{Fünf Zahlen mit Durchschnitt 5}
+An der Tafel stehen fünf verschiedene positive ganze Zahlen, die Mathelda aufgeschrieben hat. Ihr Durchschnitt
+ist $5$. Ohne die kleinste und die größte Zahl ist der Durchschnitt nur noch $4$.
+
+Welche fünf Zahlen können das sein? Gib alle Möglichkeiten an.
+\end{problem}
+
+\begin{solution}
+Seien $a<b<c<d<e$ die fünf Zahlen. Dann gilt
+\begin{align*}
+  \frac{a+b+c+d+e}5&=5\iff a+b+c+d+e=25\quad\text{und}\\[8pt]
+  \frac{b+c+d}3&=4\iff b+c+d=12.
+\end{align*}
+Also ist $a+e=25-12=13$. Wegen $b>a\ge1$ ist $b\ge2$. Außerdem ist $b\le3$, denn für $b\ge4$ wäre
+$b+c+d\ge4+5+6=15>12$. Es gibt also zwei Fälle:
+
+\casehead{Fall $b=3$:} Dann ist $c+d=9$ mit $3<c<d$, also $c=4$ und $d=5$. Wegen $a<b$ ist entweder $a=1$ und
+$e=12$ oder $a=2$ und $e=11$.
+
+\casehead{Fall $b=2$:} Dann ist $a=1$ und $e=12$. Außerdem ist $c+d=10$ mit $2<c<d$, also entweder $c=3$ und
+$d=7$ oder $c=4$ und $d=6$.
+
+In allen Fällen ist auch $e>d$. Die Lösungen für $(a,b,c,d,e)$ sind also
+\[
+  \boxed{(1,3,4,5,12)},\quad\boxed{(2,3,4,5,11)},\quad\boxed{(1,2,3,7,12)},\quad\boxed{(1,2,4,6,12)}.\qedhere
+\]
+\end{solution}
+
+% ---------------------------------------------------------------
+\begin{problem}{2}{Halbierter Winkel HCM}
+Das Dreieck $ABC$ in der Figur hat bei $C$ einen rechten Winkel, den die Gerade $w$ halbiert. $M$ ist der
+Mittelpunkt von $[AB]$ und $H$ der Fußpunkt der Höhe durch $C$.
+
+\begin{center}
+\figur{2020-21-p2-1}
+\end{center}
+
+Beweise, dass $w$ auch den Winkel $HCM$ halbiert.
+\end{problem}
+
+\begin{solution}
+Da das Dreieck $ABC$ bei $C$ rechtwinklig ist, liegt $C$ auf dem Thaleskreis über $[AB]$ mit dem Mittelpunkt
+$M$. Sei $S$ der Schnittpunkt von $w$ mit $[AB]$ und $\beta=\sphericalangle CBA$, wobei wie in der Figur
+$\beta<45^\circ$ ist.
+
+\begin{center}
+\figur{2020-21-p2-2}
+\end{center}
+
+Da $\overline{CM}=\overline{BM}$ ist (beides Radien), gilt nach dem Basiswinkelsatz
+$\sphericalangle MCB=\sphericalangle CBM=\beta$. Nach der Innenwinkelsumme ist im Dreieck $ABC$
+$\sphericalangle BAC=90^\circ-\beta$ und damit im Dreieck $AHC$ auch $\sphericalangle ACH=\beta$.
+
+Da $w$ den rechten Winkel halbiert, ist $\sphericalangle ACS=\sphericalangle SCB=\frac{90^\circ}2=45^\circ$.
+Somit gilt
+\[
+  \sphericalangle HCS=45^\circ-\beta=\sphericalangle SCM,
+\]
+also halbiert $w$ auch den Winkel $HCM$.
+\end{solution}
+
+% ---------------------------------------------------------------
+\begin{problem}{3}{Elf Kästchen}
+In die elf leeren Kästchen soll jeweils eine positive ganze Zahl eingetragen werden, wobei sich Zahlen
+wiederholen dürfen. Vier Kästchen, die direkt nebeneinander liegen, sollen immer das Produkt $120$ haben.
+
+\begin{center}
+\figur{2020-21-p3-1}
+\end{center}
+
+Welche Zahlen können in dem gefärbten Kästchen stehen? Gib alle Möglichkeiten an.
+\end{problem}
+
+\begin{solution}
+Wir bezeichnen die Zahlen der Reihe nach mit $a_1,a_2,\dots,a_{14}$. Gesucht ist $a_9$.
+
+\begin{center}
+\figur{2020-21-p3-2}
+\end{center}
+
+Aus $a_3a_4a_5a_6=120$ mit $a_3=2$ und $a_6=4$ folgt $a_4a_5=15$. Wegen $a_4a_5a_6a_7=120$ ist dann $a_7=2$.
+\begin{itemize}
+  \item Aus $a_6a_7a_8a_9=120$ mit $a_6=4$ und $a_7=2$ folgt $a_8a_9=15$, also $a_9\in\{1,3,5,15\}$.
+  \item Aus $a_9a_{10}a_{11}a_{12}=120$ mit $a_{12}=3$ folgt $a_9a_{10}a_{11}=40$, also
+    $a_9\in\{1,2,4,5,8,10,20,40\}$.
+\end{itemize}
+Da $a_9$ beide Bedingungen erfüllen muss, bleibt nur $a_9\in\{1,5\}$.
+
+\casehead{Fall $a_9=1$:} Dann ist $a_8=15$, und aus $a_8a_9a_{10}a_{11}=120$ folgt $a_{10}a_{11}=8$. Damit wäre
+aber $a_9a_{10}a_{11}a_{12}=1\cdot8\cdot3=24\ne120$. Dieser Fall ist also unmöglich.
+
+\casehead{Fall $a_9=5$:} Das ist tatsächlich möglich:
+
+\begin{center}
+\figur{2020-21-p3-3}
+\end{center}
+
+In dem gefärbten Kästchen kann also nur die Zahl $\boxed{5}$ stehen.
+\end{solution}
+
+% ---------------------------------------------------------------
+\begin{problem}{4}{Rechtwinkliges Dreieck im Quadrat}
+In einem Quadrat $ABCD$ liegt ein Punkt $E$. Das Dreieck $ABE$ hat den doppelten Flächeninhalt des Dreiecks
+$DAE$ und den halben Flächeninhalt des Dreiecks $BCE$.
+
+\begin{center}
+\figur{2020-21-p4-1}
+\end{center}
+
+Beweise, dass das Dreieck $ABE$ rechtwinklig ist.
+\end{problem}
+
+\begin{solution}
+Sei $a$ die Seitenlänge des Quadrats. Die Höhen der drei Dreiecke durch $E$ seien $h=h_{ABE}$, $h_{BCE}$ und
+$h_{ADE}$, und $F$ sei der Fußpunkt von $h$ auf $[AB]$.
+
+\begin{center}
+\figur{2020-21-p4-2}
+\end{center}
+
+Für die Flächeninhalte gilt
+\begin{align*}
+  A_{BCE}&=2A_{ABE}\iff\tfrac12\,a\,h_{BCE}=2\cdot\tfrac12\,a\,h\iff h_{BCE}=2h,\\
+  A_{ADE}&=\tfrac12A_{ABE}\iff\tfrac12\,a\,h_{ADE}=\tfrac12\cdot\tfrac12\,a\,h\iff h_{ADE}=\tfrac12h.
+\end{align*}
+Da $[EF]$ parallel zu $[AD]$ und $[BC]$ ist, teilt $F$ die Seite $[AB]$ in die Abschnitte
+$\overline{AF}=h_{ADE}=\frac12h$ und $\overline{FB}=h_{BCE}=2h$. Also ist
+\[
+  \overline{AF}\cdot\overline{FB}=\tfrac12h\cdot2h=h^2=\overline{EF}^{\,2}.
+\]
+Nach der Umkehrung des Höhensatzes von Euklid ist das Dreieck $ABE$ somit rechtwinklig mit dem rechten Winkel
+bei $E$.
+\end{solution}

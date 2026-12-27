@@ -1,0 +1,18 @@
+\begin{tikzpicture}[scale=2,line join=round,wert/.style={inner sep=2pt,font=\footnotesize}]
+  \coordinate (A) at (0,0); \coordinate (B) at (2.5,0); \coordinate (C) at (2.5,2.5); \coordinate (D) at (0,2.5);
+  \coordinate (E) at (.5,1);
+  \fill[lwmbblau!55] (A)--(B)--(E)--cycle;
+  \fill[lwmbblau!25] (B)--(C)--(E)--cycle (A)--(D)--(E)--cycle;
+  \draw[lwmbrot,thick,dashed] (E)--(.5,0) (0,1)--(2.5,1);
+  \draw (.5,.1)--(.6,.1)--(.6,0) (.1,1)--(.1,.9)--(0,.9) (2.4,1)--(2.4,.9)--(2.5,.9);
+  \draw[thick] (A)--(B)--(C)--(D)--cycle;
+  \draw (A)--(E)--(B) (C)--(E)--(D);
+  \foreach \p in {A,B,C,D,E} \node[punkt] at (\p) {};
+  \node[below left=0pt] at (A) {$A$}; \node[below right=0pt] at (B) {$B$}; \node[above right=0pt] at (C) {$C$}; \node[above left=0pt] at (D) {$D$};
+  \node at (.62,1.27) {$E$};
+  \node[wert,right] at (.5,.42) {$h$}; \node[wert,above] at (.23,1) {$\frac12h$}; \node[wert,above] at (1.75,1) {$2h$};
+  \node[punkt] at (.5,0) {}; \node[below=1pt] at (.5,0) {$F$};
+  \draw[decorate,decoration={brace,mirror,amplitude=4pt}] (.02,-.27)--(.48,-.27) node[midway,below=4pt,wert] {$\frac12h$};
+  \draw[decorate,decoration={brace,mirror,amplitude=4pt}] (.52,-.27)--(2.48,-.27) node[midway,below=4pt,wert] {$2h$};
+  \node[wert,right=2pt] at (2.5,1.75) {$a$}; \node[wert,above=1pt] at (1.25,2.5) {$a$}; \node[wert,left=2pt] at (0,1.75) {$a$};
+\end{tikzpicture}
