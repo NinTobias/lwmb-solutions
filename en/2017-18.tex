@@ -1,0 +1,92 @@
+\contest{2017/18}
+
+% ---------------------------------------------------------------
+\begin{problem}{1}{Numbers in Nine Circles}
+The numbers from $1$ to $9$ are to be entered into the nine circles of the figure so that any three numbers
+lying on a straight line always have the same sum.
+
+\begin{center}
+\figur{2017-18-p1-1}
+\end{center}
+
+Which numbers can be in the middle? State all possibilities.
+\end{problem}
+
+\begin{solution}
+Observe that $1+2+3+\dots+9=\frac{9\cdot10}2=45$. Let $n$ be the number in the middle and $s$ the common sum
+of the four lines. Adding up all four lines counts $n$ four times and every other number once. Hence
+\[
+  4s=(1+2+3+\dots+9)+3n=45+3n.
+\]
+So we must have $4\mid45+3n$. Since $45+3n=4\,(11+n)+(1-n)$, this is the case exactly when $4\mid n-1$,
+i.e.\ only for $n\in\{1,5,9\}$.
+
+All three numbers are indeed possible:
+
+\begin{center}
+\figur{2017-18-p1-2}
+\end{center}
+
+So exactly the numbers $\boxed{1}$, $\boxed{5}$ and $\boxed{9}$ can be in the middle.
+\end{solution}
+
+% ---------------------------------------------------------------
+\begin{problem}{2}{Seven Straws}
+Seven straws, all of the same length, are placed as shown in the figure. How large is the marked angle?
+
+\begin{center}
+\figur{2017-18-p2-1}
+\end{center}
+\end{problem}
+
+\begin{solution}
+Four straws form the outer quadrilateral with sides of equal length, so it is a rhombus. The other three
+form an equilateral triangle inside it, with angles of $60^\circ$.
+
+\begin{center}
+\figur{2017-18-p2-2}
+\end{center}
+
+Each of the two blue triangles has two sides as long as one straw, so both are isosceles. Their base angles
+at the vertices of the rhombus are opposite each other and therefore equal. By the base angle theorem, all
+four base angles are thus equal. We call them $\alpha$. This makes the apex angles $180^\circ-2\alpha$.
+
+In the red triangle, the two angles next to the $60^\circ$ angles are each
+$180^\circ-60^\circ-\alpha=120^\circ-\alpha$. By the angle sum, the marked angle is therefore
+$180^\circ-2\,(120^\circ-\alpha)=2\alpha-60^\circ$.
+
+Since opposite angles in a rhombus are equal, we have
+\[
+  2\alpha-60^\circ=2\,(180^\circ-2\alpha)+60^\circ\iff6\alpha=480^\circ\iff\alpha=80^\circ.
+\]
+So the angle we are looking for is $2\cdot80^\circ-60^\circ=\boxed{100^\circ}$.
+\end{solution}
+
+% ---------------------------------------------------------------
+\begin{problem}{3}{Three Circles and a Tangent}
+The circles $k_1$ and $k_2$ have equal radii and intersect at the points $A$ and $B$. A third circle with
+centre $A$ passes through $B$ and meets $k_1$ at another point $C$.
+
+Show that the line $BC$ touches the circle $k_2$, i.e.\ that it is a tangent to $k_2$.
+\end{problem}
+
+\begin{solution}
+Let $M_1$ and $M_2$ be the centres of $k_1$ and $k_2$, let $r$ be their common radius, and let $k_3$ be the
+third circle.
+
+\begin{center}
+\figur{2017-18-p3-1}
+\end{center}
+
+\begin{itemize}
+  \item We have $\overline{AC}=\overline{AB}$, because both are radii of $k_3$, and
+    $\overline{M_1C}=\overline{M_1B}$, because both are radii of $k_1$. Hence $M_1BAC$ is a kite with
+    diagonals $[CB]$ and $[M_1A]$. Since the diagonals of a kite are perpendicular, $CB\perp M_1A$.
+  \item Since $k_1$ and $k_2$ have the same radius, all sides of the quadrilateral $M_1BM_2A$ equal $r$. So
+    it is a rhombus, and therefore $M_1A\parallel BM_2$.
+\end{itemize}
+
+From $CB\perp M_1A$ and $M_1A\parallel BM_2$ it follows that $CB\perp BM_2$, i.e.\
+$\sphericalangle M_2BC=90^\circ$. So the line $BC$ passes through the point $B$ of $k_2$ and is perpendicular
+to the radius $[M_2B]$ there. Hence $BC$ is a tangent to $k_2$.
+\end{solution}

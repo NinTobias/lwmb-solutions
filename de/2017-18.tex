@@ -1,0 +1,94 @@
+\contest{2017/18}
+
+% ---------------------------------------------------------------
+\begin{problem}{1}{Zahlen in neun Kreisen}
+In die neun Kreise der Figur sollen die Zahlen von $1$ bis $9$ so eingetragen werden, dass je drei Zahlen,
+die auf einer geraden Linie liegen, immer dieselbe Summe ergeben.
+
+\begin{center}
+\figur{2017-18-p1-1}
+\end{center}
+
+Welche Zahlen können in der Mitte stehen? Gib alle Möglichkeiten an.
+\end{problem}
+
+\begin{solution}
+Es ist $1+2+3+\dots+9=\frac{9\cdot10}2=45$. Sei $n$ die Zahl in der Mitte und $s$ die gemeinsame Summe der
+vier Linien. Addiert man alle vier Linien, so wird $n$ viermal gezählt und jede andere Zahl einmal. Also ist
+\[
+  4s=(1+2+3+\dots+9)+3n=45+3n.
+\]
+Damit muss $4\mid45+3n$ gelten. Wegen $45+3n=4\,(11+n)+(1-n)$ ist das genau dann der Fall, wenn
+$4\mid n-1$, also nur für $n\in\{1,5,9\}$.
+
+Alle drei Zahlen sind tatsächlich möglich:
+
+\begin{center}
+\figur{2017-18-p1-2}
+\end{center}
+
+In der Mitte können also genau die Zahlen $\boxed{1}$, $\boxed{5}$ und $\boxed{9}$ stehen.
+\end{solution}
+
+% ---------------------------------------------------------------
+\begin{problem}{2}{Sieben Strohhalme}
+Sieben Strohhalme, die alle gleich lang sind, liegen wie in der Abbildung. Wie groß ist der markierte Winkel?
+
+\begin{center}
+\figur{2017-18-p2-1}
+\end{center}
+\end{problem}
+
+\begin{solution}
+Vier Strohhalme bilden außen ein Viereck mit gleich langen Seiten, also eine Raute. Die drei anderen bilden
+innen ein gleichseitiges Dreieck mit $60^\circ$-Winkeln.
+
+\begin{center}
+\figur{2017-18-p2-2}
+\end{center}
+
+Die beiden blauen Dreiecke haben je zwei Seiten, die so lang wie ein Strohhalm sind, sind also
+gleichschenklig. Ihre Basiswinkel an den Ecken der Raute liegen sich gegenüber und sind deshalb gleich groß.
+Nach dem Basiswinkelsatz sind somit alle vier Basiswinkel gleich. Wir nennen sie $\alpha$. Damit sind die
+Winkel an den Spitzen $180^\circ-2\alpha$.
+
+Im roten Dreieck sind die beiden Winkel neben den $60^\circ$-Winkeln jeweils
+$180^\circ-60^\circ-\alpha=120^\circ-\alpha$. Nach der Innenwinkelsumme ist der markierte Winkel somit
+$180^\circ-2\,(120^\circ-\alpha)=2\alpha-60^\circ$.
+
+Da gegenüberliegende Winkel in einer Raute gleich groß sind, gilt
+\[
+  2\alpha-60^\circ=2\,(180^\circ-2\alpha)+60^\circ\iff6\alpha=480^\circ\iff\alpha=80^\circ.
+\]
+Der gesuchte Winkel ist also $2\cdot80^\circ-60^\circ=\boxed{100^\circ}$.
+\end{solution}
+
+% ---------------------------------------------------------------
+\begin{problem}{3}{Drei Kreise und eine Tangente}
+Die Kreise $k_1$ und $k_2$ haben gleich lange Radien und schneiden sich in den Punkten $A$ und $B$. Ein
+dritter Kreis um $A$ geht durch $B$ und schneidet $k_1$ auch im Punkt $C$.
+
+Zeige, dass die Gerade $BC$ den Kreis $k_2$ berührt, also eine Tangente an $k_2$ ist.
+\end{problem}
+
+\begin{solution}
+Seien $M_1$ und $M_2$ die Mittelpunkte von $k_1$ und $k_2$, $r$ der gemeinsame Radius und $k_3$ der dritte
+Kreis.
+
+\begin{center}
+\figur{2017-18-p3-1}
+\end{center}
+
+\begin{itemize}
+  \item Es ist $\overline{AC}=\overline{AB}$, da beide Strecken Radien von $k_3$ sind, und
+    $\overline{M_1C}=\overline{M_1B}$, da beide Radien von $k_1$ sind. Also ist $M_1BAC$ ein Drachenviereck
+    mit den Diagonalen $[CB]$ und $[M_1A]$. Da die Diagonalen eines Drachenvierecks senkrecht aufeinander
+    stehen, gilt $CB\perp M_1A$.
+  \item Da $k_1$ und $k_2$ denselben Radius haben, sind alle Seiten des Vierecks $M_1BM_2A$ gleich $r$. Es
+    ist also eine Raute, und damit gilt $M_1A\parallel BM_2$.
+\end{itemize}
+
+Aus $CB\perp M_1A$ und $M_1A\parallel BM_2$ folgt $CB\perp BM_2$, also $\sphericalangle M_2BC=90^\circ$. Die
+Gerade $BC$ geht somit durch den Punkt $B$ von $k_2$ und steht dort senkrecht auf dem Radius $[M_2B]$. Also
+ist $BC$ eine Tangente an $k_2$.
+\end{solution}

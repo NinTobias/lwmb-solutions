@@ -1,0 +1,14 @@
+\begin{tikzpicture}[scale=1,kreis/.style={circle,draw,fill=white,minimum size=6mm,inner sep=0pt,font=\small}]
+  \begin{scope}[shift={(0,0)}]
+    \foreach \a in {0,45,90,135} \draw (\a:1.25)--(\a+180:1.25);
+    \node[kreis] at (0,0) {};
+    \node[kreis] at (90:1.25) {};
+    \node[kreis] at (45:1.25) {};
+    \node[kreis] at (0:1.25) {};
+    \node[kreis] at (-45:1.25) {};
+    \node[kreis] at (-90:1.25) {};
+    \node[kreis] at (-135:1.25) {};
+    \node[kreis] at (-180:1.25) {};
+    \node[kreis] at (-225:1.25) {};
+  \end{scope}
+\end{tikzpicture}
