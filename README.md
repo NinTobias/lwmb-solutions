@@ -2,7 +2,7 @@
 
 *[Deutsche Version](README.de.md)*
 
-My solutions to <!--count-->79<!--/count--> problems of the
+My solutions to <!--count-->82<!--/count--> problems of the
 [Landeswettbewerb Mathematik Bayern](https://www.lwmb.de) (LWMB), the state mathematics
 competition of Bavaria, from <!--first-->1998/99<!--/first--> to <!--last-->2026/27<!--/last-->. Typeset in LaTeX and available in two
 languages with the same content:
@@ -22,6 +22,7 @@ Each year in the table links to a PDF with just that year.
 | [1998/99](pdf/en/1998-99.pdf) | **2.**&ensp;Signs in the Hundred Square<br>**3.**&ensp;Triangle in a Square<br>**4.**&ensp;Product of All Divisors<br>**6.**&ensp;A Sequence Containing 1001 |
 | [1999/2000](pdf/en/1999-00.pdf) | **6.**&ensp;The Numbers 19, 199, 1999, … |
 | [2002/03](pdf/en/2002-03.pdf) | **1.**&ensp;Square Numbers in a Row of Cards<br>**2.**&ensp;Two Circles, One Angle<br>**3.**&ensp;Diagonals in a Prism<br>**5.**&ensp;Star in a Square<br>**6.**&ensp;101 Balls in Two Bowls |
+| [2003/04](pdf/en/2003-04.pdf) | **1.**&ensp;Product of Nine Differences<br>**2.**&ensp;Angles at Parallel Lines<br>**3.**&ensp;Sum of Three Reciprocals |
 | [2005/06](pdf/en/2005-06.pdf) | **1.**&ensp;Pieces of Paper<br>**5.**&ensp;Four Primes |
 | [2006/07](pdf/en/2006-07.pdf) | **1.**&ensp;A Row of Digits<br>**2.**&ensp;The Overlooked Angle<br>**3.**&ensp;Exactly Two Prime Divisors<br>**5.**&ensp;Gambler Tom |
 | [2007/08](pdf/en/2007-08.pdf) | **1.**&ensp;Coloured Cubes |
