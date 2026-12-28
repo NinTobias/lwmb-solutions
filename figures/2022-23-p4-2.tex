@@ -1,0 +1,18 @@
+\begin{tikzpicture}[scale=3.2,line join=round,wert/.style={inner sep=1pt,font=\footnotesize}]
+  \def\sektor#1#2#3#4#5{\path[draw,fill=#1] (#2)--+(#3:#5) arc[start angle=#3,end angle=#4,radius=#5]--cycle;}
+  \coordinate (A) at (-1,0); \coordinate (B) at (1,0); \coordinate (M) at (0,0); \coordinate (C) at (0.31828,1.68732); \coordinate (D) at (44:1); \coordinate (E) at (104:1);
+  \fill[hell!55] (M)--(D)--(E)--cycle;
+  \sektor{hell}{C}{232}{292}{0.36} \node[wert] at ($(C)+(262.00:0.25)$) {$60^\circ$};
+  \sektor{lwmbrot!16}{A}{22}{52}{0.5} \node[wert] at ($(A)+(37.00:0.37)$) {$30^\circ$};
+  \sektor{lwmbrot!16}{M}{44}{104}{0.36} \node[wert] at ($(M)+(74.00:0.25)$) {$60^\circ$};
+  \draw[gray] (B) arc[start angle=0,end angle=180,radius=1];
+  \draw[densely dashed] (A)--(D) (B)--(E);
+  \draw ($(D)+(202:0.085)$)--++(292:0.085)--($(D)+(292:0.085)$);
+  \draw ($(E)+(232:0.085)$)--++(322:0.085)--($(E)+(322:0.085)$);
+  \draw[lwmbblau,very thick] (M)--(D)--(E)--cycle;
+  \draw[thick] (A)--(B)--(C)--cycle;
+  \foreach \p in {A,B,C,D,E,M} \node[punkt] at (\p) {};
+  \node[below left=0pt] at (A) {$A$}; \node[below right=0pt] at (B) {$B$}; \node[above=2pt] at (C) {$C$}; \node[below=2pt] at (M) {$M$};
+  \node[right=3pt] at (D) {$D$}; \node[left=3pt] at (E) {$E$};
+  \node[gray] at (156:1.12) {$k$};
+\end{tikzpicture}

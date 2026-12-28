@@ -1,0 +1,140 @@
+\contest{2022/23}
+
+% ---------------------------------------------------------------
+\begin{problem}{1}{Four Primes from Eight Digits}
+The digits $1$, $2$, $3$, $4$, $5$, $6$, $7$ and $9$ are used to form four two-digit primes. No digit may be used more than
+once.
+
+Which values can the sum of the four primes have?
+\end{problem}
+
+\begin{solution}
+Four two-digit numbers need eight digits, so every digit is used exactly once. For the numbers to be prime, they must not
+end in $2$, $4$, $6$ (otherwise a multiple of $2$) or $5$ (otherwise a multiple of $5$). So the four units digits are $1$,
+$3$, $7$ and $9$, and the four tens digits are $2$, $4$, $5$ and $6$. The only primes of this form are
+\[
+  23,\ 29,\ 41,\ 43,\ 47,\ 53,\ 59,\ 61,\ 67.
+\]
+Exactly one of the numbers has the tens digit $4$. We distinguish which one it is:
+
+\casehead{Case 1:} We choose $41$. Then the number with the tens digit $6$ must be $67$, and the units digits $3$ and $9$
+remain for the tens digits $2$ and $5$.
+\begin{itemize}
+  \item With $23$ we get the solution $(23,41,59,67)$.~\good
+  \item With $29$ we get the solution $(29,41,53,67)$.~\good
+\end{itemize}
+
+\casehead{Case 2:} We choose $43$. Then only $29$ and $59$ remain for the tens digits $2$ and $5$. Since we may not use the
+$9$ twice, there is no solution.~\bad
+
+\casehead{Case 3:} We choose $47$. Then the number with the tens digit $6$ must be $61$, and again the units digits $3$ and
+$9$ remain.
+\begin{itemize}
+  \item With $23$ we get the solution $(23,47,59,61)$.~\good
+  \item With $29$ we get the solution $(29,47,53,61)$.~\good
+\end{itemize}
+
+For the sum we have
+\[
+  23+41+59+67=29+41+53+67=23+47+59+61=29+47+53+61=190.
+\]
+So it can only have the value $\boxed{190}$.
+\end{solution}
+
+% ---------------------------------------------------------------
+\begin{problem}{2}{Four Equal Segments}
+The four segments drawn in bold in the figure all have the same length. How large is the angle $\alpha$?
+
+\begin{center}
+\figur{2022-23-p2-1}
+\end{center}
+\end{problem}
+
+\begin{solution}
+We label the points and angles as in the sketch.
+
+\begin{center}
+\figur{2022-23-p2-2}
+\end{center}
+
+Since $\overline{AB}=\overline{BC}=\overline{CD}=\overline{DE}$, there are three isosceles triangles:
+\begin{itemize}
+  \item The triangle $BCD$ with the angle $\alpha$ at its apex $C$ has the base angles
+    $\beta=\frac{180^\circ-\alpha}2=90^\circ-\frac\alpha2$.
+  \item Because of the right angle at $D$, we have $\sphericalangle EDC=90^\circ-\beta=\frac\alpha2$. So the triangle
+    $CDE$ with apex $D$ has the base angles $\gamma=\frac12\bigl(180^\circ-\frac\alpha2\bigr)=90^\circ-\frac\alpha4$.
+  \item We have $\sphericalangle CBA=180^\circ-\beta=90^\circ+\frac\alpha2$. So the triangle $ABC$ with apex $B$ has the
+    base angles $\delta=\frac12\bigl(90^\circ-\frac\alpha2\bigr)=45^\circ-\frac\alpha4$.
+\end{itemize}
+Since $A$, $C$ and $E$ lie on a straight line, the angles at $C$ add up to $\alpha+\gamma+\delta=180^\circ$, i.e.
+\[
+  \alpha+\Bigl(90^\circ-\frac\alpha4\Bigr)+\Bigl(45^\circ-\frac\alpha4\Bigr)=180^\circ
+  \iff\frac\alpha2=45^\circ\iff\alpha=90^\circ.
+\]
+So the angle we are looking for is $\boxed{\alpha=90^\circ}$.
+\end{solution}
+
+% ---------------------------------------------------------------
+\begin{problem}{3}{The Torn-Out Sheet}
+The sheets of Paul's notepad are numbered consecutively on both sides: the first sheet carries the page numbers $1$ and
+$2$, the second one $3$ and $4$, and so on. Paul tears out one sheet. The page numbers on the remaining sheets add up to
+$2223$.
+
+How many sheets can the notepad originally have had, and which sheet did Paul tear out?
+\end{problem}
+
+\begin{solution}
+Let $n$ be the number of sheets. The sum of all page numbers in the complete notepad is
+\[
+  1+2+\dots+2n=\frac{2n(2n+1)}2=n(2n+1).
+\]
+The $k$-th sheet ($1\le k\le n$) carries the page numbers $2k-1$ and $2k$ with the sum $4k-1$. So if the $k$-th sheet was
+torn out, we have $n(2n+1)-(4k-1)=2223$.
+
+\textbf{At least 34 sheets.} The sum of all page numbers is greater than $2223$. But for $n=33$ it is only
+$33\cdot67=2211$. Hence $n\ge34$.
+
+\textbf{At most 34 sheets.} The sum of the remaining page numbers is smallest if the last sheet is missing. Therefore
+$2223\ge1+2+\dots+(2n-2)=(n-1)(2n-1)$. But for $n=35$ this would already be $34\cdot69=2346$. Hence $n\le34$.
+
+So $n=34$, and we get
+\[
+  34\cdot69-(4k-1)=2223\iff4k-1=123\iff k=31.
+\]
+Sheet $31$ carries the page numbers $61$ and $62$. So Paul's notepad had $\boxed{34}$ sheets, and Paul tore out sheet
+number $\boxed{31}$.
+\end{solution}
+
+% ---------------------------------------------------------------
+\begin{problem}{4}{Equilateral Triangle from Altitude Feet}
+In the acute triangle $ABC$ we have $\sphericalangle ACB=60^\circ$. The point $M$ bisects the side $[AB]$, and $D$ and $E$
+are the feet of the altitudes on $[BC]$ and $[AC]$.
+
+\begin{center}
+\figur{2022-23-p4-1}
+\end{center}
+
+Show that the triangle $MDE$ is equilateral.
+\end{problem}
+
+\begin{solution}
+Since $D$ and $E$ are feet of altitudes, we have $[AD]\perp[BC]$ and $[BE]\perp[AC]$. So the triangles $ABD$ and $ABE$ are
+right-angled with hypotenuse $[AB]$. By Thales' theorem, $D$ and $E$ therefore lie on the circle $k$ with centre $M$ through
+$A$ and $B$.
+
+\begin{center}
+\figur{2022-23-p4-2}
+\end{center}
+
+Since $\overline{EM}=\overline{DM}$ (both are radii of $k$), the base angle theorem gives
+$\sphericalangle MED=\sphericalangle EDM$.
+
+In the right-angled triangle $ADC$, the angle sum gives
+$\sphericalangle DAC=180^\circ-90^\circ-60^\circ=30^\circ$, so also $\sphericalangle DAE=30^\circ$. By the inscribed angle
+theorem over $[DE]$ we have
+\[
+  \sphericalangle DME=2\cdot\sphericalangle DAE=2\cdot30^\circ=60^\circ.
+\]
+Hence $\sphericalangle MED=\sphericalangle EDM=\frac12\,(180^\circ-60^\circ)=60^\circ$. So all interior angles of the triangle
+$MDE$ are $60^\circ$, and therefore it is equilateral.
+\end{solution}

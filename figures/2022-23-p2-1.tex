@@ -1,0 +1,8 @@
+\begin{tikzpicture}[scale=2.5,line join=round,wert/.style={inner sep=1pt,font=\footnotesize}]
+  \def\sektor#1#2#3#4#5{\path[draw,fill=#1] (#2)--+(#3:#5) arc[start angle=#3,end angle=#4,radius=#5]--cycle;}
+  \coordinate (A) at (0,0); \coordinate (B) at (1,0); \coordinate (C) at (1.70711,0.70711); \coordinate (D) at (2.41421,0); \coordinate (E) at (2.41421,1);
+  \sektor{lwmbblau!35}{C}{225}{315}{0.24} \node[wert] at ($(C)+(270.00:0.13)$) {$\alpha$};
+  \path[draw,fill=lwmbblau!25] (D)--+(0:.14) arc[start angle=0,end angle=90,radius=.14]--cycle; \fill ($(D)+(45:.075)$) circle[radius=.4pt];
+  \draw[densely dotted,thick] (-.25,0)--(2.75,0) ($(A)!-.09!(E)$)--($(A)!1.07!(E)$);
+  \draw[very thick] (A)--(B)--(C)--(D)--(E);
+\end{tikzpicture}

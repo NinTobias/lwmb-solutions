@@ -1,0 +1,19 @@
+\begin{tikzpicture}[scale=4,line join=round,wert/.style={inner sep=1pt,font=\footnotesize}]
+  \def\sektor#1#2#3#4#5{\path[draw,fill=#1] (#2)--+(#3:#5) arc[start angle=#3,end angle=#4,radius=#5]--cycle;}
+  \coordinate (A) at (0,0); \coordinate (B) at (1,0); \coordinate (C) at (1.70711,0.70711); \coordinate (D) at (2.41421,0); \coordinate (E) at (2.41421,1);
+  \sektor{lwmbblau!35}{C}{225}{315}{0.24} \node[wert] at ($(C)+(270.00:0.14)$) {$\alpha$};
+  \sektor{lwmbgruen!25}{B}{0}{45}{0.24} \node[wert] at ($(B)+(22.50:0.16)$) {$\beta$};
+  \sektor{lwmbgruen!25}{D}{135}{180}{0.24} \node[wert] at ($(D)+(157.50:0.16)$) {$\beta$};
+  \sektor{lwmbrot!16}{C}{-45}{22.5}{0.24} \node[wert] at ($(C)+(-11.25:0.15)$) {$\gamma$};
+  \sektor{lwmbrot!16}{E}{202.5}{270}{0.24} \node[wert] at ($(E)+(236.25:0.15)$) {$\gamma$};
+  \sektor{orange!30}{A}{0}{22.5}{0.38} \node[wert] at ($(A)+(11.25:0.3)$) {$\delta$};
+  \sektor{orange!30}{C}{202.5}{225}{0.38} \node[wert] at ($(C)+(213.75:0.3)$) {$\delta$};
+  \sektor{white}{D}{90}{135}{0.3} \node[wert] at ($(D)+(112.50:0.21)$) {$\frac\alpha2$};
+  \sektor{white}{B}{45}{180}{0.13} 
+  \node[wert] at ($(B)+(112.5:.25)$) {$90^\circ{+}\frac\alpha2$};
+  \path[draw,fill=lwmbblau!25] (D)--+(0:.14) arc[start angle=0,end angle=90,radius=.14]--cycle; \fill ($(D)+(45:.075)$) circle[radius=.4pt];
+  \draw[densely dotted,thick] (-.25,0)--(2.75,0) ($(A)!-.09!(E)$)--($(A)!1.07!(E)$);
+  \draw[very thick] (A)--(B)--(C)--(D)--(E);
+  \foreach \p in {A,B,C,D,E} \node[punkt] at (\p) {};
+  \node[below=2pt] at (A) {$A$}; \node[below=2pt] at (B) {$B$}; \node[above=3pt] at (C) {$C$}; \node[below=2pt] at (D) {$D$}; \node[above left=1pt] at (E) {$E$};
+\end{tikzpicture}

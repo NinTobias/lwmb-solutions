@@ -1,0 +1,141 @@
+\contest{2022/23}
+
+% ---------------------------------------------------------------
+\begin{problem}{1}{Vier Primzahlen aus acht Ziffern}
+Aus den Ziffern $1$, $2$, $3$, $4$, $5$, $6$, $7$ und $9$ werden vier zweistellige Primzahlen gebildet. Keine Ziffer
+darf dabei mehr als einmal verwendet werden.
+
+Welche Werte kann die Summe der vier Primzahlen haben?
+\end{problem}
+
+\begin{solution}
+Für vier zweistellige Zahlen braucht man acht Ziffern, also wird jede Ziffer genau einmal verwendet. Damit die Zahlen
+Primzahlen sind, dürfen sie nicht auf $2$, $4$, $6$ (sonst Vielfaches von $2$) oder $5$ (sonst Vielfaches von $5$)
+enden. Die vier Einerziffern sind also $1$, $3$, $7$ und $9$, und die vier Zehnerziffern sind $2$, $4$, $5$ und $6$. Die
+einzigen Primzahlen dieser Form sind
+\[
+  23,\ 29,\ 41,\ 43,\ 47,\ 53,\ 59,\ 61,\ 67.
+\]
+Genau eine der Zahlen hat die Zehnerziffer $4$. Wir unterscheiden, welche das ist:
+
+\casehead{Fall 1:} Wir wählen $41$. Dann muss die Zahl mit der Zehnerziffer $6$ die $67$ sein, und für die Zehnerziffern
+$2$ und $5$ bleiben die Einerziffern $3$ und $9$.
+\begin{itemize}
+  \item Mit $23$ erhalten wir die Lösung $(23,41,59,67)$.~\good
+  \item Mit $29$ erhalten wir die Lösung $(29,41,53,67)$.~\good
+\end{itemize}
+
+\casehead{Fall 2:} Wir wählen $43$. Dann bleiben für die Zehnerziffern $2$ und $5$ nur $29$ und $59$. Da wir die $9$
+nicht zweimal verwenden dürfen, gibt es keine Lösung.~\bad
+
+\casehead{Fall 3:} Wir wählen $47$. Dann muss die Zahl mit der Zehnerziffer $6$ die $61$ sein, und es bleiben wieder die
+Einerziffern $3$ und $9$.
+\begin{itemize}
+  \item Mit $23$ erhalten wir die Lösung $(23,47,59,61)$.~\good
+  \item Mit $29$ erhalten wir die Lösung $(29,47,53,61)$.~\good
+\end{itemize}
+
+Für die Summe gilt
+\[
+  23+41+59+67=29+41+53+67=23+47+59+61=29+47+53+61=190.
+\]
+Sie kann also nur den Wert $\boxed{190}$ haben.
+\end{solution}
+
+% ---------------------------------------------------------------
+\begin{problem}{2}{Vier gleich lange Strecken}
+Die vier dick gezeichneten Strecken in der Abbildung haben alle die gleiche Länge. Wie groß ist der Winkel $\alpha$?
+
+\begin{center}
+\figur{2022-23-p2-1}
+\end{center}
+\end{problem}
+
+\begin{solution}
+Wir bezeichnen die Punkte und Winkel wie in der Skizze.
+
+\begin{center}
+\figur{2022-23-p2-2}
+\end{center}
+
+Da $\overline{AB}=\overline{BC}=\overline{CD}=\overline{DE}$ ist, gibt es drei gleichschenklige Dreiecke:
+\begin{itemize}
+  \item Das Dreieck $BCD$ mit dem Winkel $\alpha$ an der Spitze $C$ hat die Basiswinkel
+    $\beta=\frac{180^\circ-\alpha}2=90^\circ-\frac\alpha2$.
+  \item Wegen des rechten Winkels bei $D$ ist $\sphericalangle EDC=90^\circ-\beta=\frac\alpha2$. Das Dreieck $CDE$ mit
+    der Spitze $D$ hat also die Basiswinkel $\gamma=\frac12\bigl(180^\circ-\frac\alpha2\bigr)=90^\circ-\frac\alpha4$.
+  \item Es ist $\sphericalangle CBA=180^\circ-\beta=90^\circ+\frac\alpha2$. Das Dreieck $ABC$ mit der Spitze $B$ hat also
+    die Basiswinkel $\delta=\frac12\bigl(90^\circ-\frac\alpha2\bigr)=45^\circ-\frac\alpha4$.
+\end{itemize}
+Da $A$, $C$ und $E$ auf einer Geraden liegen, ergeben die Winkel bei $C$ zusammen $\alpha+\gamma+\delta=180^\circ$, also
+\[
+  \alpha+\Bigl(90^\circ-\frac\alpha4\Bigr)+\Bigl(45^\circ-\frac\alpha4\Bigr)=180^\circ
+  \iff\frac\alpha2=45^\circ\iff\alpha=90^\circ.
+\]
+Der gesuchte Winkel ist also $\boxed{\alpha=90^\circ}$.
+\end{solution}
+
+% ---------------------------------------------------------------
+\begin{problem}{3}{Das herausgerissene Blatt}
+Die Blätter von Pauls Notizblock sind auf beiden Seiten fortlaufend nummeriert: Auf dem ersten Blatt stehen die
+Seitenzahlen $1$ und $2$, auf dem zweiten $3$ und $4$ und so weiter. Paul reißt ein Blatt heraus. Die Seitenzahlen auf
+den übrigen Blättern ergeben zusammen $2223$.
+
+Wie viele Blätter kann der Block ursprünglich gehabt haben, und welches Blatt hat Paul herausgerissen?
+\end{problem}
+
+\begin{solution}
+Sei $n$ die Anzahl der Blätter. Die Summe aller Seitenzahlen im vollständigen Notizblock ist
+\[
+  1+2+\dots+2n=\frac{2n(2n+1)}2=n(2n+1).
+\]
+Auf dem $k$-ten Blatt ($1\le k\le n$) stehen die Seitenzahlen $2k-1$ und $2k$ mit der Summe $4k-1$. Ist das $k$-te Blatt
+herausgerissen, so gilt also $n(2n+1)-(4k-1)=2223$.
+
+\textbf{Mindestens 34 Blätter.} Die Summe aller Seitenzahlen ist größer als $2223$. Für $n=33$ ist sie aber nur
+$33\cdot67=2211$. Also ist $n\ge34$.
+
+\textbf{Höchstens 34 Blätter.} Die Summe der übrigen Seitenzahlen ist am kleinsten, wenn das letzte Blatt fehlt. Daher ist
+$2223\ge1+2+\dots+(2n-2)=(n-1)(2n-1)$. Für $n=35$ wäre das aber schon $34\cdot69=2346$. Also ist $n\le34$.
+
+Somit ist $n=34$, und wir erhalten
+\[
+  34\cdot69-(4k-1)=2223\iff4k-1=123\iff k=31.
+\]
+Auf dem Blatt $31$ stehen die Seitenzahlen $61$ und $62$. Pauls Notizblock hatte also $\boxed{34}$ Blätter, und Paul
+hat das $\boxed{31.}$ Blatt herausgerissen.
+\end{solution}
+
+% ---------------------------------------------------------------
+\begin{problem}{4}{Gleichseitiges Dreieck aus Höhenfußpunkten}
+Im spitzwinkligen Dreieck $ABC$ ist $\sphericalangle ACB=60^\circ$. Der Punkt $M$ halbiert die Seite $[AB]$, und $D$ und
+$E$ sind die Fußpunkte der Höhen auf $[BC]$ und $[AC]$.
+
+\begin{center}
+\figur{2022-23-p4-1}
+\end{center}
+
+Zeige, dass das Dreieck $MDE$ gleichseitig ist.
+\end{problem}
+
+\begin{solution}
+Da $D$ und $E$ Höhenfußpunkte sind, gilt $[AD]\perp[BC]$ und $[BE]\perp[AC]$. Die Dreiecke $ABD$ und $ABE$ sind also
+rechtwinklig mit der Hypotenuse $[AB]$. Nach dem Satz des Thales liegen $D$ und $E$ somit auf dem Kreis $k$ um $M$ durch
+$A$ und $B$.
+
+\begin{center}
+\figur{2022-23-p4-2}
+\end{center}
+
+Da $\overline{EM}=\overline{DM}$ ist (beides Radien von $k$), gilt nach dem Basiswinkelsatz
+$\sphericalangle MED=\sphericalangle EDM$.
+
+Im rechtwinkligen Dreieck $ADC$ ist nach der Innenwinkelsumme
+$\sphericalangle DAC=180^\circ-90^\circ-60^\circ=30^\circ$, also auch $\sphericalangle DAE=30^\circ$. Nach dem
+Umkreiswinkelsatz über $[DE]$ gilt
+\[
+  \sphericalangle DME=2\cdot\sphericalangle DAE=2\cdot30^\circ=60^\circ.
+\]
+Damit ist $\sphericalangle MED=\sphericalangle EDM=\frac12\,(180^\circ-60^\circ)=60^\circ$. Alle Innenwinkel des Dreiecks
+$MDE$ betragen somit $60^\circ$, also ist es gleichseitig.
+\end{solution}
