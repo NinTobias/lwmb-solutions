@@ -13,6 +13,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+        with:
+          ref: main
       - run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends latexmk texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended texlive-pictures texlive-lang-german
@@ -23,5 +25,5 @@ jobs:
           git add -A generated.tex README.md README.de.md pdf *.pdf
           git diff --cached --quiet && exit 0
           git commit -m "Rebuild PDFs"
-          git pull --rebase
+          git pull --rebase -X theirs
           git push
