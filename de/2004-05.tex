@@ -1,0 +1,99 @@
+\contest{2004/05}
+
+% ---------------------------------------------------------------
+\begin{problem}{1}{Billardkugeln im Dreieck}
+Die sechs Billardkugeln mit den Nummern $1$ bis $6$ werden in beliebiger Verteilung wie in der Abbildung
+zusammengelegt.
+
+\begin{center}
+\figur{2004-05-p1-1}
+\end{center}
+
+Für je drei Kugeln, die sich gegenseitig berühren, addiert man die Nummern. Alle diese Summen addiert man anschließend.
+Zeige, dass das Ergebnis immer ungerade ist.
+\end{problem}
+
+\begin{solution}
+Wir bezeichnen die Nummern der Kugeln wie in der Skizze mit $a,b,c,d,e,f$.
+
+\begin{center}
+\figur{2004-05-p1-2}
+\end{center}
+
+Es gibt genau vier Dreiergruppen von Kugeln, die sich gegenseitig berühren: eine an jeder der drei Ecken und die
+gefärbte in der Mitte. Dabei kommen $a$, $d$ und $f$ in einer Gruppe vor, $b$, $c$ und $e$ dagegen in drei Gruppen. Wegen
+$a+b+c+d+e+f=1+2+3+4+5+6=21$ ist die Gesamtsumme
+\begin{align*}
+  &(a+b+c)+(b+d+e)+(c+e+f)+(b+c+e)\\
+  &\qquad=(a+b+c+d+e+f)+2\,(b+c+e)\\
+  &\qquad=21+2\,(b+c+e)=2\,(b+c+e+10)+1.
+\end{align*}
+Das ist eine ungerade Zahl, egal wie die Kugeln verteilt sind.
+\end{solution}
+
+% ---------------------------------------------------------------
+\begin{problem}{3}{Drei gleich lange Strecken}
+Gegeben ist ein spitzwinkliges Dreieck $ABC$. Konstruiere einen Punkt $P$ im Inneren der Strecke $[AC]$ und einen
+Punkt $Q$ auf der Geraden $BC$, sodass $\overline{AP}=\overline{PQ}=\overline{QC}$ gilt.
+\end{problem}
+
+\begin{solution}
+\textbf{Idee.} Angenommen, $P$ und $Q$ sind bereits gefunden. Wegen $\overline{PQ}=\overline{QC}$ ist das Dreieck $PQC$
+gleichschenklig mit den Basiswinkeln $\gamma=\sphericalangle ACB$. Wegen $\overline{AP}=\overline{PQ}$ ist auch das Dreieck
+$APQ$ gleichschenklig. Sein Winkel an der Spitze ist $\sphericalangle APQ=180^\circ-\gamma$, also sind seine Basiswinkel
+$\frac\gamma2$.
+
+\begin{center}
+\figur{2004-05-p3-1}
+\end{center}
+
+Sei $F$ der Schnittpunkt der Winkelhalbierenden von $\sphericalangle ACB$ mit der Strecke $[AQ]$. Da
+$\sphericalangle CAF=\sphericalangle ACF=\frac\gamma2$ ist, ist das Dreieck $AFC$ gleichschenklig. Also verläuft auch die
+Mittelsenkrechte von $[AC]$ durch $F$.
+
+\textbf{Konstruktion.}
+\begin{enumerate}
+  \item Man konstruiert die Winkelhalbierende von $\sphericalangle ACB$.
+  \item Man konstruiert die Mittelsenkrechte von $[AC]$. Sie schneidet die Winkelhalbierende im Punkt $F$.
+  \item Man zeichnet die Gerade $AF$. Sie schneidet die Gerade $BC$ im Punkt $Q$.
+  \item Man zeichnet den Kreis um $Q$ mit dem Radius $\overline{QC}$. Er schneidet $[AC]$ außer in $C$ noch im Punkt $P$.
+\end{enumerate}
+
+\textbf{Beweis.} Da $F$ auf der Mittelsenkrechten von $[AC]$ liegt, ist $\overline{AF}=\overline{CF}$ und somit
+$\sphericalangle CAQ=\sphericalangle ACF=\frac\gamma2$. Nach Schritt 4 ist $\overline{PQ}=\overline{QC}$, und da $\gamma$
+spitz ist, gilt $\sphericalangle QPC=\gamma$. Dieser Winkel ist größer als $\sphericalangle QAC=\frac\gamma2$, also liegt $P$
+zwischen $A$ und $C$. Er ist außerdem ein Außenwinkel des Dreiecks $APQ$, also ist
+$\sphericalangle AQP=\gamma-\frac\gamma2=\frac\gamma2=\sphericalangle PAQ$. Damit ist das Dreieck $APQ$ gleichschenklig, und
+es gilt $\overline{AP}=\overline{PQ}=\overline{QC}$.
+\end{solution}
+
+% ---------------------------------------------------------------
+\begin{problem}{4}{Ziffern abschneiden}
+Bei einer $n$-stelligen natürlichen Zahl streicht man die Einerziffer, bei der neuen Zahl wieder und so weiter, bis nur
+noch eine Ziffer übrig ist. So entstehen $n-1$ neue Zahlen. Ihre Summe multipliziert man mit $9$ und zieht das Ergebnis
+von der ursprünglichen Zahl ab.
+
+Wie hängt die Differenz mit der ursprünglichen Zahl zusammen?
+\end{problem}
+
+\begin{solution}
+Die Differenz ist immer die Quersumme der ursprünglichen Zahl. Um das zu zeigen, schreiben wir die Zahl mit ihren Ziffern
+$a_0,a_1,\dots,a_{n-1}$ als
+\[
+  N=a_0+10a_1+10^2a_2+\dots+10^{n-1}a_{n-1}.
+\]
+Streicht man die Einerziffer, so fällt $a_0$ weg, und alle anderen Ziffern rücken um eine Stelle nach rechts. Die Summe
+$S$ der $n-1$ neuen Zahlen ist somit
+\begin{align*}
+  S&=\bigl(a_1+10a_2+10^2a_3+\dots+10^{n-2}a_{n-1}\bigr)+\bigl(a_2+10a_3+\dots+10^{n-3}a_{n-1}\bigr)+\dots+a_{n-1}\\
+   &=a_1+11a_2+111a_3+\dots+\underbrace{11\dots1}_{n-1\text{ Einsen}}a_{n-1}.
+\end{align*}
+Nun ist
+\begin{align*}
+  N-9S&=a_0+10a_1+100a_2+\dots+10^{n-1}a_{n-1}\\
+      &\qquad-\bigl(9a_1+99a_2+\dots+\underbrace{99\dots9}_{n-1\text{ Neunen}}a_{n-1}\bigr)\\
+      &=a_0+a_1+a_2+\dots+a_{n-1},
+\end{align*}
+denn für jedes $k$ gilt $10^k-\underbrace{99\dots9}_{k\text{ Neunen}}=1$. Also ist $N-9S$ die
+$\boxed{\text{Quersumme}}$ von $N$.
+\end{solution}

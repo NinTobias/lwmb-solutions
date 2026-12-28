@@ -1,0 +1,44 @@
+\begin{tikzpicture}[scale=1.7,line join=round,wert/.style={inner sep=0pt,font=\footnotesize},nr/.style={circle,draw,fill=white,inner sep=1pt,font=\scriptsize}]
+  \def\sektor#1#2#3#4#5{\path[draw,fill=#1] (#2)--+(#3:#5) arc[start angle=#3,end angle=#4,radius=#5]--cycle;}
+  \begin{scope}
+  \coordinate (A) at (0.00000,0.00000);
+  \coordinate (B) at (3.26083,0.00000);
+  \coordinate (C) at (2.00000,3.46410);
+  \coordinate (P) at (0.87505,1.51564);
+  \coordinate (Q) at (2.59857,1.81954);
+  \coordinate (F) at (1.80767,1.26574);
+  \coordinate (N) at (1.00000,1.73205);
+  \sektor{hell}{C}{240}{265}{1} \node[wert] at ($(C)+(252.5:0.8)$) {$\frac\gamma2$};
+  \sektor{hell}{C}{265}{290}{1} \node[wert] at ($(C)+(277.5:0.8)$) {$\frac\gamma2$};
+  \sektor{lwmbrot!14}{A}{35}{60}{1} \node[wert] at ($(A)+(47.5:0.8)$) {$\frac\gamma2$};
+  \sektor{lwmbrot!14}{Q}{190}{215}{.55}
+  \node[wert,inner sep=2pt] (x) at (2.45,1.1) {$\frac\gamma2$}; \draw[thin] (x.north)--($(Q)+(204:.42)$);
+  \sektor{hell}{P}{10}{60}{0.42} \node[wert] at ($(P)+(35.0:0.27)$) {$\gamma$};
+  \draw[thick] (A)--(B)--(C)--cycle; \draw (A)--(Q); \draw[lwmbblau,thick] (A)--(F)--(C);
+  \draw[lwmbgruen,very thick] (A)--(P)--(Q)--(C);
+  \foreach \p in {A,B,C,P,Q,F} \node[punkt] at (\p) {};
+  \node[below left=0pt] at (A) {$A$}; \node[below right=0pt] at (B) {$B$}; \node[above=2pt] at (C) {$C$};
+  \node[above left=0pt] at (P) {$P$}; \node[right=3pt] at (Q) {$Q$}; \node[below right=0pt] at (F) {$F$};
+  \node[font=\small] at (1.63,-.62) {\lang{Idee}{Idea}};
+  \end{scope}
+  \begin{scope}[shift={(4.6,0)}]
+  \coordinate (A) at (0.00000,0.00000);
+  \coordinate (B) at (3.26083,0.00000);
+  \coordinate (C) at (2.00000,3.46410);
+  \coordinate (P) at (0.87505,1.51564);
+  \coordinate (Q) at (2.59857,1.81954);
+  \coordinate (F) at (1.80767,1.26574);
+  \coordinate (N) at (1.00000,1.73205);
+  \draw[thick] (A)--(B)--(C)--cycle;
+  \draw[lwmbblau] (C)--(1.7385,0.4755) node[nr] {$1$};
+  \draw[lwmbblau] (0.3505,2.1071) node[nr] {$2$}--(2.3856,0.9321);
+  \draw[lwmbrot] (A)--(3.2129,2.2497) node[nr] {$3$};
+  \draw[lwmbgruen,densely dashed] (2.0000,3.4641) arc[start angle=110,end angle=205,radius=1.7501] node[nr] {$4$};
+  \draw ($(N)+(60:.13)$)--++(-30:.13)--($(N)+(-30:.13)$);
+  \draw[lwmbgruen,very thick] (A)--(P)--(Q)--(C);
+  \foreach \p in {A,B,C,P,Q,F} \node[punkt] at (\p) {};
+  \node[below left=0pt] at (A) {$A$}; \node[below right=0pt] at (B) {$B$}; \node[above=2pt] at (C) {$C$};
+  \node[left=5pt] at (P) {$P$}; \node[right=4pt] at ($(Q)+(0,-.1)$) {$Q$}; \node at ($(F)+(.24,.01)$) {$F$};
+  \node[font=\small] at (1.63,-.62) {\lang{Konstruktion}{Construction}};
+  \end{scope}
+\end{tikzpicture}
