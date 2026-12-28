@@ -2,7 +2,7 @@
 
 *[English version](README.md)*
 
-Meine Lösungen zu <!--count-->91<!--/count--> Aufgaben des
+Meine Lösungen zu <!--count-->94<!--/count--> Aufgaben des
 [Landeswettbewerbs Mathematik Bayern](https://www.lwmb.de) (LWMB) aus den Jahrgängen
 <!--first-->1998/99<!--/first--> bis <!--last-->2026/27<!--/last-->. Gesetzt in LaTeX und in zwei Sprachen mit gleichem Inhalt verfügbar:
 
@@ -22,6 +22,7 @@ Jeder Jahrgang in der Tabelle führt zu einem PDF nur mit diesem Jahr.
 | [1999/2000](pdf/de/1999-00.pdf) | **6.**&ensp;Die Zahlen 19, 199, 1999, … |
 | [2002/03](pdf/de/2002-03.pdf) | **1.**&ensp;Quadratzahlen in der Kartenreihe<br>**2.**&ensp;Zwei Kreise, ein Winkel<br>**3.**&ensp;Diagonalen im Prisma<br>**5.**&ensp;Stern im Quadrat<br>**6.**&ensp;101 Kugeln in zwei Schalen |
 | [2003/04](pdf/de/2003-04.pdf) | **1.**&ensp;Produkt der neun Differenzen<br>**2.**&ensp;Winkel an Parallelen<br>**3.**&ensp;Summe dreier Kehrwerte |
+| [2004/05](pdf/de/2004-05.pdf) | **1.**&ensp;Billardkugeln im Dreieck<br>**3.**&ensp;Drei gleich lange Strecken<br>**4.**&ensp;Ziffern abschneiden |
 | [2005/06](pdf/de/2005-06.pdf) | **1.**&ensp;Papierstücke<br>**5.**&ensp;Vier Primzahlen |
 | [2006/07](pdf/de/2006-07.pdf) | **1.**&ensp;Ziffernreihe<br>**2.**&ensp;Der übersehene Winkel<br>**3.**&ensp;Genau zwei Primteiler<br>**5.**&ensp;Zocker-Tom |
 | [2007/08](pdf/de/2007-08.pdf) | **1.**&ensp;Gefärbte Würfel |
