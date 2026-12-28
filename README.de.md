@@ -2,7 +2,7 @@
 
 *[English version](README.md)*
 
-Meine Lösungen zu <!--count-->87<!--/count--> Aufgaben des
+Meine Lösungen zu <!--count-->91<!--/count--> Aufgaben des
 [Landeswettbewerbs Mathematik Bayern](https://www.lwmb.de) (LWMB) aus den Jahrgängen
 <!--first-->1998/99<!--/first--> bis <!--last-->2026/27<!--/last-->. Gesetzt in LaTeX und in zwei Sprachen mit gleichem Inhalt verfügbar:
 
@@ -36,6 +36,7 @@ Jeder Jahrgang in der Tabelle führt zu einem PDF nur mit diesem Jahr.
 | [2019/20](pdf/de/2019-20.pdf) | **2.**&ensp;Drei gleich lange Stäbe<br>**3.**&ensp;Pauls merkwürdige Zahl<br>**4.**&ensp;Doppelt so lang<br>**5.**&ensp;Kreisbögen zwischen 19-Eck und 20-Eck<br>**6.**&ensp;Zahlen hintereinander schreiben |
 | [2020/21](pdf/de/2020-21.pdf) | **1.**&ensp;Fünf Zahlen mit Durchschnitt 5<br>**2.**&ensp;Halbierter Winkel HCM<br>**3.**&ensp;Elf Kästchen<br>**4.**&ensp;Rechtwinkliges Dreieck im Quadrat |
 | [2021/22](pdf/de/2021-22.pdf) | **1.**&ensp;Quader aus 120 Würfeln<br>**2.**&ensp;Winkel in der Figur<br>**3.**&ensp;Zwanzig Münzen in einer Reihe<br>**4.**&ensp;Zehneck aus Kreissektoren<br>**6.**&ensp;Quadrat aus einem Quadrat und vier Rechtecken |
+| [2022/23](pdf/de/2022-23.pdf) | **1.**&ensp;Vier Primzahlen aus acht Ziffern<br>**2.**&ensp;Vier gleich lange Strecken<br>**3.**&ensp;Das herausgerissene Blatt<br>**4.**&ensp;Gleichseitiges Dreieck aus Höhenfußpunkten |
 | [2023/24](pdf/de/2023-24.pdf) | **1.**&ensp;Vertauschte Ziffern<br>**2.**&ensp;Drachenvierecke im Gitter<br>**4.**&ensp;Drei regelmäßige Vielecke<br>**6.**&ensp;Weg des Umkreismittelpunkts |
 | [2024/25](pdf/de/2024-25.pdf) | **1.**&ensp;Die drei kleinsten und die drei größten Zahlen<br>**2.**&ensp;Gefaltetes Drachenviereck<br>**3.**&ensp;n-Eck-Ring<br>**4.**&ensp;2024 Zahlen mit Mittelwert 2024<br>**5.**&ensp;Lauter verschiedene Abstände<br>**3 (2. Runde).**&ensp;Periodische Partner<br>**4 (2. Runde).**&ensp;Tangenten an einen Umkreis |
 | [2025/26](pdf/de/2025-26.pdf) | **1.**&ensp;Spielstein im Ring<br>**2.**&ensp;Winkel zwischen Winkelhalbierenden<br>**3.**&ensp;Sechs Billardkugeln<br>**4.**&ensp;Eine Länge im Halbkreis<br>**5.**&ensp;Ameisen an der Kreiskette<br>**6.**&ensp;27 Schüler auf dem Spielfeld |
