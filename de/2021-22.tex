@@ -1,0 +1,166 @@
+\contest{2021/22}
+
+% ---------------------------------------------------------------
+\begin{problem}{1}{Quader aus 120 Würfeln}
+Paul baut aus $120$ Würfeln mit der Kantenlänge $1$\,cm einen Quader ohne Lücken und malt ihn außen rundherum rot
+an. Danach zerlegt er ihn wieder und stellt fest, dass $24$ Würfel gar keine rote Fläche haben.
+
+Wie groß ist die Oberfläche des Quaders? Begründe, dass nur ein Ergebnis möglich ist.
+\end{problem}
+
+\begin{solution}
+Der Quader habe die Seitenlängen $l$, $b$ und $h$ in cm. Dann gilt $l\cdot b\cdot h=120$. Da die gesamte
+Oberfläche angemalt wird, befinden sich die Würfel ohne rote Fläche im Inneren des Quaders. Das Innere ist ein
+Quader mit den Seitenlängen $l-2$, $b-2$ und $h-2$. Also muss auch $(l-2)(b-2)(h-2)=24$ gelten, und das ist nur
+für $l,b,h>2$ möglich.
+
+Sei ohne Beschränkung der Allgemeinheit $l\le b\le h$. Wegen $5^3=125>120$ ist $l\in\{3,4\}$. Für $l=3$ ist
+$b\cdot h=40$, also $4\cdot10$ oder $5\cdot8$. Für $l=4$ ist $b\cdot h=30$ mit $b\ge4$, also $5\cdot6$. Es
+gibt somit nur diese drei Möglichkeiten:
+\begin{center}
+\begin{tabular}{c|c}
+  Quader & Würfel ohne rote Fläche\\\hline
+  $3\cdot4\cdot10$ & $1\cdot2\cdot8=16\ne24$\\
+  $3\cdot5\cdot8$ & $1\cdot3\cdot6=18\ne24$\\
+  $4\cdot5\cdot6$ & $2\cdot3\cdot4=24$~\good
+\end{tabular}
+\end{center}
+Es bleibt nur der Quader mit den Seitenlängen $4$, $5$ und $6$. Sein Oberflächeninhalt ist
+\[
+  2\,(lb+bh+hl)=2\,(4\cdot5+5\cdot6+6\cdot4)=148,
+\]
+also $\boxed{148\,\text{cm}^2}$.
+\end{solution}
+
+% ---------------------------------------------------------------
+\begin{problem}{2}{Winkel in der Figur}
+Die beiden weißen Punkte sind die Mittelpunkte der beiden Kreisbögen. Wie groß ist der markierte Winkel $\gamma$?
+
+\begin{center}
+\figur{2021-22-p2-1}
+\end{center}
+\end{problem}
+
+\begin{solution}
+Wir bezeichnen die Punkte wie in der Skizze.
+
+\begin{center}
+\figur{2021-22-p2-2}
+\end{center}
+
+Die Strecke $[M_1M_2]$ ist ein Radius beider Kreise, also haben beide denselben Radius $r$. Da auch
+$\overline{CM_1}=\overline{CM_2}=r$ ist, ist das Dreieck $CM_1M_2$ gleichseitig, und es gilt
+$\sphericalangle M_1CM_2=\sphericalangle M_2M_1C=60^\circ$.
+
+Wegen $\overline{BM_2}=\overline{M_1M_2}=r$ ist das Dreieck $M_1BM_2$ gleichschenklig. Seien $\alpha$ seine
+Basiswinkel. Die Innenwinkelsumme im Dreieck $M_1BC$ ergibt $\alpha+60^\circ+(60^\circ+\alpha)=180^\circ$, also
+$\alpha=30^\circ$. Damit ist $\sphericalangle DM_1C=30^\circ+60^\circ=90^\circ$ und somit auch
+$\sphericalangle CM_1A=90^\circ$.
+
+Da $\overline{AM_1}=\overline{CM_1}=r$ ist, ist das Dreieck $AM_1C$ gleichschenklig mit den Basiswinkeln
+$\sphericalangle M_1AC=\sphericalangle ACM_1=\frac{90^\circ}2=45^\circ$. Also ist
+\[
+  \gamma=\sphericalangle ACM_1+\sphericalangle M_1CM_2=45^\circ+60^\circ=\boxed{105^\circ}.\qedhere
+\]
+\end{solution}
+
+% ---------------------------------------------------------------
+\begin{problem}{3}{Zwanzig Münzen in einer Reihe}
+Zehn 1-Euro-Münzen und zehn 2-Euro-Münzen liegen in beliebiger Reihenfolge nebeneinander in einer Reihe.
+
+Zeige: Es gibt immer zehn direkt aufeinanderfolgende Münzen, unter denen genau fünf 1-Euro-Münzen und fünf
+2-Euro-Münzen sind.
+\end{problem}
+
+\begin{solution}
+Wir legen in Gedanken ein Fenster über die Reihe, in dem immer genau zehn aufeinanderfolgende Münzen zu sehen
+sind. Es beginnt ganz links und wird Schritt für Schritt um eine Münze nach rechts geschoben, bis es nach zehn
+Schritten ganz rechts ist. Sei $z_i$ die Anzahl der 2-Euro-Münzen im Fenster, das bei der $i$-ten Münze beginnt
+($1\le i\le11$). Gesucht ist ein Fenster mit $z_i=5$, denn dann sind auch genau $10-5=5$ der Münzen darin
+1-Euro-Münzen.
+
+\begin{center}
+\figur{2021-22-p3-1}
+\end{center}
+
+\textbf{Anfang und Ende.} Sei $z_1=n$. Das erste und das letzte Fenster überdecken zusammen die ganze Reihe genau
+einmal. Da es insgesamt zehn 2-Euro-Münzen gibt, ist $z_{11}=10-n$. Der Mittelwert von $n$ und $10-n$ ist $5$.
+Also ist entweder $z_1=z_{11}=5$, und wir sind fertig, oder eine der beiden Zahlen ist kleiner und die andere
+größer als $5$.
+
+\textbf{Ein Schritt.} Schiebt man das Fenster um eine Münze weiter, so fällt links eine Münze heraus und rechts
+kommt eine dazu. Sind beide gleich, so bleibt $z_i$ gleich. Sind sie verschieden, so ändert sich $z_i$ um genau
+$1$. Die Anzahl $z_i$ ändert sich also in jedem Schritt um höchstens $1$ und kann keine ganze Zahl überspringen.
+
+\textbf{Schluss.} Auf dem Weg von $z_1$ zu $z_{11}$ gelangt $z_i$ von der einen Seite der $5$ auf die andere, ohne
+eine ganze Zahl zu überspringen. Also muss irgendwann $z_i=5$ sein. In diesem Fenster liegen genau fünf
+2-Euro-Münzen und fünf 1-Euro-Münzen.
+\end{solution}
+
+% ---------------------------------------------------------------
+\begin{problem}{4}{Zehneck aus Kreissektoren}
+Fünf kongruente Kreissektoren liegen so, dass ihre Radien ein Zehneck bilden. Einer der Sektoren ist gefärbt. Jeder
+Kreisbogen wird von den beiden benachbarten Bögen in drei gleich lange Teile zerlegt.
+Wie groß sind die Innenwinkel des Zehnecks?
+
+\begin{center}
+\figur{2021-22-p4-1}
+\end{center}
+\end{problem}
+
+\begin{solution}
+Wir betrachten den Kreisbogen $k_1$ mit dem Mittelpunkt $M$ und bezeichnen die Punkte wie in der Skizze.
+
+\begin{center}
+\figur{2021-22-p4-2}
+\end{center}
+
+Da $k_1$ in die drei gleich langen Bögen von $A$ bis $S_1$, von $S_1$ bis $S_2$ und von $S_2$ bis $B$ geteilt
+wird, gilt $\sphericalangle S_1MA=\sphericalangle S_2MS_1=\sphericalangle BMS_2=\alpha$. Außerdem ist
+$\overline{AM}=\overline{S_1M}=\overline{S_2M}=\overline{BM}$ (alles Radien von $k_1$). Somit sind alle drei
+Teildreiecke gleichschenklig mit den Basiswinkeln $\beta=90^\circ-\frac\alpha2$. Das gilt
+für jeden Sektor, da alle kongruent sind.
+
+Im Fünfeck $S_1S_2S_3S_4S_5$ sind alle Seiten gleich lang. An jeder Ecke liegen außerhalb des Fünfecks vier Winkel
+$\beta$, zwei aus jedem der beiden angrenzenden Sektoren. Also sind auch alle Innenwinkel gleich groß. Das Fünfeck
+ist somit regelmäßig mit den Innenwinkeln $\frac{3\cdot180^\circ}5=108^\circ$. An der Ecke $S_2$ gilt also
+\[
+  4\beta+108^\circ=360^\circ\iff\beta=63^\circ,\qquad\text{und damit}\qquad\alpha=180^\circ-2\beta=54^\circ.
+\]
+Die Innenwinkel des Zehnecks sind also an den Mittelpunkten der Kreisbögen $3\alpha=\boxed{162^\circ}$ und an den
+anderen fünf Ecken $2\beta=\boxed{126^\circ}$.
+\end{solution}
+
+% ---------------------------------------------------------------
+\begin{problem}{6}{Quadrat aus einem Quadrat und vier Rechtecken}
+Ein Quadrat ist in ein kleineres Quadrat und vier Rechtecke zerlegt. Eine Diagonale des kleinen Quadrats liegt
+dabei auf einer Diagonale des großen Quadrats.
+Beweise, dass bei jeder solchen Zerlegung die beiden hellen Rechtecke zusammen mindestens so groß sind wie die
+beiden dunklen Rechtecke zusammen.
+
+\begin{center}
+\figur{2021-22-p6-1}
+\end{center}
+\end{problem}
+
+\begin{solution}
+Sei $a$ die Seitenlänge des großen Quadrats. Da die Ecken des kleinen Quadrats auf der Diagonale liegen, haben sie
+von je zwei Seiten des großen Quadrats den gleichen Abstand. Wir nennen diese Abstände $x$ und $y$ wie in der
+Skizze. Das kleine Quadrat hat dann die Seitenlänge $a-x-y$.
+
+\begin{center}
+\figur{2021-22-p6-2}
+\end{center}
+
+Damit gilt für die Flächeninhalte
+\begin{align*}
+  A_{\text{dunkel}}&=y\,(a-y)+x\,(a-x)=a\,(x+y)-(x^2+y^2),\\
+  A_{\text{hell}}&=y\,(a-x)+x\,(a-y)=a\,(x+y)-2xy.
+\end{align*}
+Die Differenz ist
+\[
+  A_{\text{hell}}-A_{\text{dunkel}}=a\,(x+y)-2xy-a\,(x+y)+x^2+y^2=x^2-2xy+y^2=(x-y)^2\ge0.
+\]
+Also ist $A_{\text{hell}}\ge A_{\text{dunkel}}$. Gleich groß sind die Flächen genau dann, wenn $x=y$ ist, das kleine
+Quadrat also genau in der Mitte liegt.
+\end{solution}

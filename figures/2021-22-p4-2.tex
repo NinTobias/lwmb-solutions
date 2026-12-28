@@ -1,0 +1,37 @@
+\begin{tikzpicture}[scale=2.6,line join=round,wert/.style={inner sep=1pt,font=\footnotesize},mitte/.style={circle,draw,fill=white,inner sep=1.3pt}]
+  \def\sektor#1#2#3#4#5{\path[draw,fill=#1] (#2)--+(#3:#5) arc[start angle=#3,end angle=#4,radius=#5]--cycle;}
+  \coordinate (M0) at (-90:1.51587); \coordinate (B0) at (-54:1.68036); \coordinate (S0) at (-54:0.77237);
+  \coordinate (M1) at (-18:1.51587); \coordinate (B1) at (18:1.68036); \coordinate (S1) at (18:0.77237);
+  \coordinate (M2) at (54:1.51587); \coordinate (B2) at (90:1.68036); \coordinate (S2) at (90:0.77237);
+  \coordinate (M3) at (126:1.51587); \coordinate (B3) at (162:1.68036); \coordinate (S3) at (162:0.77237);
+  \coordinate (M4) at (198:1.51587); \coordinate (B4) at (234:1.68036); \coordinate (S4) at (234:0.77237);
+  \fill[hell] (S0)--(S1)--(S2)--(S3)--(S4)--cycle;
+  \begin{scope}
+  \clip (-1.7,-1.7) rectangle (1.7,.86);
+  \draw[densely dotted,gray] (B1) arc[start angle=81,end angle=243,radius=1];
+  \draw[densely dotted,gray] (B2) arc[start angle=153,end angle=315,radius=1];
+  \draw[densely dotted,gray] (B3) arc[start angle=225,end angle=387,radius=1];
+  \draw[densely dotted,gray] (B4) arc[start angle=297,end angle=459,radius=1];
+  \draw[thick] (M0)--(B0)--(M1)--(B1)--(M2)--(B2)--(M3)--(B3)--(M4)--(B4)--cycle;
+  \end{scope}
+  \sektor{lwmbrot!14}{M0}{9}{63}{0.26} \node[wert] at ($(M0)+(36.00:0.16)$) {$\alpha$};
+  \sektor{lwmbrot!14}{M0}{63}{117}{0.26} \node[wert] at ($(M0)+(90.00:0.16)$) {$\alpha$};
+  \sektor{lwmbrot!14}{M0}{117}{171}{0.26} \node[wert] at ($(M0)+(144.00:0.16)$) {$\alpha$};
+  \sektor{lwmbgruen!25}{S0}{180}{243}{0.25} \node[wert] at ($(S0)+(211.50:0.165)$) {$\beta$};
+  \sektor{lwmbgruen!25}{S0}{243}{306}{0.25} \node[wert] at ($(S0)+(274.50:0.165)$) {$\beta$};
+  \sektor{lwmbgruen!25}{S0}{306}{369}{0.25} \node[wert] at ($(S0)+(337.50:0.165)$) {$\beta$};
+  \sektor{lwmbgruen!25}{S0}{369}{432}{0.25} \node[wert] at ($(S0)+(400.50:0.165)$) {$\beta$};
+  \sektor{white}{S0}{72}{180}{0.24} 
+  \sektor{lwmbgruen!25}{B0}{63}{126}{0.26} \node[wert] at ($(B0)+(94.50:0.16)$) {$\beta$};
+  \sektor{lwmbgruen!25}{B0}{126}{189}{0.26} \node[wert] at ($(B0)+(157.50:0.16)$) {$\beta$};
+  \node[wert] at ($(S0)+(126:.36)$) {$108^\circ$};
+  \draw[lwmbblau,very thick] (B0) arc[start angle=9,end angle=171,radius=1];
+  \draw[lwmbgruen,thick] (S0)--(S1)--(S2)--(S3)--(S4)--cycle (B4)--(S4) (S0)--(B0);
+  \draw[lwmbrot,thick] (M0)--(S4) (M0)--(S0)--(M1) (M0)--(B0) (M0)--(B4) (M1)--(B0);
+  \foreach \p in {B0,B1,B3,B4,S0,S1,S2,S3,S4} \node[punkt] at (\p) {};
+  \foreach \p in {M0,M1,M4} \node[mitte] at (\p) {};
+  \node[below left=0pt] at (B4) {$A$}; \node[below right=0pt] at (B0) {$B$}; \node[below=3pt] at (M0) {$M$};
+  \node[left=4pt] at (S4) {$S_1$}; \node at ($(S0)+(-.02,-.36)$) {$S_2$};
+  \node[right=2pt] at (S1) {$S_3$}; \node[above right=0pt] at (S2) {$S_4$}; \node[left=2pt] at (S3) {$S_5$};
+  \node[lwmbblau] at (-.95,-.83) {$k_1$};
+\end{tikzpicture}

@@ -1,0 +1,162 @@
+\contest{2021/22}
+
+% ---------------------------------------------------------------
+\begin{problem}{1}{Cuboid of 120 Cubes}
+Paul builds a cuboid without gaps from $120$ cubes with edge length $1$\,cm and paints it red all around the outside.
+Then he takes it apart again and finds that $24$ cubes have no red face at all.
+
+What is the surface area of the cuboid? Justify that only one result is possible.
+\end{problem}
+
+\begin{solution}
+Let the cuboid have side lengths $l$, $b$ and $h$ in cm. Then $l\cdot b\cdot h=120$. Since the entire surface is
+painted, the cubes without a red face are in the interior of the cuboid. The interior is a cuboid with side lengths
+$l-2$, $b-2$ and $h-2$. So we must also have $(l-2)(b-2)(h-2)=24$, which is only possible for $l,b,h>2$.
+
+Without loss of generality let $l\le b\le h$. Since $5^3=125>120$, we have $l\in\{3,4\}$. For $l=3$ we get
+$b\cdot h=40$, i.e.\ $4\cdot10$ or $5\cdot8$. For $l=4$ we get $b\cdot h=30$ with $b\ge4$, i.e.\ $5\cdot6$. So
+there are only these three possibilities:
+\begin{center}
+\begin{tabular}{c|c}
+  Cuboid & Cubes without a red face\\\hline
+  $3\cdot4\cdot10$ & $1\cdot2\cdot8=16\ne24$\\
+  $3\cdot5\cdot8$ & $1\cdot3\cdot6=18\ne24$\\
+  $4\cdot5\cdot6$ & $2\cdot3\cdot4=24$~\good
+\end{tabular}
+\end{center}
+Only the cuboid with side lengths $4$, $5$ and $6$ remains. Its surface area is
+\[
+  2\,(lb+bh+hl)=2\,(4\cdot5+5\cdot6+6\cdot4)=148,
+\]
+i.e.\ $\boxed{148\,\text{cm}^2}$.
+\end{solution}
+
+% ---------------------------------------------------------------
+\begin{problem}{2}{Angle in the Figure}
+The two white points are the centres of the two circular arcs. How large is the marked angle $\gamma$?
+
+\begin{center}
+\figur{2021-22-p2-1}
+\end{center}
+\end{problem}
+
+\begin{solution}
+We label the points as in the sketch.
+
+\begin{center}
+\figur{2021-22-p2-2}
+\end{center}
+
+The segment $[M_1M_2]$ is a radius of both circles, so both have the same radius $r$. Since also
+$\overline{CM_1}=\overline{CM_2}=r$, the triangle $CM_1M_2$ is equilateral, and we have
+$\sphericalangle M_1CM_2=\sphericalangle M_2M_1C=60^\circ$.
+
+Since $\overline{BM_2}=\overline{M_1M_2}=r$, the triangle $M_1BM_2$ is isosceles. Let $\alpha$ be its base angles.
+The angle sum in the triangle $M_1BC$ gives $\alpha+60^\circ+(60^\circ+\alpha)=180^\circ$, so $\alpha=30^\circ$.
+Hence $\sphericalangle DM_1C=30^\circ+60^\circ=90^\circ$, and therefore also $\sphericalangle CM_1A=90^\circ$.
+
+Since $\overline{AM_1}=\overline{CM_1}=r$, the triangle $AM_1C$ is isosceles with base angles
+$\sphericalangle M_1AC=\sphericalangle ACM_1=\frac{90^\circ}2=45^\circ$. Hence
+\[
+  \gamma=\sphericalangle ACM_1+\sphericalangle M_1CM_2=45^\circ+60^\circ=\boxed{105^\circ}.\qedhere
+\]
+\end{solution}
+
+% ---------------------------------------------------------------
+\begin{problem}{3}{Twenty Coins in a Row}
+Ten 1-euro coins and ten 2-euro coins lie next to each other in a row, in any order.
+
+Show that there are always ten directly consecutive coins among which there are exactly five 1-euro coins and five
+2-euro coins.
+\end{problem}
+
+\begin{solution}
+Imagine a window placed over the row that always shows exactly ten consecutive coins. It starts at the far left and is
+moved to the right step by step, one coin at a time, until after ten steps it is at the far right. Let $z_i$ be the
+number of 2-euro coins in the window that starts at the $i$-th coin ($1\le i\le11$). We are looking for a window with
+$z_i=5$, because then exactly $10-5=5$ of the coins in it are 1-euro coins.
+
+\begin{center}
+\figur{2021-22-p3-1}
+\end{center}
+
+\textbf{Start and end.} Let $z_1=n$. Together, the first and the last window cover the whole row exactly once. Since
+there are ten 2-euro coins in total, $z_{11}=10-n$. The mean of $n$ and $10-n$ is $5$. So either $z_1=z_{11}=5$ and we
+are done, or one of the two numbers is less than $5$ and the other one is greater than $5$.
+
+\textbf{One step.} When the window is moved by one coin, one coin drops out on the left and one is added on the right.
+If the two are equal, $z_i$ stays the same. If they are different, $z_i$ changes by exactly $1$. So in every step the
+number $z_i$ changes by at most $1$ and cannot skip any integer.
+
+\textbf{Conclusion.} On the way from $z_1$ to $z_{11}$, the number $z_i$ gets from one side of $5$ to the other without
+skipping an integer. So at some point we must have $z_i=5$. This window contains exactly five 2-euro coins and five
+1-euro coins.
+\end{solution}
+
+% ---------------------------------------------------------------
+\begin{problem}{4}{Decagon from Circular Sectors}
+Five congruent circular sectors are placed so that their radii form a decagon. One of the sectors is coloured. Each arc
+is divided by the two neighbouring arcs into three parts of equal length.
+How large are the interior angles of the decagon?
+
+\begin{center}
+\figur{2021-22-p4-1}
+\end{center}
+\end{problem}
+
+\begin{solution}
+We consider the arc $k_1$ with centre $M$ and label the points as in the sketch.
+
+\begin{center}
+\figur{2021-22-p4-2}
+\end{center}
+
+Since $k_1$ is divided into the three equal arcs from $A$ to $S_1$, from $S_1$ to $S_2$ and from $S_2$ to $B$, we have
+$\sphericalangle S_1MA=\sphericalangle S_2MS_1=\sphericalangle BMS_2=\alpha$. Moreover,
+$\overline{AM}=\overline{S_1M}=\overline{S_2M}=\overline{BM}$ (all are radii of $k_1$). So all three smaller triangles
+are isosceles with base angles $\beta=90^\circ-\frac\alpha2$. Since the sectors are congruent, this holds for every
+sector.
+
+In the pentagon $S_1S_2S_3S_4S_5$ all sides have the same length. At each vertex there are four angles $\beta$ outside the
+pentagon, two from each of the two adjacent sectors. So all interior angles are equal as well. Hence the pentagon is
+regular with interior angles $\frac{3\cdot180^\circ}5=108^\circ$. At the vertex $S_2$ we therefore have
+\[
+  4\beta+108^\circ=360^\circ\iff\beta=63^\circ,\qquad\text{and thus}\qquad\alpha=180^\circ-2\beta=54^\circ.
+\]
+So the interior angles of the decagon are $3\alpha=\boxed{162^\circ}$ at the centres of the arcs and
+$2\beta=\boxed{126^\circ}$ at the other five vertices.
+\end{solution}
+
+% ---------------------------------------------------------------
+\begin{problem}{6}{Square Cut into a Square and Four Rectangles}
+A square is divided into a smaller square and four rectangles. One diagonal of the small square lies on a diagonal of
+the large square.
+Prove that in every such division the two light rectangles together are at least as large as the two dark rectangles
+together.
+
+\begin{center}
+\figur{2021-22-p6-1}
+\end{center}
+\end{problem}
+
+\begin{solution}
+Let $a$ be the side length of the large square. Since the corners of the small square lie on the diagonal, each of them
+has the same distance from two sides of the large square. We call these distances $x$ and $y$ as in the sketch. The
+small square then has side length $a-x-y$.
+
+\begin{center}
+\figur{2021-22-p6-2}
+\end{center}
+
+For the areas we thus have
+\begin{align*}
+  A_{\text{dark}}&=y\,(a-y)+x\,(a-x)=a\,(x+y)-(x^2+y^2),\\
+  A_{\text{light}}&=y\,(a-x)+x\,(a-y)=a\,(x+y)-2xy.
+\end{align*}
+The difference is
+\[
+  A_{\text{light}}-A_{\text{dark}}=a\,(x+y)-2xy-a\,(x+y)+x^2+y^2=x^2-2xy+y^2=(x-y)^2\ge0.
+\]
+Hence $A_{\text{light}}\ge A_{\text{dark}}$. The areas are equal exactly when $x=y$, i.e.\ when the small square lies
+exactly in the middle.
+\end{solution}

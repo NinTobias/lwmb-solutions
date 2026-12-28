@@ -1,0 +1,11 @@
+\begin{tikzpicture}[scale=1.9,line join=round,wert/.style={inner sep=1pt,font=\footnotesize},mitte/.style={circle,draw,fill=white,inner sep=1.3pt}]
+  \def\sektor#1#2#3#4#5{\path[draw,fill=#1] (#2)--+(#3:#5) arc[start angle=#3,end angle=#4,radius=#5]--cycle;}
+  \coordinate (M1) at (0,0); \coordinate (M2) at (30:1); \coordinate (A) at (-1,0); \coordinate (D) at (1,0);
+  \coordinate (C) at (0,1); \coordinate (B) at (1.73205,0);
+  \sektor{lwmbblau!35}{C}{225}{330}{0.27} \node[wert] at ($(C)+(277.50:0.15)$) {$\gamma$};
+  \draw (D) arc[start angle=0,end angle=180,radius=1];
+  \draw (B) arc[start angle=-30,end angle=210,radius=1];
+  \draw[thick] (A)--(B)--(C)--cycle;
+  \foreach \p in {A,B,C,D} \node[punkt] at (\p) {};
+  \node[mitte] at (M1) {}; \node[mitte] at (M2) {};
+\end{tikzpicture}
